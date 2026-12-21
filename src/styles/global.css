@@ -66,6 +66,13 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* On small screens the sheet strip sticks under the header too, so a jump to a note clears both. */
+@media (max-width: 63.99rem) {
+  html:has(body.has-index) {
+    scroll-padding-top: calc(var(--header-h) + 4.25rem);
+  }
+}
+
 html[data-motion='on'] {
   scroll-behavior: smooth;
 }
@@ -1208,7 +1215,8 @@ html.no-webgl .stage-window {
 .scene-sheet .margin-note,
 .scene-sheet .role .meta,
 .scene-sheet .part-no,
-.scene-sheet .form-note {
+.scene-sheet .form-note,
+.scene-sheet .resources .source {
   color: var(--dk-soft);
 }
 
