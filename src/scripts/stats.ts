@@ -12,6 +12,15 @@ const hideButton = document.querySelector<HTMLButtonElement>('[data-hud-hide]');
 const showButtons = document.querySelectorAll<HTMLButtonElement>('[data-hud-show]');
 const chipFps = document.querySelector<HTMLElement>('[data-hud-chip-fps]');
 const chipWeight = document.querySelector<HTMLElement>('[data-hud-chip-weight]');
+const chipLabel = document.querySelector<HTMLElement>('[data-hud-chip-label]');
+const chipLive = document.querySelector<HTMLElement>('[data-hud-chip-live]');
+// The chip reads "Live stats" until there is a real reading, so it never shows dashes.
+function showChipLive() {
+  if (chipLive?.hidden) {
+    chipLive.hidden = false;
+    if (chipLabel) chipLabel.hidden = true;
+  }
+}
 const spark = document.querySelector<SVGPolylineElement>('[data-hud-spark]');
 const cell = (key: string) => document.querySelector<HTMLElement>(`[data-stat="${key}"]`);
 
@@ -157,6 +166,7 @@ function fpsLoop(now: number) {
     samples.push(fps);
     if (samples.length > 30) samples.shift();
     if (chipFps) chipFps.textContent = String(fps);
+    showChipLive();
     set('fps', `${fps} fps`);
     if (spark) {
       const top = Math.max(60, ...samples);

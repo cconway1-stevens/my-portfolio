@@ -19,7 +19,7 @@ interface Props {
 
 const {
   title = 'Cameron Conway, software engineer',
-  description = 'Cameron Conway is a Task Lead and software engineer at P17 Solutions, with a path through client software, UI/UX and research, from NASA and Department of Defense projects to teaching at Stevens.',
+  description = 'Cameron Conway is a Task Lead at P17 Solutions, leading a team of about 15 on an FAA data feed. Earlier work spans client software, a NASA testbed interface, DoD-funded research and teaching at Stevens.',
   withIndex = false,
   noindex = false,
 } = Astro.props;
@@ -119,8 +119,6 @@ const person = {
         <ul>
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/accessibility/">Accessibility</a></li>
-          <li><a href={links.github}>GitHub</a></li>
-          <li><a href={links.linkedin}>LinkedIn</a></li>
           <li hidden><button class="link-button" type="button" data-hud-show>How this page was made</button></li>
         </ul>
       </nav>

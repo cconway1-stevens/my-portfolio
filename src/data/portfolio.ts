@@ -29,8 +29,8 @@ export interface SkillGroup {
 
 export const intro = {
   "greeting": "Hi, I'm Cameron",
-  "description1": "I'm a software engineer with a passion for solving tough problems and sparking innovation. I thrive on teamwork, collaborating with clients and dev squads to deliver top-notch results. My experience spans academia and professional projects, giving me a versatile skill set and fresh perspective.",
-  "description2": "Thanks for stopping by my little corner of the internet. Dive in, explore my work, and let’s make something awesome together. Ready to connect? How about we start with a cup of coffee (or two)? Hit that button and let’s brew up some great ideas!"
+  "description1": "I'm a Task Lead at P17 Solutions, where I lead a team of about 15 on POP, a supplemental data feed to the FAA's System Wide Information Management (SWIM) network. Before P17 I delivered client software at F&S Digital, built an interface for a NASA Earth Science Technology Office testbed, did DoD-funded research at Stevens Institute of Technology, and taught engineering and STEM labs.",
+  "description2": "Email is the fastest way to reach me. You can also book a time on my calendar, or find me on LinkedIn and GitHub."
 } as const;
 
 export const links = {
@@ -49,11 +49,10 @@ export const jobs: Job[] = [
     "startDate": "2019-03-01",
     "endDate": "2020-05-01",
     "responsibilities": [
-      "Provided comprehensive peer support to over 100 students, addressing a range of psychological and emotional issues and improving their overall mental well-being.",
-      "Conducted 15 educational workshops on stress management, mental health awareness, and coping strategies, increasing student participation in counseling services by 20%.",
-      "Collaborated with professional counselors to develop and implement peer support programs, enhancing the effectiveness of student mental health initiatives.",
-      "Created and distributed educational materials on mental health topics, reaching over 500 students.",
-      "Assisted in organizing mental health awareness events, attracting attendance from more than 300 students."
+      "Tutored high school students in math during the academy's Saturday math course and math lab.",
+      "Helped sophomores who had finished Algebra I build stronger high school math skills, one on one and in small groups.",
+      "Supported students in the project design course as they applied math to hands-on engineering projects.",
+      "Mentored students new to STEM and encouraged them to consider engineering and science in college."
     ],
     "chapter": "first-lessons"
   },
@@ -64,12 +63,11 @@ export const jobs: Job[] = [
     "startDate": "2020-08-01",
     "endDate": "2024-05-01",
     "responsibilities": [
-      "Spearheaded administrative initiatives, including advanced scheduling systems and resource management software, resulting in a 50% student enrollment increase with existing resources.",
-      "Facilitated liaison efforts between the academy and external partners, utilizing CRM software to cultivate relationships that enhanced program visibility and support.",
-      "Orchestrated data entry and reporting tasks using database management tools, ensuring accuracy and timely submission of detailed reports.",
-      "Coordinated the organization and execution of academy events, employing event management software to streamline processes and increase student participation by 24%.",
-      "Shepherded the maintenance of the STEM PUSH program, an NSF grant initiative aimed at improving STEM education and engagement among underrepresented groups.",
-      "Engaged in annual flights to Pittsburgh for conferences focused on Diversity, Equity, and Inclusion (DEI) in STEM, presenting research findings and collaborating with industry leaders."
+      "Lived in and looked after a residence hall floor as part of Stevens Residence Life, reporting to a Resident Director.",
+      "Took turns as on-call staff for the residence halls, the first contact for emergencies and crisis response.",
+      "Planned and ran events and programs that brought residents together and built community.",
+      "Resolved roommate and resident conflicts, and referred students to counseling and other campus support.",
+      "Handled facility reports, maintenance requests and room transfers for residents."
     ],
     "chapter": "first-lessons"
   },
@@ -80,13 +78,10 @@ export const jobs: Job[] = [
     "startDate": "2020-09-01",
     "endDate": "2022-05-01",
     "responsibilities": [
-      "Assisted in conducting hands-on STEM experiments for high school students, improving their practical understanding of scientific concepts by 87%.",
-      "Prepared and maintained laboratory equipment, ensuring a safe and efficient learning environment.",
-      "Developed and implemented lab activities and projects, increasing student engagement and participation in STEM subjects.",
-      "Provided one-on-one support to students during lab sessions, helping them to troubleshoot and solve complex problems.",
-      "Coordinated with teaching staff to integrate lab activities with the overall curriculum, enhancing the coherence and effectiveness of the educational program.",
-      "Managed inventory and ordered lab supplies, maintaining an optimal stock level and ensuring the availability of necessary materials.",
-      "Compiled and analyzed lab data, providing insights that contributed to the refinement of teaching methods and lab procedures."
+      "Ran hands-on STEM experiments for high school students and gave one-on-one help during lab sessions.",
+      "Designed lab activities and projects with teaching staff and fit them to the curriculum.",
+      "Prepared and maintained lab equipment, tracked inventory and ordered supplies.",
+      "Compiled and analyzed lab data that informed changes to teaching methods and lab procedures."
     ],
     "chapter": "first-lessons"
   },
@@ -97,26 +92,23 @@ export const jobs: Job[] = [
     "startDate": "2021-05-01",
     "endDate": "2021-09-01",
     "responsibilities": [
-      "Increased user efficiency by 16% through the integration of new UI/UX protocols based on customer feedback.",
-      "Diagnosed and repaired sensitive microchips for Parks Flow Lab, enhancing device performance and reliability.",
-      "Conducted annual maintenance checks on terminals, ensuring optimal operation and compliance with industry standards.",
-      "Assisted in the development of new diagnostic tools, reducing the average time required for accurate diagnosis by approximately 2-3 weeks.",
-      "Provided technical support to clients, resolving issues and improving customer satisfaction by 20%."
+      "Diagnosed and repaired microchips for Parks Flow Lab devices.",
+      "Helped build new diagnostic tools that shortened the time to an accurate diagnosis.",
+      "Updated UI and UX protocols based on customer feedback.",
+      "Ran annual maintenance checks on terminals and gave technical support to clients."
     ],
     "chapter": "hands-on"
   },
   {
-    "title": "Technical Support and Media Relation Specialist",
+    "title": "Technical Support and Media Relations Specialist",
     "company": "Ocean Heights Auto and Tire",
     "location": "Egg Harbor, New Jersey, United States",
     "startDate": "2021-09-01",
     "endDate": "2024-10-01",
     "responsibilities": [
-      "Provide excellent customer support: Ensuring that customers receive timely and effective technical assistance and support, addressing their queries and concerns related to automotive products and services.",
-      "Enhance customer satisfaction: Striving to exceed customer expectations by delivering high-quality technical support and media communications, resulting in increased customer satisfaction and loyalty.",
-      "Increase brand visibility: Utilizing various media platforms and strategies to enhance the company's presence and reach, attracting new clients and strengthening the brand's reputation in the automotive industry.",
-      "Manage media channels effectively: Maintaining and managing media platforms, including social media, websites, and blogs, to consistently engage with the audience, share relevant content, and foster positive relationships with customers and stakeholders.",
-      "Foster positive media relations: Building strong relationships with media outlets, influencers, and journalists, ensuring positive media coverage and managing media inquiries efficiently to uphold a favorable brand image and reputation."
+      "Answered customer technical questions about automotive products and services.",
+      "Managed the shop's social media, website and blog.",
+      "Handled media inquiries and worked with local media outlets and influencers."
     ],
     "chapter": "hands-on"
   },
@@ -127,11 +119,10 @@ export const jobs: Job[] = [
     "startDate": "2022-05-01",
     "endDate": "2024-10-01",
     "responsibilities": [
-      "Conducted over 50 in-depth customer interviews with clients from industry leaders like Netflix, Amazon, and Dell, resulting in a 30% increase in the accuracy of software requirements documentation.",
-      "Strategically planned and executed 10+ software development projects for prominent companies such as State Farm, Electronic Arts, and StubHub, delivering solutions that improved user satisfaction scores by 25%.",
-      "Identified and implemented cutting-edge software solutions that reduced technological challenges by 40%, enhancing overall system performance for clients like Hard Rock, Outback Steakhouse, and VSCO.",
-      "Led a cross-functional team of 5 developers, ensuring project requirements were met ahead of deadlines and under budget, which resulted in a 20% increase in team productivity and successful collaborations with companies like Dell and State Farm.",
-      "Acted as the primary communication liaison between clients and the development team, ensuring clear and consistent updates. This improved client satisfaction ratings by 35% and strengthened relationships with vendors such as the Greater Atlantic City Chamber and the Garden State Film Festival."
+      "Planned and delivered 10+ software development projects for clients including State Farm, Electronic Arts and StubHub.",
+      "Led a 5-person project team on client work, meeting requirements ahead of deadline and under budget.",
+      "Ran 50+ customer interviews to gather and document software requirements.",
+      "Served as the main point of contact between clients and the development team, and worked with partners including the Greater Atlantic City Chamber and the Garden State Film Festival."
     ],
     "chapter": "shipping"
   },
@@ -142,29 +133,24 @@ export const jobs: Job[] = [
     "startDate": "2022-09-01",
     "endDate": "2023-08-01",
     "responsibilities": [
-      "Provided guidance and support to teaching assistants and tutors in working with disadvantaged communities.",
-      "Collaborated with academy staff to develop effective teaching strategies and curricula tailored to student needs.",
-      "Delivered ongoing training and development for teaching assistants and tutors, enhancing their skills and knowledge.",
-      "Assisted in the recruitment and selection of new teaching assistants and tutors.",
-      "Monitored and evaluated the performance of teaching assistants and tutors to ensure alignment with academic standards and goals.",
-      "Developed and implemented administrative initiatives, including scheduling, resource management, and stakeholder communication, in collaboration with academy staff.",
-      "Served as a liaison between the academy and external partners such as schools, community organizations, and volunteers.",
-      "Organized and participated in events and activities that promote the academy's mission."
+      "Trained, supported and evaluated the academy's teaching assistants and tutors.",
+      "Helped recruit and select new teaching assistants and tutors.",
+      "Built teaching strategies and curricula with academy staff, matched to student needs.",
+      "Acted as liaison to partner schools, community organizations and volunteers."
     ],
     "chapter": "shipping"
   },
   {
-    "title": "Graduate Research Assistant for DoD",
+    "title": "Graduate Research Assistant (DoD-funded project)",
     "company": "Stevens Institute of Technology",
     "location": "Hoboken, New Jersey, United States",
     "startDate": "2022-12-01",
     "endDate": "2023-08-01",
     "responsibilities": [
-      "Led experiments on sustainable wastewater treatment technologies, improving nutrient removal efficiency by 15% and contributing to a Department of Defense-funded project.",
-      "Operated and calibrated advanced lab instruments, including IC and HPLC, ensuring accurate data collection and analysis.",
-      "Published findings in a peer-reviewed journal, showcasing the impact of the research on sustainable engineering practices.",
-      "Collaborated with a team of 5 researchers, enhancing project outcomes through effective teamwork.",
-      "Presented research at national conferences, increasing the visibility of the project."
+      "Ran experiments on sustainable wastewater treatment technologies as one of a 5-person team on a Department of Defense funded project.",
+      "Operated and calibrated IC and HPLC instruments to collect and analyze experimental data.",
+      "Published the findings in a peer-reviewed journal.",
+      "Presented the research at national conferences."
     ],
     "chapter": "shipping"
   },
@@ -175,11 +161,10 @@ export const jobs: Job[] = [
     "startDate": "2023-05-01",
     "endDate": "2023-09-01",
     "responsibilities": [
-      "Developed a user-friendly graphical interface for NASA’s Earth Science Technology Office's NOS Testbed, completed in a record one-month timeframe.",
-      "Conducted comprehensive user testing, incorporating feedback to enhance usability, resulting in a 40% increase in user satisfaction.",
-      "Presented project outcomes to key stakeholders at NASA Headquarters, highlighting the interface's role in advancing Earth science missions.",
-      "Coordinated with a multidisciplinary team, ensuring seamless integration of various project components.",
-      "Authored technical documentation and user manuals, facilitating the effective use of the NOS Testbed interface."
+      "Built a graphical user interface for the NOS Testbed at NASA's Earth Science Technology Office in one month.",
+      "Ran user testing and revised the interface from the feedback.",
+      "Presented the finished interface to stakeholders at NASA Headquarters.",
+      "Wrote the technical documentation and user manual for the interface."
     ],
     "chapter": "research"
   },
@@ -190,16 +175,11 @@ export const jobs: Job[] = [
     "startDate": "2023-08-01",
     "endDate": "2024-05-01",
     "responsibilities": [
-      "Coordinate and manage program activities, including scheduling, resource management, and event planning, working with a staff of around 18 members.",
-      "Assist in developing and distributing educational materials and program curricula, contributing to a 50% increase in student engagement and retention.",
-      "Serve as a primary point of contact for over 100 students and parents, addressing inquiries and providing comprehensive information about the program.",
-      "Support the recruitment, onboarding, and selection process of new participants, reviewing over 200 applications annually and coordinating interviews.",
-      "Facilitate and promote the NSF-funded STEM PUSH initiative, ensuring program alignment with its goals and objectives, and contributing to a 15% increase in program funding.",
-      "Manage and allocate an $8,000 discretionary budget, optimizing resource use and enhancing program effectiveness.",
-      "Travel to and represent the program at annual conferences, showcasing the impact and success of the Art Harper Saturday Academy to national and international audiences.",
-      "Monitor and evaluate program effectiveness through data analysis and feedback, compiling reports that demonstrate a 60% improvement in student performance and outcomes.",
-      "Facilitate communication between program participants, staff, and external partners, ensuring timely and accurate information exchange.",
-      "Organize and participate in over 20 events and activities annually that promote the academy and its mission, leading to a 40% increase in community involvement and support."
+      "Managed an $8,000 discretionary budget and coordinated scheduling, resources and events with a staff of about 18.",
+      "Reviewed 200+ applications a year and coordinated interviews for incoming students.",
+      "Served as the main contact for 100+ students and parents.",
+      "Supported the NSF-funded STEM PUSH initiative and represented the academy at its annual conferences.",
+      "Organized 20+ events a year that promoted the academy and its mission."
     ],
     "chapter": "research"
   },
@@ -210,13 +190,10 @@ export const jobs: Job[] = [
     "startDate": "2023-09-01",
     "endDate": "2024-05-01",
     "responsibilities": [
-      "Manage and supervise undergraduate laboratory course, ensuring alignment with course objectives.",
-      "Plan, execute, and monitor lab projects, providing hands-on support and ensuring project milestones are met.",
-      "Utilize advanced lab equipment, including oscilloscopes, signal generators, and multimeters, to conduct and oversee experiments.",
-      "Develop and refine lab curricula in collaboration with faculty, integrating new methods and technologies.",
-      "Provide one-on-one and group assistance to students, offering feedback on lab work and reports.",
-      "Ensure compliance with safety regulations and maintain a safe laboratory environment.",
-      "Oversee the maintenance and calibration of lab equipment to ensure all tools and instruments are in proper working order."
+      "Ran an undergraduate electrical engineering lab course, supervising lab projects from start to each milestone.",
+      "Revised the lab curriculum with faculty, bringing in new methods and equipment.",
+      "Gave students one-on-one and group feedback on lab work and written reports.",
+      "Kept oscilloscopes, signal generators and multimeters calibrated and the lab running safely."
     ],
     "chapter": "research"
   }
@@ -225,8 +202,8 @@ export const jobs: Job[] = [
 export const projects: Project[] = [
   {
     "title": "this.Site",
-    "subtitle": "React",
-    "description": "This site was built using React and Tailwind CSS. It is hosted on Netlify.",
+    "subtitle": "Astro and Three.js",
+    "description": "This site. Built in Astro, with GSAP for the scroll story and Three.js for the 3D Raspberry Pi mount. It passes WCAG 2.1 AA checks and honors reduced motion.",
     "link": "https://github.com/cconway1-stevens/my-portfolio",
     "image": "this-site",
     "alt": "Title card for this site: a screenshot of the old portfolio homepage beside the words My-Portfolio and React."
@@ -242,7 +219,7 @@ export const projects: Project[] = [
   {
     "title": "DocuTransform",
     "subtitle": "Streamlit",
-    "description": "A versatile file conversion tool utilizing Streamlit for seamless transformation of text files into Markdown, Word, PDF, and RTF formats. Featuring LaTeX-like equation formatting and dynamic image placeholder replacement.",
+    "description": "A Streamlit tool that converts text files to Markdown, Word, PDF and RTF, with LaTeX-style equations and image placeholders.",
     "link": "https://github.com/cconway1-stevens/chat-helper",
     "image": "docutransform",
     "alt": "Title card reading DocuTransform over an illustrated desk with a notebook, coffee and keyboard."
@@ -250,7 +227,7 @@ export const projects: Project[] = [
   {
     "title": "PenguinAI",
     "subtitle": "TensorFlow & AI/ML",
-    "description": "A cutting-edge AI/ML project that leverages TensorFlow to classify penguin species with high accuracy. This project involves custom training loops, neural network optimization, and advanced data preprocessing techniques. Skills acquired include deep learning, model evaluation, and predictive analytics, showcasing proficiency in building and deploying sophisticated machine learning models.",
+    "description": "A TensorFlow model that classifies penguin species, with custom training loops, data preprocessing and model evaluation.",
     "link": "https://github.com/cconway1-stevens/AI",
     "image": "penguinai",
     "alt": "Line drawing of a penguin with AI written on its belly, surrounded by a network diagram."
@@ -259,149 +236,16 @@ export const projects: Project[] = [
 
 export const skills: SkillGroup[] = [
   {
-    "name": "Front-end Development",
-    "tags": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "React",
-      "Vue",
-      "Angular",
-      "Tailwind CSS"
-    ]
+    "name": "Primary",
+    "tags": ["Python", "JavaScript", "React", "HTML and CSS", "Git", "Docker", "CI/CD", "Requirements gathering", "Budgeting", "Agile and Scrum"]
   },
   {
-    "name": "Back-end Development",
-    "tags": [
-      "Node.js",
-      "Python",
-      "Ruby on Rails",
-      "PHP",
-      "Django",
-      "Flask",
-      "Firebase"
-    ]
+    "name": "Supporting",
+    "tags": ["Java", "C++", "C#", "MATLAB", "TensorFlow", "Pandas", "NumPy", "scikit-learn", "Firebase", "Flask", "Streamlit", "Figma"]
   },
   {
-    "name": "Software Development",
-    "tags": [
-      "SolidWorks",
-      "Arduino",
-      "AutoCAD",
-      "Microsoft Office (Word, PowerPoint, Excel, Visio)",
-      "LabVIEW",
-      "C#",
-      "C++",
-      "Java",
-      "MATLAB",
-      "Python",
-      "HTML",
-      "React",
-      "Swift",
-      "Git (GitHub/GitLab/SVN)",
-      "Docker",
-      "Kubernetes",
-      "Jenkins",
-      "CI/CD"
-    ]
-  },
-  {
-    "name": "Project Management",
-    "tags": [
-      "Client Liaison",
-      "Requirements Gathering",
-      "Budgeting",
-      "Incident Reporting",
-      "Maintenance Requests",
-      "Room Transfers",
-      "Interview Facilitation",
-      "Agile",
-      "Scrum",
-      "Kanban"
-    ]
-  },
-  {
-    "name": "UI/UX Design",
-    "tags": [
-      "Figma",
-      "Consumer Interviews",
-      "Design Presentations",
-      "Sketch",
-      "Adobe XD"
-    ]
-  },
-  {
-    "name": "Research",
-    "tags": [
-      "Experimentation",
-      "Data Recording & Processing",
-      "Lab Instrument Calibration & Operation",
-      "Statistical Analysis",
-      "Survey Design"
-    ]
-  },
-  {
-    "name": "Teaching and Mentoring",
-    "tags": [
-      "Material Development",
-      "Feedback Provision",
-      "Guest Lecture Assistance",
-      "Workshop Facilitation",
-      "Peer Tutoring"
-    ]
-  },
-  {
-    "name": "Interpersonal Skills",
-    "tags": [
-      "Relationship Building",
-      "Counseling",
-      "Diversity & Inclusion Program Development",
-      "Conflict Resolution"
-    ]
-  },
-  {
-    "name": "Data Analysis and Machine Learning",
-    "tags": [
-      "Pandas",
-      "NumPy",
-      "SciPy",
-      "Matplotlib",
-      "TensorFlow",
-      "Keras",
-      "PyTorch",
-      "scikit-learn",
-      "OpenCV",
-      "NLTK",
-      "Hugging Face",
-      "Transformers",
-      "Computer Vision",
-      "Natural Language Processing",
-      "Deep Learning",
-      "Neural Networks"
-    ]
-  },
-  {
-    "name": "Audio Editing",
-    "tags": [
-      "Audacity",
-      "Adobe Audition"
-    ]
-  },
-  {
-    "name": "Accounting Software",
-    "tags": [
-      "QuickBooks Pro",
-      "BookWorks",
-      "Xero"
-    ]
-  },
-  {
-    "name": "Document Editing and Creation",
-    "tags": [
-      "Adobe Acrobat Suite",
-      "Microsoft Word",
-      "Google Docs"
-    ]
+    "name": "Familiar",
+    "tags": ["Kubernetes", "Jenkins", "PyTorch", "OpenCV", "Node.js", "Django", "Vue", "Angular", "Swift", "LabVIEW", "Arduino", "SolidWorks", "AutoCAD"]
   }
 ];
 
@@ -420,10 +264,12 @@ export const currentRole = {
   teamSize: 15,
   // Cameron's own description of the work. Public context comes from the sources below.
   highlights: [
-    'Software engineer on POP, the Proxy Offload Program, a supplemental data feed to the FAA\'s System Wide Information Management (SWIM) network.',
-    'Joined P17 as a software engineer in October 2024, was promoted to team lead in 2025 and became Task Lead in October 2026.',
-    'As Task Lead I manage the task order and the team of about 15, from budget and staffing through technical delivery, while keeping my engineering duties.',
-    'Our data serves key stakeholders including ABACUS and CountOps, the FAA systems that count and validate air traffic.',
+    'Task Lead for POP, the Proxy Offload Program, a supplemental data feed to the FAA\'s System Wide Information Management (SWIM) network. Joined P17 as a software engineer in October 2024, became team lead in 2025 and Task Lead in October 2026.',
+    'Manage the task order and a team of about 15, from budget and staffing through technical delivery, while keeping my engineering duties.',
+    'The team virtualized the POP system and rolled out and sustains new hardware at over 150 sites nationwide, including Alaska.',
+    'Run tier one and tier two engineering support, including the support hotline and regular sustainment calls.',
+    'Own documentation, technical analysis and budget control for the program.',
+    'Our data serves FAA stakeholders including ABACUS and CountOps, the systems that count and validate air traffic.',
   ],
   // Public pages that explain the systems around POP.
   resources: [
@@ -452,4 +298,31 @@ export const currentRole = {
       href: 'https://natca.org/2022/02/02/abacus-update-2/',
     },
   ],
+} as const;
+
+/**
+ * Short case notes for the two systems recruiters ask about most. Facts come
+ * only from Cameron's own descriptions; architecture and site details are left
+ * out on purpose.
+ */
+export const caseNotes = {
+  pop: {
+    title: 'Case note: keeping POP running',
+    rows: [
+      ['What it is', "A supplemental data feed to the FAA's SWIM network. ABACUS and CountOps use its data to count and validate air traffic."],
+      ['Scale', 'Over 150 sites nationwide, including Alaska.'],
+      ['What we did', 'Virtualized the system, rolled out and sustain new hardware, and run tier one and tier two support with a hotline and sustainment calls.'],
+      ['My part', 'Task Lead: the task order, staffing and budget through technical delivery, plus my own engineering work.'],
+      ['Left out', 'Architecture and site details, for security.'],
+    ],
+  },
+  nasa: {
+    title: 'Case note: the NOS Testbed interface',
+    rows: [
+      ['What it is', "A graphical interface for the NOS Testbed at NASA's Earth Science Technology Office."],
+      ['Timeline', 'Built in one month in summer 2023.'],
+      ['How', 'User testing, revisions from the feedback, then technical documentation and a user manual.'],
+      ['Result', 'Presented to stakeholders at NASA Headquarters.'],
+    ],
+  },
 } as const;

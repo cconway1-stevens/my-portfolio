@@ -523,3 +523,17 @@ If it was math tutoring: [subjects, grade levels, number of students, and one ou
 - https://www.dice.com/career-advice/how-to-create-a-project-portfolio-that-will-actually-land-you-a-job
 - https://resumeworded.com/lead-a-team-resume-key-advice
 - https://underdog.io/blog/software-engineer-portfolio
+
+---
+
+## 10. Review pass (December 21, 2026)
+
+Applied from an outside review Cameron shared, on this branch only:
+
+- Credibility: every percentage claim removed from role bullets; counts Cameron gave (100+, 200+, 20+, 50+, 10+, team of 5, $8,000) kept. Section 9.3 drafts now live, without the bracketed blanks.
+- Resident Assistant and STEM Mathematics Tutor bullets replaced with best guesses at Cameron's request, based on Stevens' own pages for Residence Life (live-in floor staff, on-call duty, programs, conflict resolution, referrals, facility reporting) and the Art Harper Saturday Academy (Saturday math course, math lab and project design course for sophomores who finished Algebra I). Cameron to confirm.
+- The original peer support bullets (now off the page) are in git history if any of them belong to another role.
+- Signal: toolbox cut to Primary, Supporting and Familiar (best guess, Cameron to confirm); office, accounting and audio tools dropped. Case notes added for POP and the NASA NOS Testbed interface, using only Cameron's own facts.
+- Polish: quick links at the top of the short version, "Engineering portfolio" in place of "first draft", stats chip reads "Live stats" until it has a reading, GitHub and LinkedIn no longer repeated in the footer, honeypot field hidden from screen readers, updated meta description.
+
+Sources: https://www.stevens.edu/student-life/the-stevens-experience/living-at-stevens/office-of-residential-education and https://www.stevens.edu/admissions/pre-college-programs/art-harper-saturday-academy

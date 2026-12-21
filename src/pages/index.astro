@@ -9,7 +9,7 @@ import TitleBlock from '../components/TitleBlock.astro';
 import BlueprintDrawing from '../components/BlueprintDrawing.astro';
 import Role from '../components/Role.astro';
 import { chapters, sceneRevs } from '../data/chapters';
-import { currentRole, intro, jobs, links, projects, skills } from '../data/portfolio';
+import { caseNotes, currentRole, intro, jobs, links, projects, skills } from '../data/portfolio';
 import { formEndpoint, formMode } from '../data/hosting';
 
 const byId = Object.fromEntries(chapters.map((c) => [c.id, c]));
@@ -27,16 +27,6 @@ const storyChapters = chapters.filter((c) => c.jobs);
 const isScene = (rev: string) => (sceneRevs as string[]).includes(rev);
 const recentRoles = [...jobs].sort((a, b) => b.startDate.localeCompare(a.startDate)).slice(0, 3);
 
-const featuredSkillNames = [
-  'Software Development',
-  'Data Analysis and Machine Learning',
-  'Front-end Development',
-  'UI/UX Design',
-];
-const featuredSkills = featuredSkillNames
-  .map((n) => skills.find((s) => s.name === n))
-  .filter((s): s is (typeof skills)[number] => Boolean(s));
-const otherSkills = skills.filter((s) => !featuredSkillNames.includes(s.name));
 const itemNo = (i: number) => String(i + 1).padStart(2, '0');
 
 // The boot log on the Rev F screen. Decoration: the same facts are in the page's headings.
@@ -74,7 +64,7 @@ const bootLines: [string, string][] = [
       <div class="zones zones-side" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="kicker">Portfolio, first draft</p>
+          <p class="kicker">Engineering portfolio</p>
           <h1 id="start-title"><span class="lettering">Cameron Conway</span></h1>
           <p class="tagline">
             Task Lead at P17 Solutions. As you scroll, a Raspberry Pi mount goes from pencil
@@ -96,6 +86,12 @@ const bootLines: [string, string][] = [
   <section id="short-version" class="chapter" data-chapter data-rev="A" aria-labelledby="short-version-title">
     <div class="inner">
       <ChapterHeading chapter={byId['short-version']} />
+      <ul class="quick-links" aria-label="Quick links">
+        <li><a class="button primary" href={links.resumePdf}>Resume (PDF)</a></li>
+        <li><a class="button" href={links.linkedin}>LinkedIn</a></li>
+        <li><a class="button" href={links.github}>GitHub</a></li>
+        <li><a class="button" href={`mailto:${links.email}`}>Email</a></li>
+      </ul>
       <p class="lede">{intro.description1}</p>
       <dl class="facts">
         <div class="sketch-box reveal">
@@ -112,17 +108,7 @@ const bootLines: [string, string][] = [
         </div>
         <div class="sketch-box reveal">
           <dt>Strengths</dt>
-          <dd>Software development, UI/UX design, research, project management and teaching.</dd>
-        </div>
-        <div class="sketch-box reveal">
-          <dt>Get in touch</dt>
-          <dd>
-            <ul>
-              <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
-              <li><a href={links.linkedin}>LinkedIn</a></li>
-              <li><a href={links.resumePdf}>Resume (PDF)</a></li>
-            </ul>
-          </dd>
+          <dd>Leading engineering teams, nationwide system sustainment, software development, UI/UX design and research.</dd>
         </div>
       </dl>
     </div>
@@ -148,6 +134,14 @@ const bootLines: [string, string][] = [
               .map((job) => (
                 <Role job={job} />
               ))}
+            {c.id === 'research' && (
+          <aside class="case-note panel reveal" aria-labelledby="case-nasa">
+            <h3 id="case-nasa">{caseNotes.nasa.title}</h3>
+            <dl>
+              {caseNotes.nasa.rows.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+            </dl>
+          </aside>
+            )}
           </div>
         </div>
       </section>
@@ -170,6 +164,12 @@ const bootLines: [string, string][] = [
             {currentRole.highlights.map((h) => <li>{h}</li>)}
           </ul>
         </article>
+        <aside class="case-note panel reveal" aria-labelledby="case-pop">
+          <h3 id="case-pop">{caseNotes.pop.title}</h3>
+          <dl>
+            {caseNotes.pop.rows.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+          </dl>
+        </aside>
         <aside class="resources panel reveal" aria-labelledby="now-resources">
           <h3 id="now-resources">Learn more about the systems</h3>
           <ul>
@@ -260,17 +260,17 @@ const bootLines: [string, string][] = [
           </div>
           <p class="term-cmd" aria-hidden="true">cameron@pi-mount:~$ cat toolbox.txt</p>
         <table class="bom">
-          <caption class="visually-hidden">Main skill areas and the tools in each</caption>
+          <caption class="visually-hidden">Skills, from the tools I use most to the ones I know</caption>
           <thead>
             <tr>
               <th scope="col">Item</th>
-              <th scope="col">Area</th>
+              <th scope="col">Level</th>
               <th scope="col">Tools</th>
             </tr>
           </thead>
           <tbody>
             {
-              featuredSkills.map((g, i) => (
+              skills.map((g, i) => (
                 <tr>
                   <td class="item">{itemNo(i)}</td>
                   <th scope="row">{g.name}</th>
@@ -280,30 +280,6 @@ const bootLines: [string, string][] = [
             }
           </tbody>
         </table>
-        <details class="more-skills">
-          <summary>{otherSkills.length} more skill areas</summary>
-          <table class="bom">
-            <caption class="visually-hidden">More skill areas and the tools in each</caption>
-            <thead>
-              <tr>
-                <th scope="col">Item</th>
-                <th scope="col">Area</th>
-                <th scope="col">Tools</th>
-              </tr>
-            </thead>
-            <tbody>
-              {
-                otherSkills.map((g, i) => (
-                  <tr>
-                    <td class="item">{itemNo(i + featuredSkills.length)}</td>
-                    <th scope="row">{g.name}</th>
-                    <td>{g.tags.join(', ')}</td>
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </details>
         </div>
       </div>
     </div>
@@ -324,12 +300,12 @@ const bootLines: [string, string][] = [
 
       <div class="contact-grid">
         <div>
-          <ul class="contact-links">
+          <ul class="contact-links contact-row">
             <li><a href={`mailto:${links.email}`}>Email {links.email}</a></li>
             <li><a href={links.calendly}>Book a meeting on Calendly</a></li>
             <li><a href={links.linkedin}>Connect on LinkedIn</a></li>
             <li><a href={links.github}>See my code on GitHub</a></li>
-            <li><a href={links.resumePdf}>Download my resume (PDF)</a></li>
+            <li><a href={links.resumePdf}>Resume (PDF)</a></li>
           </ul>
         </div>
 
@@ -354,7 +330,7 @@ const bootLines: [string, string][] = [
             >
               <h3>Send a message</h3>
               {formMode === 'netlify' && <input type="hidden" name="form-name" value="contact" />}
-              <p class="hp">
+              <p class="hp" aria-hidden="true">
                 <label>
                   Leave this field empty{' '}
                   <input

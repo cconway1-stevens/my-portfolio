@@ -1249,6 +1249,54 @@ html.no-webgl .stage-window {
 }
 
 
+/* Case notes: a short, redacted summary of a real system */
+.case-note h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.case-note dl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.case-note dl > div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.case-note dt {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dk-soft);
+}
+
+.case-note dd {
+  margin: 0;
+  color: var(--dk-ink);
+}
+
+@media (min-width: 40rem) {
+  .case-note dl > div {
+    grid-template-columns: 9rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+}
+
+/* Quick links at the top of the short version */
+.quick-links {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
 /* ------------------------------------------------------------------
    Projects: each one a detail drawing that renders from its sketch
    ------------------------------------------------------------------ */
