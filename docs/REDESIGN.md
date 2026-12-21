@@ -245,3 +245,277 @@ highlights shift as you scroll or move the mouse.
   baked in.
 - Reference: What the Rain Saw adds brush-stroke relief on top of its paint filter
   (https://tympanus.net/codrops/2026/12/02/what-the-rain-saw/).
+
+## 9. Role wording drafts (not live yet)
+
+These drafts come from research into how recruiters screen engineers in 2025 and 2026. Nothing here is on the live site yet. Text in [square brackets] needs a fact from Cameron before it ships.
+
+
+### 9.1. Key takeaways from the research
+
+1. **Automatic ATS rejection is mostly a myth; volume is the real filter.** In Enhancv's recruiter interviews, only two recruiters said their systems reject on content or match score. Automated knockouts are for hard requirements (work authorisation, clearance, degree, location). Technical roles can draw 2,000+ applicants, so a human skims fast and early applicants get seen first. Source: https://news.clearancejobs.com/2026/07/29/recruiters-reveal-ats-doesnt-kill-your-resume-its-overwhelming-volume/
+2. **Keyword matching is real but basic, and newer tools match meaning.** A former Meta, Google and Uber recruiter describes most ATS as "keyword matching and basic inference" and advises using the posting's exact job title and terms. Built In (Sept 2026) adds that newer AI screeners match synonyms, so stuffing exact phrases "won't do you any good"; work the employer's language in only where it is true. Sources: https://wellfound.com/blog/stop-overthinking-ai-what-recruiters-actually-see-when-you-apply and https://builtin.com/articles/ai-resume-screening-writing-advice
+3. **The first skim is about 7 seconds and lands on titles, employers and dates.** Ladders' 2018 eye tracking study measured 7.4 seconds; simple layouts with clear headings and bulleted accomplishments did best, while clutter, columns and long sentences did worst. So titles, companies and dates must be accurate and easy to find. Sources: https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-74-seconds/541582/ and https://mentorcruise.com/blog/what-a-software-engineer-resume-needs-to-get-interviews-ats-and-the-6-second-sca/
+4. **Write each bullet as action, scope, outcome.** Open with a past tense verb that shows ownership, state the size of the system, team or work, then say what changed. "Talk about what you did," not what the team did. Sources: https://mentorcruise.com/blog/what-a-software-engineer-resume-needs-to-get-interviews-ats-and-the-6-second-sca/ and https://ocs.yale.edu/resources/writing-impactful-resume-bullets/
+5. **Only claim numbers you can defend in an interview.** Interviewers probe numbers on the phone screen; overstated scope or false precision is spotted "in 60 seconds." Use operational measures you actually know (time, error rate, people, volume). Source: https://www.techinterview.org/post/3233474604/quantifying-impact-engineering-resume/?format=md
+6. **No number? Use scope, frequency, ranges, or an observable change.** Honest ranges ("7 to 12 students a year"), frequency ("40 to 50 a week") and scale (people served, team size) are fine. If no reliable figure exists, describe what changed, such as a manual step nobody does anymore. Sources: https://www.themuse.com/advice/how-to-quantify-your-resume-bullets-when-you-dont-work-with-numbers and https://mentorcruise.com/blog/what-a-software-engineer-resume-needs-to-get-interviews-ats-and-the-6-second-sca/
+7. **Duty lists read like a job description.** "Responsible for" tells a recruiter nothing about how you performed. Ask: what did I do that someone else in the role might not have, and what would this job look like done badly? Sources: https://enhancv.com/blog/what-are-red-flags-on-a-resume and https://askamanager.org/2014/02/how-to-rewrite-your-resume-to-focus-on-accomplishments-not-just-job-duties.html
+8. **Trust is low in 2026, so generic or inflated text costs more.** Greenhouse's Nov 2026 survey of 1,347 recruiters and hiring managers: 90% of U.S. employers believe they turned away real candidates whose applications seemed fake or AI generated; 49% have seen claimed skills candidates did not have. Vague, polished, unverifiable claims now look like a risk. Source: https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications
+9. **Buzzwords without evidence are dismissed as fluff.** LinkedIn's own analysis of overused profile words (passionate, strategic, expert, creative, excellent) recommends replacing them with concrete evidence rather than a different buzzword. Sources: https://www.cbsnews.com/news/linked-in-resume-tips-buzzwords (2017, still cited) and https://enhancv.com/blog/what-are-red-flags-on-a-resume
+10. **Skills section: only what you can discuss, grouped, tied to evidence.** Dice: "don't ever list a skill you don't know"; group by category and show where you used it. MentorCruise suggests about 8 to 12 relevant tools per group. Sources: https://www.dice.com/career-advice/customize-resumes-technical-skills-section and https://mentorcruise.com/blog/what-a-software-engineer-resume-needs-to-get-interviews-ats-and-the-6-second-sca/
+11. **For a lead, state team size, the kind of leadership, and which actions were yours.** Keep the official title and clarify in a note if needed; name specific practices you introduced. Source: https://resumeworded.com/lead-a-team-resume-key-advice
+12. **A portfolio must match the resume and show evidence, not claims.** Dice: consistency between portfolio and resume, business relevance, clear stories (situation, task, action, result). Underdog.io: "Every claim needs an exhibit a stranger can open"; for leads, show judgment (trade-offs, failures, ownership boundaries), with sanitised write-ups where work is confidential. A half-built portfolio hurts more than none. Sources: https://www.dice.com/career-advice/how-to-create-a-project-portfolio-that-will-actually-land-you-a-job, https://underdog.io/blog/software-engineer-portfolio and https://wellfound.com/blog/stop-overthinking-ai-what-recruiters-actually-see-when-you-apply
+
+---
+
+### 9.2. Rewritten intro and contact paragraphs
+
+#### intro.description1 (current)
+> I'm a software engineer with a passion for solving tough problems and sparking innovation. I thrive on teamwork, collaborating with clients and dev squads to deliver top-notch results. ...
+
+#### intro.description1 (draft)
+> I'm a software engineer and team lead at P17 Solutions. I work on POP, the Proxy Offload Program, a supplemental data feed to the FAA's System Wide Information Management (SWIM) network, and I lead a team of about 15. Before P17 I worked with clients on software projects at F&S Digital, built an interface for a NASA Earth Science Technology Office testbed, did DoD-funded research at Stevens Institute of Technology, and taught engineering and STEM labs.
+
+Shorter alternative (if the hero needs two lines):
+> Software engineer and team lead at P17 Solutions, leading a team of about 15 on an FAA data feed that supplements SWIM. Earlier: client software at F&S Digital, a NASA testbed interface, and DoD-funded research at Stevens.
+
+#### intro.description2 (current)
+> Thanks for stopping by my little corner of the internet. Dive in, explore my work, and let's make something awesome together. ... Hit that button and let's brew up some great ideas!
+
+#### intro.description2 (draft)
+> I'm open to conversations about software engineering and engineering lead roles, and about the work on this page. Email is the fastest way to reach me. You can also book a time on my calendar or find me on LinkedIn and GitHub.
+
+(Swap the first sentence for whatever Cameron actually wants: open to roles, open to contract work, or just happy to talk. Do not claim "open to work" unless that is true; current employers read portfolios too.)
+
+---
+
+### 9.3. Roles (newest first)
+
+#### Software Engineer and Team Lead · P17 Solutions · [start date] to present
+**Summary:** Software engineer and team lead on POP, a supplemental data feed to the FAA's SWIM network.
+
+- Lead a team of about 15 on POP (Proxy Offload Program), a supplemental data feed to the FAA's System Wide Information Management (SWIM) network. Promoted from software engineer to team lead in October 2026.
+- Write software for POP while leading the team [what you build: e.g. which services, parsers, message handling, tests; languages and platforms].
+- Support the FAA stakeholders who depend on POP data, including ABACUS and CountOps, the FAA's air traffic count systems [what you do for them: requirements, data quality checks, release coordination?].
+- [result: one concrete outcome since you started, e.g. a release shipped, a defect class removed, a process the team adopted, and how you know]
+
+**Questions for Cameron**
+- What is your official title, and when did you start at P17?
+- What do you and the team build or operate day to day? Which languages, frameworks, cloud or on-prem platforms, and message formats?
+- How is the team of about 15 made up (developers, testers, analysts), and is it engineers reporting to you or a project team you coordinate?
+- One or two results you can stand behind: uptime, latency, data volume, defects fixed, a delivery milestone, a practice you introduced as lead.
+- Is there anything about POP, ABACUS or CountOps you are not allowed to say publicly? (Check with P17 before publishing.)
+- Do you hold a security clearance or public trust? It is a top knockout filter for federal contract roles, but list it only if you are comfortable sharing it.
+
+---
+
+#### Electrical Engineering Lab Instructor · Stevens Institute of Technology · Sep 2023 to May 2024
+**Summary:** Ran an undergraduate electrical engineering lab course at Stevens.
+
+- Ran an undergraduate electrical engineering lab course [course name, number of students and sections], supervising lab projects from start to each milestone.
+- Revised the lab curriculum with faculty [what you added or changed].
+- Gave students one-on-one and group feedback on lab work and written reports.
+- Kept oscilloscopes, signal generators and multimeters calibrated and the lab running safely.
+
+**Questions for Cameron**
+- Which course, how many students, how many sections per week?
+- What specifically did you change in the curriculum, and did it stick after you left?
+
+---
+
+#### Administrative Graduate Assistant · Art Harper Saturday Academy · Aug 2023 to May 2024
+**Summary:** Coordinated operations for a Saturday STEM academy with a staff of about 18.
+
+- Managed an $8,000 discretionary budget and coordinated scheduling, resources and events with a staff of about 18.
+- Reviewed 200+ applications a year and coordinated interviews for incoming participants.
+- Served as the main contact for 100+ students and parents.
+- Organized 20+ events a year and represented the academy and its NSF-funded STEM PUSH work at annual conferences [result: what changed, and how you know].
+
+**Questions for Cameron**
+- The current text claims a 50% rise in engagement and retention, a 15% rise in funding, a 60% improvement in student performance and a 40% rise in community involvement. Which of these were measured, by whom, and against what baseline? If none can be backed up, leave them out.
+- Were the Pittsburgh DEI in STEM conferences (now listed under Resident Assistant) part of this role? If so, name them here.
+
+---
+
+#### Systems Researcher · NASA [confirm employer of record] · May 2023 to Sep 2023
+**Summary:** Built a graphical interface for the NOS Testbed at NASA's Earth Science Technology Office in one summer.
+
+- Built a graphical user interface for the NOS Testbed at NASA's Earth Science Technology Office (ESTO) in one month [stack used].
+- Ran user testing and revised the interface from the feedback [result: number of testers, and what they could do afterwards that they could not before].
+- Presented the finished interface to stakeholders at NASA Headquarters.
+- Wrote the technical documentation and user manual for the interface.
+
+**Questions for Cameron**
+- Were you employed by NASA, or did you work on a NASA ESTO project through Stevens (the location says Hoboken)? Background checks verify the employer, so the company line must match. If it was through Stevens, use "Stevens Institute of Technology (NASA ESTO project)".
+- What did you build it with (language, framework)?
+- Is NOS the New Observing Strategies testbed? Spelling it out helps readers.
+- The current text says "40% increase in user satisfaction" and "record one-month timeframe." How was satisfaction measured, and whose record? If you cannot say, drop both.
+- Can you show a screenshot or a public link? That is the kind of exhibit a portfolio should have.
+
+---
+
+#### Graduate Research Assistant (DoD-funded project) · Stevens Institute of Technology · Dec 2022 to Aug 2023
+**Summary:** Ran experiments on sustainable wastewater treatment for a Department of Defense funded research project.
+
+- Ran experiments on sustainable wastewater treatment technologies as one of a 5-person research team on a DoD-funded project [result: nutrient removal improvement; the current text says 15%].
+- Operated and calibrated IC and HPLC instruments to collect and analyze experimental data.
+- Published the findings in a peer-reviewed journal [citation: authors, title, journal, year, link].
+- Presented the research at national conferences [names and years].
+
+**Questions for Cameron**
+- Is the 15% nutrient removal figure from your own measurements? If yes, keep it and name the baseline (compared with what?). If not, leave it out.
+- Full citation for the paper and your author position.
+- Which conferences, and did you present a talk or a poster?
+- The title "Graduate Research Assistant for DoD" reads as if DoD employed you. Suggest the title above unless DoD was the employer.
+
+---
+
+#### Head Teaching Assistant · Art Harper Saturday Academy · Sep 2022 to Aug 2023
+**Summary:** Led and trained the teaching assistants and tutors for a Saturday STEM academy serving students from disadvantaged communities.
+
+- Trained, supported and evaluated [number] teaching assistants and tutors.
+- Helped recruit and select new teaching assistants and tutors.
+- Built teaching strategies and curricula with academy staff, matched to student needs [one example].
+- Acted as liaison to partner schools, community organizations and volunteers.
+
+**Questions for Cameron**
+- How many TAs and tutors did you lead, and how many students did they serve?
+- One thing you changed in how TAs were trained or evaluated.
+
+---
+
+#### Junior Software Engineer · F&S Digital · May 2022 to [end date]
+**Summary:** Junior software engineer working directly with clients on requirements, planning and delivery.
+
+- Led a team of 5 developers on client projects, meeting requirements ahead of deadline and under budget [confirm, and name one project; the current 20% productivity figure needs a source or should go].
+- Planned and delivered 10+ software development projects for clients including [confirm: State Farm, Electronic Arts, StubHub] [what you built: product type, stack].
+- Ran 50+ customer interviews to gather software requirements [result: what changed in the requirements or the product].
+- Served as the main point of contact between clients and the development team, and worked with vendors including the Greater Atlantic City Chamber and the Garden State Film Festival.
+
+**Questions for Cameron**
+- When did this role end? It is still marked as current (endDate null) while you are at P17.
+- Were Netflix, Amazon, Dell, State Farm, Electronic Arts, StubHub, Hard Rock, Outback Steakhouse and VSCO direct clients of F&S Digital, and are you allowed to name them? The list sits next to local organizations, so a recruiter will ask. Name only clients you can explain in an interview.
+- What did you actually build? Languages, frameworks, the kind of product. This role is the main software evidence before P17 and currently names no technology.
+- How did a junior title lead a team of 5? Say it plainly (for example "led a 5-person project team") so it does not read as inflated.
+- The 30%, 25%, 40%, 20% and 35% figures: which were measured, and how? Drop any you cannot back up. The "cutting-edge solutions that reduced technological challenges by 40%" bullet was removed because it does not say what was built.
+
+---
+
+#### Technical Support and Media Relations Specialist · Ocean Heights Auto and Tire · Sep 2021 to [end date]
+**Summary:** Handled customer technical support and ran the social media and web channels for an auto and tire shop.
+
+- Answered customer technical questions about automotive products and services.
+- Managed the shop's social media, website and blog [platforms, posting frequency, any change in reach or traffic].
+- Handled media inquiries and worked with local media outlets and influencers [one example].
+
+**Questions for Cameron**
+- Is this still current? It is marked endDate null since 2021.
+- Was it part-time or seasonal? For engineering roles, consider moving it to a one-line "Other experience" entry or dropping it.
+- Title in the data says "Media Relation"; corrected here to "Media Relations". Confirm.
+
+---
+
+#### Biomedical and Technical Engineering Intern · US Instruments INC · May 2021 to Sep 2021
+**Summary:** Engineering intern working on device repair, diagnostic tools and customer feedback driven UI changes.
+
+- Diagnosed and repaired microchips for Parks Flow Lab devices.
+- Helped build new diagnostic tools [result: the current text says diagnosis time fell by about 2 to 3 weeks; from what to what?].
+- Updated UI and UX protocols based on customer feedback [what changed for users].
+- Ran annual maintenance checks on terminals and gave technical support to clients.
+
+**Questions for Cameron**
+- The 16% efficiency and 20% satisfaction figures: how were they measured? Drop if unknown.
+- "2 to 3 weeks" faster diagnosis: what was the turnaround before and after?
+- Confirm the product name "Parks Flow Lab" spelling.
+
+---
+
+#### Lab Assistant · Art Harper Saturday Academy · Sep 2020 to May 2022
+**Summary:** Ran hands-on STEM lab sessions for high school students.
+
+- Ran hands-on STEM experiments for high school students and gave one-on-one help during lab sessions.
+- Designed lab activities and projects with teaching staff and fit them to the curriculum [result: what changed, and how you know].
+- Prepared and maintained lab equipment, tracked inventory and ordered supplies.
+- Compiled and analyzed lab data that informed changes to teaching methods and lab procedures.
+
+**Questions for Cameron**
+- "Improving practical understanding by 87%" is the clearest example of a number a recruiter will not believe. Was there a pre and post test? If not, remove it.
+- How many students per session or per term?
+
+---
+
+#### Resident Assistant · Stevens Institute of Technology · Aug 2020 to May 2024
+**Summary:** [Confirm] Resident assistant for a Stevens residence hall.
+
+Draft, using only the RA tasks that appear in the site's skills list:
+- Handled incident reports, maintenance requests and room transfers for [number] residents in [hall].
+- Resolved conflicts between residents and connected them with support resources.
+
+**Questions for Cameron**
+- The current bullets describe academy administration, CRM software and the STEM PUSH grant, not residence life. They look copied from the Art Harper roles. What did you actually do as an RA, and for how many residents?
+- Should the STEM PUSH and Pittsburgh conference bullets move to the Administrative Graduate Assistant role?
+- The "50% enrollment increase" and "24% participation increase" claims: which role do they belong to, and can you back them up?
+
+---
+
+#### STEM Mathematics Tutor · Art Harper Saturday Academy · Mar 2019 to May 2020
+**Summary:** [Confirm] The title says math tutor; the bullets describe peer mental health support.
+
+If the bullets are right (and the title should change):
+- Gave peer support to 100+ students.
+- Ran 15 workshops on stress management, mental health awareness and coping strategies [result: the current text says counseling participation rose 20%; how was that measured?].
+- Created mental health education materials that reached 500+ students, and helped organize awareness events attended by 300+ students.
+- Worked with professional counselors to build and run peer support programs.
+
+If it was math tutoring: [subjects, grade levels, number of students, and one outcome].
+
+**Questions for Cameron**
+- Which is right, the title or the bullets? This is the most obvious mismatch on the page.
+- Did the tutoring and peer support happen in the same role?
+
+---
+
+#### Flags across the page
+- **Two roles marked current that probably ended:** F&S Digital (since May 2022) and Ocean Heights Auto and Tire (since Sep 2021). With P17 as the current job, three "present" roles will confuse the 7-second skim.
+- **Miscategorised content:** Resident Assistant and STEM Mathematics Tutor bullets do not match their titles.
+- **Show the Art Harper progression as one story.** Tutor (2019), Lab Assistant (2020), Head TA (2022), Administrative Graduate Assistant (2023) is a clear four-year progression into leadership, useful context for the P17 team lead promotion. Group them under one company heading.
+- **Employer names must survive a background check:** NASA and "for DoD" titles likely need "Stevens Institute of Technology" as the employer.
+- **Cut every percentage that cannot be explained in one sentence.** The page currently has about 20.
+- **Skills section is too long to be credible** (over 80 tags, including Ruby on Rails, PHP, Kubernetes, Hugging Face, QuickBooks, Audacity). Trim each group to the 8 to 12 tools Cameron could discuss in an interview, and drop Accounting Software, Audio Editing and Document Editing for engineering audiences.
+- **No education entry is visible in this file.** The graduate roles imply a Stevens degree; add degree and year if it is not shown elsewhere.
+
+---
+
+### 9.4. Top questions for Cameron (at most 10)
+
+1. At P17: official title, start date, what you and the team build day to day (languages, platforms), and one result you can stand behind.
+2. Do you hold a clearance or public trust you are willing to list? Is there anything about POP you must not say publicly?
+3. F&S Digital: end date, what you built and with which technology, and which named clients you can publicly claim.
+4. Ocean Heights Auto and Tire: still current? Keep, shorten to one line, or drop?
+5. NASA and DoD roles: was Stevens the employer of record?
+6. DoD research: full journal citation, your author position, the conferences, and whether the 15% figure is your own measured result.
+7. Resident Assistant: what you actually did and for how many residents; where the STEM PUSH bullets belong.
+8. STEM Mathematics Tutor: is the role tutoring or peer support?
+9. For each remaining percentage: how was it measured? If you cannot say, may we delete it?
+10. Degree, major and graduation year from Stevens.
+
+---
+
+### 9.5. Sources
+
+- https://news.clearancejobs.com/2026/07/29/recruiters-reveal-ats-doesnt-kill-your-resume-its-overwhelming-volume/
+- https://wellfound.com/blog/stop-overthinking-ai-what-recruiters-actually-see-when-you-apply
+- https://builtin.com/articles/ai-resume-screening-writing-advice
+- https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-74-seconds/541582/
+- https://mentorcruise.com/blog/what-a-software-engineer-resume-needs-to-get-interviews-ats-and-the-6-second-sca/
+- https://ocs.yale.edu/resources/writing-impactful-resume-bullets/
+- https://www.techinterview.org/post/3233474604/quantifying-impact-engineering-resume/?format=md
+- https://www.themuse.com/advice/how-to-quantify-your-resume-bullets-when-you-dont-work-with-numbers
+- https://enhancv.com/blog/what-are-red-flags-on-a-resume
+- https://askamanager.org/2014/02/how-to-rewrite-your-resume-to-focus-on-accomplishments-not-just-job-duties.html
+- https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications
+- https://www.cbsnews.com/news/linked-in-resume-tips-buzzwords
+- https://www.dice.com/career-advice/customize-resumes-technical-skills-section
+- https://www.dice.com/career-advice/how-to-create-a-project-portfolio-that-will-actually-land-you-a-job
+- https://resumeworded.com/lead-a-team-resume-key-advice
+- https://underdog.io/blog/software-engineer-portfolio
