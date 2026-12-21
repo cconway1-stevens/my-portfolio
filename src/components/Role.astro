@@ -20,7 +20,7 @@ const rest = job.responsibilities.slice(2);
 const id = `role-${job.title}-${job.company}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 ---
 
-<article class="role reveal" aria-labelledby={id}>
+<article class="role reveal render" aria-labelledby={id}>
   <h3 id={id}>{job.title}</h3>
   <p class="meta">
     <strong>{job.company}</strong>, {job.location}<br />

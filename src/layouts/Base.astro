@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { links } from '../data/portfolio';
+import SiteStats from '../components/SiteStats.astro';
 
 interface Props {
   title?: string;
@@ -102,13 +103,17 @@ const person = {
           <li><a href="/accessibility/">Accessibility</a></li>
           <li><a href={links.github}>GitHub</a></li>
           <li><a href={links.linkedin}>LinkedIn</a></li>
+          <li hidden><button class="link-button" type="button" data-hud-show>Show site stats</button></li>
         </ul>
       </nav>
-      <p>&copy; {year} Cameron Conway</p>
+      <p>&copy; {year} Cameron Conway. Built with Astro. No trackers, no cookies.</p>
     </footer>
+
+    <SiteStats />
 
     <script>
       import { initMotionToggle } from '../scripts/motion';
+      import '../scripts/stats';
       initMotionToggle();
     </script>
   </body>

@@ -404,3 +404,16 @@ export const skills: SkillGroup[] = [
     ]
   }
 ];
+
+/**
+ * Current role, in Cameron's own words (December 2026). Details such as the
+ * start date at P17 and what the team builds are still to come from him, so
+ * nothing here goes beyond what he said.
+ */
+export const currentRole = {
+  title: 'Software Engineer and Team Lead',
+  company: 'P17 Solutions',
+  summary: 'Software engineer at P17 Solutions, leading a team of about 15 since October 2026.',
+  teamLeadSince: 'October 2026',
+  teamSize: 15,
+} as const;

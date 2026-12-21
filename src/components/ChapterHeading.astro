@@ -8,7 +8,7 @@ const { chapter } = Astro.props;
 
 <span class="ghost-num" aria-hidden="true">{chapter.number}</span>
 <div class="chapter-kicker">
-  <span class="num" aria-hidden="true">{chapter.number}</span>
+  <span class="num" aria-hidden="true"><span class="scene-word">Scene</span> {chapter.number}</span>
   {chapter.years && <span>{chapter.years}</span>}
 </div>
 <h2 id={`${chapter.id}-title`}>{chapter.title}</h2>

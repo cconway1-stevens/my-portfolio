@@ -7,7 +7,7 @@ import ChapterHeading from '../components/ChapterHeading.astro';
 import Plane from '../components/Plane.astro';
 import Role from '../components/Role.astro';
 import { chapters } from '../data/chapters';
-import { intro, jobs, links, projects, skills } from '../data/portfolio';
+import { currentRole, intro, jobs, links, projects, skills } from '../data/portfolio';
 import { formEndpoint, formMode } from '../data/hosting';
 
 const byId = Object.fromEntries(chapters.map((c) => [c.id, c]));
@@ -18,6 +18,10 @@ const images = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/
   eager: true,
 });
 const imageFor = (name: string) => images[`../assets/projects/${name}.png`].default;
+const sketches = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/sketch/*.png', {
+  eager: true,
+});
+const sketchFor = (name: string) => sketches[`../assets/projects/sketch/${name}.png`].default;
 
 const storyChapters = chapters.filter((c) => c.jobs);
 const recentRoles = [...jobs].sort((a, b) => b.startDate.localeCompare(a.startDate)).slice(0, 3);
@@ -35,15 +39,16 @@ const otherSkills = skills.filter((s) => !featuredSkillNames.includes(s.name));
 
 // Hero name, split into letters so they can unfold one by one.
 const nameWords = ['Cameron', 'Conway'];
-const letterColors = chapters.filter((c) => c.stage >= 1 && c.stage <= 5).map((c) => c.accent);
+// Light versions of the chapter colours, readable on the dark opening.
+const letterColors = ['#93c5fd', '#5eead4', '#c4b5fd', '#fdba74', '#f9a8d4'];
 
 // Numbers that count up in the short version.
 const firstYear = [...jobs].map((j) => j.startDate.slice(0, 4)).sort()[0];
 const toolCount = new Set(skills.flatMap((s) => s.tags)).size;
 const stats = [
-  { value: jobs.length, label: `roles since ${firstYear}` },
+  { value: jobs.length + 1, label: `roles since ${firstYear}` },
+  { value: currentRole.teamSize, label: 'people on the team I lead' },
   { value: projects.length, label: 'projects built and shipped' },
-  { value: skills.length, label: 'skill areas' },
   { value: toolCount, label: 'tools in the toolbox' },
 ];
 ---
@@ -71,17 +76,21 @@ const stats = [
     <div class="plane" data-plane aria-hidden="true"><Plane /></div>
   </Fragment>
 
-  <!-- 00 Start -->
+  <!-- 00 Start: the house lights go down -->
   <section
     id="start"
-    class="chapter hero stage-0"
+    class="chapter hero theater"
     data-chapter
     data-stage="0"
     data-plane-color={planeColor('start')}
     style={style('start')}
     aria-labelledby="start-title"
   >
+    <canvas class="stage-canvas" data-stage-canvas aria-hidden="true"></canvas>
+    <div class="spotlight-fallback" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
     <div class="inner">
+      <p class="now-showing"><span class="rec" aria-hidden="true"></span>Now showing: a story in eight scenes</p>
       <h1 id="start-title">
         <span class="visually-hidden">Cameron Conway</span>
         <span aria-hidden="true">
@@ -99,13 +108,13 @@ const stats = [
         </span>
       </h1>
       <p class="tagline">
-        Software engineer. Researcher. Teacher. A story told from black and white to full color.
+        Software engineer and team lead. Researcher. Teacher. Watch the story go from pencil sketch to final cut.
       </p>
       <div class="hero-actions">
         <a class="button primary" href="#short-version">Read the short version</a>
-        <a class="button" href="#first-lessons">Start the story</a>
+        <a class="button" href="#first-lessons">Roll the film</a>
       </div>
-      <p class="scroll-cue">Scroll through the story, or jump to any chapter from the index.</p>
+      <p class="scroll-cue">Scroll to play each scene, or jump to any scene from the index.</p>
     </div>
   </section>
 
@@ -122,10 +131,10 @@ const stats = [
     <div class="inner">
       <ChapterHeading chapter={byId['short-version']} />
       <p class="lede">{intro.description1}</p>
-      <ul class="stats reveal" aria-label="At a glance">
+      <ul class="stats" aria-label="At a glance">
         {
           stats.map((st) => (
-            <li>
+            <li class="render">
               <span class="stat-num">
                 <span class="visually-hidden">{st.value}</span>
                 <span aria-hidden="true" data-count={st.value}>
@@ -138,19 +147,23 @@ const stats = [
         }
       </ul>
       <dl class="facts">
-        <div>
-          <dt>Recent roles</dt>
+        <div class="render">
+          <dt>Now</dt>
+          <dd>{currentRole.summary}</dd>
+        </div>
+        <div class="render">
+          <dt>Earlier roles</dt>
           <dd>
             <ul>
               {recentRoles.map((j) => <li>{j.title}, {j.company}</li>)}
             </ul>
           </dd>
         </div>
-        <div>
+        <div class="render">
           <dt>Strengths</dt>
           <dd>Software development, UI/UX design, research, project management and teaching.</dd>
         </div>
-        <div>
+        <div class="render">
           <dt>Get in touch</dt>
           <dd>
             <ul>
@@ -205,7 +218,7 @@ const stats = [
       <ul class="projects">
         {
           projects.map((p) => (
-            <li class="reveal">
+            <li class="reveal render">
               <article class="project" aria-labelledby={`project-${p.image}`}>
                 <div class="media">
                   <Image
@@ -217,6 +230,20 @@ const stats = [
                     quality={72}
                     loading="lazy"
                   />
+                  <Image
+                    class="sketch"
+                    src={sketchFor(p.image)}
+                    alt=""
+                    widths={[480, 800]}
+                    sizes="(min-width: 64rem) 30rem, 100vw"
+                    format="webp"
+                    quality={60}
+                    loading="lazy"
+                  />
+                  <span class="render-line" aria-hidden="true" />
+                  <span class="render-label" aria-hidden="true">
+                    sketch → final
+                  </span>
                 </div>
                 <div class="body">
                   <span class="tag">{p.subtitle}</span>
@@ -249,7 +276,7 @@ const stats = [
       <div class="skill-groups">
         {
           featuredSkills.map((g) => (
-            <div class="skill-group reveal">
+            <div class="skill-group reveal render">
               <h3>{g.name}</h3>
               <ul class="chips">
                 {g.tags.map((t) => (
@@ -292,7 +319,7 @@ const stats = [
     <div class="inner">
       <span class="ghost-num" aria-hidden="true">08</span>
       <div data-landed-plane class="landed-wrap"><Plane class="landed-plane" /></div>
-      <div class="chapter-kicker"><span class="num" aria-hidden="true">08</span></div>
+      <div class="chapter-kicker"><span class="num" aria-hidden="true"><span class="scene-word">Final scene</span> 08</span></div>
       <h2 id="contact-title">{byId['contact'].title}</h2>
       <p class="lede">{intro.description2}</p>
 
@@ -369,4 +396,5 @@ const stats = [
 <script>
   import '../scripts/story';
   import '../scripts/form';
+  import '../scripts/stage';
 </script>

@@ -251,7 +251,7 @@ function buildTrail() {
   trailGrad.setAttribute('y2', String(height));
   trailGrad.replaceChildren(
     ...sections.flatMap((s) => {
-      const color = s.id === 'contact' ? '#fde68a' : getComputedStyle(s).getPropertyValue('--accent').trim() || '#111111';
+      const color = s.id === 'contact' ? '#fde68a' : s.id === 'start' ? '#d4d4d8' : getComputedStyle(s).getPropertyValue('--accent').trim() || '#111111';
       const stops = [s.offsetTop / height, (s.offsetTop + s.offsetHeight) / height];
       return stops.map((o) => {
         const stop = document.createElementNS('http://www.w3.org/2000/svg', 'stop');

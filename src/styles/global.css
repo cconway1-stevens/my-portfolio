@@ -997,11 +997,27 @@ main:focus {
 /* Hero: letters unfold like paper, and pick up a chapter colour under the pointer */
 html.js[data-motion='on'] .hero h1 .ch {
   transform-origin: 50% 0;
-  animation: unfold 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--i) * 45ms + 120ms);
+  /* "backwards" so hover can still change colour and position once the opening has played */
+  animation:
+    unfold 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
+    ink 0.9s ease backwards;
+  animation-delay:
+    calc(var(--i) * 45ms + 120ms),
+    calc(var(--i) * 45ms + 1250ms);
   transition:
     color 0.25s ease,
     transform 0.25s ease;
+}
+
+@keyframes ink {
+  from {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #e4e4e7;
+  }
+  to {
+    color: #ffffff;
+    -webkit-text-stroke: 0 transparent;
+  }
 }
 
 @keyframes unfold {
@@ -1205,6 +1221,487 @@ html[data-motion='off'] .confetti {
   .ghost-num,
   .trail,
   .confetti {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Cinema layer: the opening scene on a dark stage, scene labels, the
+   film-strip index, sketch-to-final renders and the director's monitor.
+   ------------------------------------------------------------------ */
+
+/* The opening: house lights down, a dithered spotlight on the stage */
+.theater {
+  --focus: #ffffff;
+  background: #0b0b0d;
+  color: #ffffff;
+  isolation: isolate;
+}
+
+.theater h1 {
+  color: #ffffff;
+}
+
+.theater .tagline,
+.theater .scroll-cue {
+  color: #e4e4e7;
+}
+
+.theater .button {
+  background: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.theater .button.primary {
+  background: #ffffff;
+  color: #0b0b0d;
+}
+
+.now-showing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.75rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid #52525b;
+  border-radius: 999px;
+  background: rgb(11 11 13 / 0.7);
+  color: #e4e4e7;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.now-showing .rec {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #f87171;
+  box-shadow: 0 0 0 3px rgb(248 113 113 / 0.25);
+}
+
+.stage-canvas,
+.spotlight-fallback,
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.stage-canvas {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* Without WebGL: a soft spotlight in plain CSS */
+.spotlight-fallback {
+  background:
+    radial-gradient(ellipse 30% 14% at 70% 70%, rgb(255 255 255 / 0.12), transparent 70%),
+    conic-gradient(from 168deg at 82% -10%, transparent 0deg, rgb(255 255 255 / 0.06) 12deg, transparent 26deg);
+}
+
+.hero.has-stage .spotlight-fallback {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  /* Keep the dithered light away from the text column */
+  .stage-canvas,
+  .spotlight-fallback {
+    -webkit-mask-image: linear-gradient(to right, transparent 28%, #000 62%);
+    mask-image: linear-gradient(to right, transparent 28%, #000 62%);
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .stage-canvas {
+    opacity: 0.55;
+  }
+}
+
+/* Film grain, on the dark opening only */
+.grain {
+  inset: -40%;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html.js[data-motion='on'] .grain {
+  animation: grain 0.9s steps(5) infinite;
+}
+
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-6%, 4%);
+  }
+  40% {
+    transform: translate(5%, -7%);
+  }
+  60% {
+    transform: translate(-3%, 8%);
+  }
+  80% {
+    transform: translate(7%, 2%);
+  }
+}
+
+/* Scene labels */
+.scene-word {
+  margin-right: 0.35rem;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.contact .scene-word {
+  color: #ffffff;
+}
+
+/* The chapter index as a strip of film on wide screens */
+@media (min-width: 64rem) {
+  .chapter-index ol {
+    position: relative;
+    padding-left: 1.1rem;
+  }
+
+  .chapter-index ol::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -0.75rem;
+    bottom: -0.75rem;
+    width: 0.7rem;
+    border-radius: 2px;
+    background-color: #111111;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 5px, #ffffff 5px 10px, transparent 10px 15px);
+    background-size: 4px 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+}
+
+/* Sketch to final: each card starts as a pencil outline and renders in as it reaches you */
+.render {
+  position: relative;
+}
+
+.render::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 1.5px dashed #71717a;
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.media .sketch,
+.media .render-line,
+.media .render-label {
+  display: none;
+}
+
+.project .media {
+  position: relative;
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 30%) {
+  /* The scroll-driven version replaces the simple fade-in */
+  html.js[data-motion='on'] .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html.js[data-motion='on'] .render {
+    animation: render-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 32%;
+  }
+
+  html.js[data-motion='on'] .render::before {
+    animation: pencil linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 38%;
+  }
+
+  html.js[data-motion='on'] .media .sketch {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: wipe linear both;
+    animation-timeline: view();
+    animation-range: entry 90% cover 55%;
+  }
+
+  html.js[data-motion='on'] .media .render-line {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #ffffff;
+    box-shadow:
+      0 0 14px 3px rgb(255 255 255 / 0.85),
+      0 0 0 1px var(--accent);
+    animation: scan linear both;
+    animation-timeline: view();
+    animation-range: entry 90% cover 55%;
+  }
+
+  html.js[data-motion='on'] .media .render-label {
+    display: block;
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 4px;
+    background: #111111;
+    color: #ffffff;
+    font: 600 0.6875rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    animation: label-out linear both;
+    animation-timeline: view();
+    animation-range: entry 90% cover 55%;
+  }
+
+  html.js[data-motion='on'] .theater > .inner {
+    animation: house-lights linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 85%;
+  }
+}
+
+@keyframes render-in {
+  from {
+    opacity: 0.25;
+    transform: translateY(32px) rotate(-1.1deg);
+    filter: grayscale(1) blur(0.6px);
+  }
+  60% {
+    filter: grayscale(1);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes pencil {
+  from {
+    opacity: 1;
+    transform: rotate(0.8deg) scale(1.02);
+  }
+  70% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes scan {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes label-out {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes house-lights {
+  to {
+    opacity: 0;
+    transform: translateY(-6vh) scale(0.96);
+  }
+}
+
+/* The director's monitor: live stats about this page */
+.hud {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html:not(.js) .hud,
+.hud[hidden] {
+  display: none;
+}
+
+.hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #3f3f46;
+  border-radius: 999px;
+  background: #0b0b0d;
+  color: #f4f4f5;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.25);
+}
+
+.hud-chip .hud-dot {
+  margin-right: 0.35rem;
+}
+
+.hud-chip:hover {
+  border-color: #a1a1aa;
+}
+
+.hud-dot {
+  display: inline-block;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgb(74 222 128 / 0.22);
+}
+
+.hud-panel {
+  width: min(21rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 6rem);
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid #3f3f46;
+  border-radius: 12px;
+  background: #0b0b0d;
+  color: #f4f4f5;
+  font-size: 0.8125rem;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.35);
+}
+
+.hud-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hud-grid {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.hud-grid div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px dashed #27272a;
+}
+
+.hud-grid dt {
+  color: #a1a1aa;
+}
+
+.hud-grid dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-spark {
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 0.75rem 0 0.5rem;
+  color: #4ade80;
+}
+
+.hud-note {
+  margin: 0.5rem 0 0.75rem;
+  color: #a1a1aa;
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+.hud-hide {
+  min-height: 2.25rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #52525b;
+  border-radius: 6px;
+  background: transparent;
+  color: #f4f4f5;
+  font: inherit;
+  cursor: pointer;
+}
+
+.hud :focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.link-button {
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media print {
+  .hud,
+  .stage-canvas,
+  .grain {
     display: none !important;
   }
 }
