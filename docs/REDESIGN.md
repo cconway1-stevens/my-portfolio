@@ -291,16 +291,16 @@ Shorter alternative (if the hero needs two lines):
 
 ### 9.3. Roles (newest first)
 
-#### Software Engineer and Team Lead · P17 Solutions · [start date] to present
+#### Software Engineer and Team Lead · P17 Solutions · October 2024 to present
 **Summary:** Software engineer and team lead on POP, a supplemental data feed to the FAA's SWIM network.
 
-- Lead a team of about 15 on POP (Proxy Offload Program), a supplemental data feed to the FAA's System Wide Information Management (SWIM) network. Promoted from software engineer to team lead in October 2026.
+- Lead a team of about 15 on POP (Proxy Offload Program), a supplemental data feed to the FAA's System Wide Information Management (SWIM) network. Joined as a software engineer in October 2024 and was promoted to team lead in 2025.
 - Write software for POP while leading the team [what you build: e.g. which services, parsers, message handling, tests; languages and platforms].
 - Support the FAA stakeholders who depend on POP data, including ABACUS and CountOps, the FAA's air traffic count systems [what you do for them: requirements, data quality checks, release coordination?].
 - [result: one concrete outcome since you started, e.g. a release shipped, a defect class removed, a process the team adopted, and how you know]
 
 **Questions for Cameron**
-- What is your official title, and when did you start at P17?
+- What is your official title? (Start date answered: October 2024, team lead since 2025.)
 - What do you and the team build or operate day to day? Which languages, frameworks, cloud or on-prem platforms, and message formats?
 - How is the team of about 15 made up (developers, testers, analysts), and is it engineers reporting to you or a project team you coordinate?
 - One or two results you can stand behind: uptime, latency, data volume, defects fixed, a delivery milestone, a practice you introduced as lead.

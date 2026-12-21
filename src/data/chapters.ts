@@ -92,7 +92,7 @@ export const chapters: Chapter[] = [
     number: '07',
     label: 'Now',
     title: 'Now: leading a team at P17',
-    years: '2026 to now',
+    years: '2024 to now',
     intro:
       "Software engineer and team lead at P17 Solutions, working on POP, a data feed for the FAA's SWIM network.",
     rev: 'D',
