@@ -86,3 +86,39 @@ Still open
 - DocuTransform links to the `chat-helper` repo; there is also a `DocuTransform` repo.
 - The privacy page says messages are kept only as long as needed; confirm that matches how you handle them.
 - `site` in `astro.config.mjs` and `public/robots.txt` point at the Netlify URL; change them if you use a custom domain.
+
+## 6. Round two: the cinema pass
+
+### What makes omp.sh feel cutting edge
+
+- **One strong motif, done with restraint.** A dithered, pixel-art planet glows on a near-black stage, with slow dust drifting through it. It is the only big visual, so the eye lands on it at once.
+- **Texture instead of gloss.** Film grain and ordered dithering make the screen feel physical, like a projected print rather than a flat web page.
+- **Proof that it's alive.** The numbered rail on the left (01 to 08) opens short "live" replays of the product working. Motion is used to show the real thing, not to decorate.
+- **Fast to read anyway.** Big plain headline, one accent colour, a skip link, and every section reachable in one click.
+
+### What the research says works (and stays accessible)
+
+- **Scroll-driven CSS is now everywhere.** `animation-timeline: view()` runs on the compositor with no JavaScript. Chrome has had it since version 115, Safari since 26, and Firefox shipped it in version 159 (October 2026). Older browsers simply skip the effect and show the finished page.
+- **Moving things need a stop button.** WCAG 2.2.2 (Pause, Stop, Hide) requires a way to stop anything that moves for more than five seconds. The site has a Motion toggle in the header, and the stats monitor can be hidden. WCAG 2.3.3 asks that motion triggered by scrolling can be turned off; the toggle starts from the visitor's "reduce motion" setting.
+- **Speed is part of the design.** Google's "good" Core Web Vitals are LCP at 2.5 seconds or less, INP at 200 ms or less and CLS at 0.1 or less. Heavy 3D libraries make LCP and INP worse on phones.
+- **Readable text.** Body copy is kept to about 50 to 75 characters per line (WCAG 1.4.8 sets 80 as the limit), with 4.5:1 contrast or better everywhere, including on the dark stage.
+
+### Why not three.js
+
+three.js is about 170 KB of JavaScript before any scene code, which is roughly ten times this site's whole script budget. The one 3D-looking effect needed here, a dithered spotlight with haze and dust, fits in a single fragment shader of a few dozen lines. It renders at a third of screen resolution, caps itself at 30 frames a second, pauses when off screen or in a background tab, and draws a still frame when motion is off.
+
+### What was built
+
+1. **The stage.** The opening is a dark theater with a dithered WebGL spotlight that leans toward the pointer, film grain, and a "Now showing" marquee.
+2. **Scenes.** Each chapter is a scene with a large outlined scene number, and the chapter index is drawn as a strip of film.
+3. **Sketch to final cut.** Every project image starts as a pencil sketch (made at build time by `scripts/make-sketches.mjs`) and wipes to the finished image as it scrolls into view. Role cards draw in from a dashed pencil outline.
+4. **The director's monitor.** A small live panel shows frames per second, page weight, script size, paint timings, layout shift, DOM size, scroll position and the current scene, all measured in the visitor's own browser. It can be hidden and remembers that choice.
+
+### Sources
+
+- omp.sh, studied in a browser on 21 December 2026
+- [MDN: animation-timeline](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline)
+- [W3C: Understanding SC 2.2.2 Pause, Stop, Hide](https://www.w3.org/WAI/WCAG21/Understanding/pause-stop-hide.html)
+- [W3C: Understanding SC 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions.html)
+- [web.dev: Web Vitals](https://web.dev/articles/vitals)
+- [W3C: Understanding SC 1.4.8 Visual Presentation](https://www.w3.org/WAI/WCAG21/Understanding/visual-presentation.html)
