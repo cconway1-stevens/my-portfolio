@@ -296,7 +296,7 @@ Shorter alternative (if the hero needs two lines):
 
 - Lead a team of about 15 that owns POP (Proxy Offload Program), a supplemental data feed to the FAA's System Wide Information Management (SWIM) network. Joined as a software engineer in October 2024 and was promoted to team lead in 2025.
 - Virtualized the POP system [from what to what, e.g. physical servers to VMs; platform].
-- Sustain the POP hardware fleet at sites across the country, including the rollout of new hardware [number of sites or units, if you can share it].
+- Sustain the POP hardware fleet at 144 sites nationwide, including Alaska, and rolled out new hardware across them.
 - Run tier one and tier two engineering support for POP, including the support hotline and regular sustainment calls with the FAA [who joins the calls].
 - Own documentation, technical analysis and budget control for the program.
 - Support the FAA stakeholders who depend on POP data, including ABACUS and CountOps, the FAA's air traffic count systems.
