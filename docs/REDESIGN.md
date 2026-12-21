@@ -229,3 +229,19 @@ stats monitor moves to a small "how this was made" footer link.
 - Bruno Simon's portfolio for interactive craft: https://bruno-simon.com/
 - GSAP free announcement: https://webflow.com/blog/gsap-becomes-free
 - Pencil effect in SVG: https://css-tricks.com/creating-a-pencil-effect-in-svg/
+
+### Rev D with real paint texture (impasto)
+Yes, feasible. The oil stage gets a height map of brush strokes (thick paint ridges),
+turned into a normal map and lit in the shader, so strokes catch the light and the
+highlights shift as you scroll or move the mouse.
+- Build: the Kuwahara pass for colour, a stroke height map (painted or generated along
+  the stroke direction), normals from that height, and simple lighting with a moving
+  light. Three.js or OGL, one canvas, inside an Astro island loaded after the text.
+- Cost: one or two extra full-screen passes. At reduced resolution and a 30fps cap this
+  stays light on laptops; the textures are the main download (aim under about 400 KB,
+  loaded only when Rev D is near).
+- Phones: pre-baked normal map, lower resolution, the light moves with scroll only.
+- No WebGL or reduced motion: a still, pre-rendered painted image with the lighting
+  baked in.
+- Reference: What the Rain Saw adds brush-stroke relief on top of its paint filter
+  (https://tympanus.net/codrops/2026/12/02/what-the-rain-saw/).
