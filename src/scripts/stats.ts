@@ -133,6 +133,7 @@ function refresh() {
   const s = scrollStats();
   set('scroll', `${s.pct}%`);
   set('scene', s.scene || 'Opening');
+  set('3d', document.documentElement.dataset.scene3d || 'Not loaded yet');
   set('motion', getMotion() === 'on' ? 'on' : 'off (reduced)');
 }
 

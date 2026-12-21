@@ -911,6 +911,8 @@ export function startScene(): void {
   resize();
   still();
   root.classList.add('scene-ready');
+  const tris = renderer.info.render.triangles;
+  root.dataset.scene3d = `WebGL ${renderer.capabilities.isWebGL2 ? 2 : 1}, ${Math.round(tris / 100) / 10}k triangles`;
 
   window.addEventListener('resize', () => {
     resize();
@@ -937,6 +939,7 @@ export function startScene(): void {
     running = false;
     root.classList.remove('scene-ready');
     root.classList.add('no-webgl');
+    root.dataset.scene3d = 'Off (graphics reset)';
   });
   sync();
 }

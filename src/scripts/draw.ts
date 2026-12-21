@@ -184,11 +184,16 @@ function loadScene() {
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
   if (saveData || !webglOk()) {
     root.classList.add('no-webgl');
+    root.dataset.scene3d = saveData ? 'Off (data saver)' : 'Off (no WebGL)';
     return;
   }
+  root.dataset.scene3d = 'Loading';
   import('./scene')
     .then((m) => m.startScene())
-    .catch(() => root.classList.add('no-webgl'));
+    .catch(() => {
+      root.classList.add('no-webgl');
+      root.dataset.scene3d = 'Off (could not start)';
+    });
 }
 const firstScene = sceneSheets[0];
 if (firstScene && 'IntersectionObserver' in window) {
