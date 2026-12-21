@@ -892,7 +892,7 @@ export function startScene(): void {
 
   function frame(now: number) {
     if (!running) return;
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
     last = now;
     time += dt;
     readScroll();
