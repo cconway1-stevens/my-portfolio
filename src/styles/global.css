@@ -2123,3 +2123,55 @@ html:not(.js) .hud,
 .scene-sheet .rough {
   display: none;
 }
+
+/* Shared navigation: every portfolio route stays visible at phone width. */
+.view-header .view-nav a {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.view-header .view-nav a[aria-current='page'] {
+  background: #e9e4d6;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 36rem) {
+  :root {
+    --header-h: 3.25rem;
+  }
+
+  .view-header {
+    gap: 0.125rem;
+    padding-inline: 0.375rem;
+  }
+
+  .view-header .brand {
+    display: none;
+  }
+
+  .view-header .view-nav {
+    display: block;
+    flex: 1;
+  }
+
+  .view-header .view-nav ul {
+    justify-content: space-between;
+  }
+
+  .view-header .view-nav a,
+  .view-header .motion-toggle {
+    padding-inline: 0.375rem;
+    font-size: 0.8125rem;
+  }
+
+  .view-header .motion-toggle {
+    margin-left: 0.2rem;
+  }
+
+  .view-header .motion-toggle > [aria-hidden] {
+    display: none;
+  }
+}

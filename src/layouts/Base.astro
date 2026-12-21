@@ -27,6 +27,12 @@ const {
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 const year = new Date().getFullYear();
+const page = Astro.url.pathname.replace(/\/$/, '') || '/';
+const views = [
+  { href: '/', key: '/', label: 'Overview' },
+  { href: '/timeline/', key: '/timeline', label: 'Timeline' },
+  { href: '/story/', key: '/story', label: 'Story' },
+];
 
 const person = {
   '@context': 'https://schema.org',
@@ -81,20 +87,21 @@ const person = {
   <body class={withIndex ? 'has-index' : undefined}>
     <a class="skip-link" href="#main">Skip to main content</a>
 
-    <header class="site-header">
+    <header class="site-header view-header">
       <a class="brand" href="/">Cameron Conway</a>
-      <nav class="site-nav" aria-label="Main">
+      <nav class="site-nav view-nav" aria-label="Portfolio views">
         <ul>
-          <li class="optional"><a href="/#short-version">Short version</a></li>
-          <li class="optional"><a href="/#now">Experience</a></li>
-          <li><a href="/#builds">Projects</a></li>
-          <li class="mobile-optional"><a href="/#contact">Contact</a></li>
+          {views.map((view) => (
+            <li><a href={view.href} aria-current={page === view.key ? 'page' : undefined}>{view.label}</a></li>
+          ))}
           <li><a href={links.resumePdf}>Résumé <span class="visually-hidden">(PDF)</span></a></li>
         </ul>
       </nav>
-      <button class="motion-toggle" type="button" aria-pressed="true" data-motion-toggle>
-        Motion<span aria-hidden="true">: <span data-motion-label>on</span></span>
-      </button>
+      {withIndex && (
+        <button class="motion-toggle" type="button" aria-pressed="true" data-motion-toggle>
+          Motion<span aria-hidden="true">: <span data-motion-label>on</span></span>
+        </button>
+      )}
     </header>
 
     <!-- Shared pencil filter: a slight hand wobble and graphite grain on drawn lines. -->
@@ -120,13 +127,13 @@ const person = {
           <li><a href="/#contact">Contact</a></li>
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/accessibility/">Accessibility</a></li>
-          <li hidden><button class="link-button" type="button" data-hud-show>How this page was made</button></li>
+          {withIndex && <li hidden><button class="link-button" type="button" data-hud-show>How this page was made</button></li>}
         </ul>
       </nav>
       <p>&copy; {year} Cameron Conway. Drawn in Astro, animated with GSAP, modeled in Three.js. No trackers, no cookies.</p>
     </footer>
 
-    <SiteStats />
+    {withIndex && <SiteStats />}
 
     <script>
       import { initMotionToggle } from '../scripts/motion';

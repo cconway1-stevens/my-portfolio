@@ -1,380 +1,73 @@
 ---
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
-import ChapterIndex from '../components/ChapterIndex.astro';
-import ChapterHeading from '../components/ChapterHeading.astro';
-import HeroDrawing from '../components/HeroDrawing.astro';
-import TitleBlock from '../components/TitleBlock.astro';
-import BlueprintDrawing from '../components/BlueprintDrawing.astro';
-import Role from '../components/Role.astro';
-import { chapters, sceneRevs } from '../data/chapters';
-import { caseNotes, currentRole, intro, jobs, links, projects, skills } from '../data/portfolio';
-import { formEndpoint, formMode } from '../data/hosting';
-
-const byId = Object.fromEntries(chapters.map((c) => [c.id, c]));
-
-const images = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.png', {
-  eager: true,
-});
-const imageFor = (name: string) => images[`../assets/projects/${name}.png`].default;
-const sketches = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/sketch/*.png', {
-  eager: true,
-});
-const sketchFor = (name: string) => sketches[`../assets/projects/sketch/${name}.png`].default;
-
-const storyChapters = chapters.filter((c) => c.jobs);
-const isScene = (rev: string) => (sceneRevs as string[]).includes(rev);
-const recentRoles = [...jobs].sort((a, b) => b.startDate.localeCompare(a.startDate)).slice(0, 3);
-
-const itemNo = (i: number) => String(i + 1).padStart(2, '0');
-
-// The boot log on the Rev F screen. Decoration: the same facts are in the page's headings.
-const bootLines: [string, string][] = [
-  ['[    0.000000] Booting Linux on physical CPU 0x0', 'log'],
-  ['[    0.412337] Machine model: Raspberry Pi 4 Model B', 'log'],
-  ['[    1.208114] mmc0: new high speed SDXC card at address aaaa', 'log'],
-  ['[    2.004621] eth0: link up, 1 Gbps full duplex', 'log'],
-  ['[  OK  ] Mounted the case. Torque within spec.', 'ok'],
-  ['[  OK  ] Started portfolio.service', 'ok'],
-  ['pi-mount login: cameron', 'typed'],
-  ['cameron@pi-mount:~$ ./hello', 'typed'],
-  ['CAMERON CONWAY', 'big'],
-  ['SYSTEM ONLINE', 'big online'],
-];
+import { currentRole, links } from '../data/portfolio';
+import '../styles/overview.css';
 ---
 
-<Base withIndex>
-  <Fragment slot="before-main">
-    <ChapterIndex />
-    <div class="scene" data-scene aria-hidden="true">
-      <canvas class="scene-canvas" data-scene-canvas></canvas>
-      <div class="scene-fade" data-scene-fade></div>
-      <div class="scene-legend">
-        <span>Low</span><span class="scene-legend-bar"></span><span>High</span>
+<Base title="Cameron Conway | Software Engineer & Task Lead">
+  <div class="overview">
+    <section class="brief-hero" aria-labelledby="intro-title">
+      <p class="brief-label">Engineering portfolio / at a glance</p>
+      <h1 id="intro-title">Cameron Conway</h1>
+      <p class="brief-role">Software Engineer &amp; Task Lead</p>
+      <p class="brief-lede">At P17 Solutions, I lead the team behind a supplemental FAA data feed. I manage staffing, budget, and technical delivery while continuing to work as an engineer.</p>
+      <div class="brief-actions">
+        <a class="button primary" href={links.resumePdf}>Download résumé <span class="visually-hidden">(PDF)</span></a>
+        <a class="button" href="#contact">Contact</a>
       </div>
-      <p class="scene-caption" data-scene-caption></p>
-    </div>
-  </Fragment>
-
-  <!-- Sheet 01, Rev A: the opening drawing on graph paper -->
-  <section id="start" class="chapter hero" data-chapter data-rev="A" aria-labelledby="start-title">
-    <div class="sheet">
-      <div class="zones zones-top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-      <div class="zones zones-side" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="kicker">Engineering portfolio</p>
-          <h1 id="start-title"><span class="lettering">Cameron Conway</span></h1>
-          <p class="tagline">
-            Software engineer and Task Lead at P17 Solutions. I lead a team of about 15 and still write software for an FAA data-sharing program.
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#builds">Selected work</a>
-            <a class="button" href={links.resumePdf}>Résumé <span class="visually-hidden">(PDF)</span></a>
-          </div>
-          <p class="hero-story">
-            Follow a Raspberry Pi mount from pencil sketch to first boot.{' '}
-            <a href="#short-version">Start the story</a>.
-          </p>
-        </div>
-        <HeroDrawing />
-      </div>
-      <TitleBlock />
-    </div>
-  </section>
-
-  <!-- Sheet 02, Rev A: the short version -->
-  <section id="short-version" class="chapter" data-chapter data-rev="A" aria-labelledby="short-version-title">
-    <div class="inner">
-      <ChapterHeading chapter={byId['short-version']} />
-      <ul class="quick-links" aria-label="Quick links">
-        <li><a class="button primary" href={links.resumePdf}>Resume (PDF)</a></li>
-        <li><a class="button" href={links.linkedin}>LinkedIn</a></li>
-        <li><a class="button" href={links.github}>GitHub</a></li>
-        <li><a class="button" href={`mailto:${links.email}`}>Email</a></li>
-      </ul>
-      <p class="lede">{intro.description1}</p>
-      <dl class="facts">
-        <div class="sketch-box reveal">
-          <dt>Now</dt>
-          <dd>{currentRole.summary}</dd>
-        </div>
-        <div class="sketch-box reveal">
-          <dt>Earlier roles</dt>
-          <dd>
-            <ul>
-              {recentRoles.map((j) => <li>{j.title}, {j.company}</li>)}
-            </ul>
-          </dd>
-        </div>
-        <div class="sketch-box reveal">
-          <dt>Strengths</dt>
-          <dd>Leading engineering teams, nationwide system sustainment, software development, UI/UX design and research.</dd>
-        </div>
+      <dl class="brief-facts" aria-label="Current role at a glance" id="now">
+        <div><dt>Team size</dt><dd>About {currentRole.teamSize}</dd></div>
+        <div><dt>Task Lead since</dt><dd>{currentRole.taskLeadSince}</dd></div>
       </dl>
-    </div>
-  </section>
+    </section>
 
-  <!-- Sheets 03 to 06, Rev A to Rev C: experience, oldest first -->
-  {
-    storyChapters.map((c) => (
-      <section
-        id={c.id}
-        class:list={['chapter', { 'scene-sheet': isScene(c.rev) }]}
-        data-chapter
-        data-rev={c.rev}
-        aria-labelledby={`${c.id}-title`}
-      >
-        {isScene(c.rev) && <div class="stage-window" aria-hidden="true" />}
-        <div class="inner">
-          <ChapterHeading chapter={c} />
-          {c.id === 'hands-on' && <BlueprintDrawing />}
-          {c.id === 'research' && (
-            <aside class="case-note panel research-note" aria-labelledby="case-nost">
-              <h3 id="case-nost">How do you test a mission before it flies?</h3>
-              <dl>
-                <div><dt>The testbed</dt><dd>NASA’s New Observing Strategies Testbed (NOS-T) lets researchers run virtual Earth science missions and test how instruments can work together.</dd></div>
-                <div><dt>My contribution</dt><dd>At the Collective Design Lab at Stevens, I gathered user feedback, documented requirements, and used both to refine the interface prototype.</dd></div>
-              </dl>
-              <p><a href="https://ntrs.nasa.gov/citations/20210015874">NASA’s technical brief</a></p>
-            </aside>
-          )}
-          <div class="roles">
-            {jobs
-              .filter((j) => j.chapter === c.jobs)
-              .map((job) => (
-                <Role job={job} />
-              ))}
-          </div>
-        </div>
-      </section>
-    ))
-  }
-
-  <!-- Sheet 07, Rev D: now, under load -->
-  <section id="now" class="chapter scene-sheet" data-chapter data-rev="D" aria-labelledby="now-title">
-    <div class="stage-window" aria-hidden="true"></div>
-    <div class="inner">
-      <ChapterHeading chapter={byId['now']} />
-      <div class="roles">
-        <article class="role now-role panel reveal" aria-labelledby="role-now">
-          <h3 id="role-now">{currentRole.title}</h3>
-          <p class="meta">
-            <strong>{currentRole.company}</strong><br />
-            Since {currentRole.startedAt}. Task Lead since {currentRole.taskLeadSince}, team of about {currentRole.teamSize}
-          </p>
-          <ul>
-            {currentRole.highlights.map((h) => <li>{h}</li>)}
-          </ul>
+    <section class="brief-section" id="builds" aria-labelledby="work-title">
+      <p class="brief-label">01 / selected work</p>
+      <h2 id="work-title">What I’ve worked on</h2>
+      <div class="brief-work">
+        <article class="brief-card">
+          <p class="brief-label">P17 Solutions · FAA data systems</p>
+          <h3>Keeping an FAA data feed running</h3>
+          <p>Our team virtualized the system and rolled out new hardware. My role spans the task order, staffing and budget, technical delivery, and hands-on engineering.</p>
+          <a class="brief-link" href="/story/#case-pop">Read the P17 case note</a>
         </article>
-        <aside class="case-note panel reveal" aria-labelledby="case-pop">
-          <h3 id="case-pop">{caseNotes.pop.title}</h3>
-          <dl>
-            {caseNotes.pop.rows.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
-          </dl>
-        </aside>
-        <aside class="resources panel reveal" aria-labelledby="now-resources">
-          <h3 id="now-resources">Learn more about the systems</h3>
-          <ul>
-            {
-              currentRole.resources.map((r) => (
-                <li>
-                  <a href={r.href} rel="noopener">
-                    {r.label}
-                  </a>
-                  <span class="source">{r.source}</span>
-                  <span class="note">{r.note}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </aside>
+        <article class="brief-card">
+          <p class="brief-label">Stevens · NASA testbed project</p>
+          <h3>Designing an interface for virtual missions</h3>
+          <p>At Stevens, I used interviews and testing to turn user feedback into requirements and a refined interface prototype for NASA’s Earth science testbed.</p>
+          <a class="brief-link" href="/story/#case-nost">Read the testbed case note</a>
+        </article>
       </div>
-    </div>
-  </section>
+      <p class="brief-project">A personal project: <a class="brief-link" href="/story/#project-docutransform">DocuTransform</a>, a tool for converting text into documents.</p>
+    </section>
 
-  <!-- Sheet 08, Rev E: projects, printed while you read -->
-  <section id="builds" class="chapter scene-sheet" data-chapter data-rev="E" aria-labelledby="builds-title">
-    <div class="stage-window" aria-hidden="true"></div>
-    <div class="inner">
-      <ChapterHeading chapter={byId['builds']} />
-      <ol class="projects">
-        {
-          projects.map((p, i) => (
-            <li class="reveal">
-              <article class="project panel" aria-labelledby={`project-${p.image}`}>
-                <div class="media">
-                  <Image
-                    src={imageFor(p.image)}
-                    alt={p.alt}
-                    widths={[480, 800, 1200]}
-                    sizes="(min-width: 64rem) 36rem, 100vw"
-                    format="webp"
-                    quality={72}
-                    loading="lazy"
-                  />
-                  <Image
-                    class="sketch"
-                    src={sketchFor(p.image)}
-                    alt=""
-                    widths={[480, 800]}
-                    sizes="(min-width: 64rem) 36rem, 100vw"
-                    format="webp"
-                    quality={60}
-                    loading="lazy"
-                  />
-                  <span class="render-line" aria-hidden="true" />
-                  <span class="render-label" aria-hidden="true">
-                    Sketch to final
-                  </span>
-                </div>
-                <div class="body">
-                  <p class="part-no" aria-hidden="true">Detail {itemNo(i)}</p>
-                  <p class="tag">{p.subtitle}</p>
-                  <h3 id={`project-${p.image}`}>{p.title}</h3>
-                  <p>{p.description}</p>
-                  <a class="more" href={p.link}>
-                    View {p.title}
-                  </a>
-                </div>
-              </article>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
+    <section class="brief-section brief-education" aria-labelledby="education-title">
+      <p class="brief-label">02 / education</p>
+      <h2 id="education-title">Stevens Institute of Technology</h2>
+      <ul>
+        <li>M.Eng. in Engineering Management</li>
+        <li>B.E. in Software Engineering</li>
+      </ul>
+    </section>
 
-  <!-- Sheet 09, Rev F: first boot, with the toolbox read off the screen -->
-  <section id="toolbox" class="chapter scene-sheet" data-chapter data-rev="F" aria-labelledby="toolbox-title">
-    <div class="stage-window" aria-hidden="true"></div>
-    <div class="inner">
-      <ChapterHeading chapter={byId['toolbox']} />
-      <div class="terminal reveal">
-        <div class="term-bar" aria-hidden="true">
-          <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
-          <span class="term-title">cameron@pi-mount: ~</span>
-        </div>
-        <div class="term-screen">
-          <div class="term-boot" data-term-boot aria-hidden="true">
-            {bootLines.map(([text, kind]) => (
-              <span class:list={['line', kind]} data-line data-typed={kind === 'typed' || kind.startsWith('big') ? '' : undefined}>{text}</span>
-            ))}
-          </div>
-          <p class="term-cmd" aria-hidden="true">cameron@pi-mount:~$ cat toolbox.txt</p>
-        <table class="bom">
-          <caption class="visually-hidden">Skills, from the tools I use most to the ones I know</caption>
-          <thead>
-            <tr>
-              <th scope="col">Item</th>
-              <th scope="col">Level</th>
-              <th scope="col">Tools</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              skills.map((g, i) => (
-                <tr>
-                  <td class="item">{itemNo(i)}</td>
-                  <th scope="row">{g.name}</th>
-                  <td>{g.tags.join(', ')}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-        </div>
+    <section class="brief-section brief-more" id="short-version" aria-labelledby="more-title">
+      <p class="brief-label">03 / go deeper</p>
+      <h2 id="more-title">Two ways to explore</h2>
+      <div class="brief-work">
+        <a class="brief-route" href="/timeline/"><strong>Career timeline <span aria-hidden="true">→</span></strong><span>Roles and dates, newest first.</span></a>
+        <a class="brief-route" href="/story/"><strong>Engineering story <span aria-hidden="true">→</span></strong><span>From a pencil sketch to a Raspberry Pi that boots.</span></a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Sheet 10, Rev G: contact, with the finished part powered on -->
-  <section id="contact" class="chapter contact scene-sheet" data-chapter data-rev="G" aria-labelledby="contact-title">
-    <div class="stage-window" aria-hidden="true"></div>
-    <div class="inner panel">
-      <p class="stamp" aria-hidden="true">Online<span>Rev G</span></p>
-      <div class="title-strip">
-        <span class="tb-cell tb-rev" aria-hidden="true">Rev G</span>
-        <span class="tb-cell tb-stage" aria-hidden="true">Online</span>
-        <span class="tb-cell tb-sheet" aria-hidden="true">Sheet {byId['contact'].number} of {byId['contact'].number}</span>
+    <section class="brief-section brief-contact" id="contact" aria-labelledby="brief-contact-title">
+      <p class="brief-label">04 / contact</p>
+      <h2 id="brief-contact-title">Get in touch</h2>
+      <div class="brief-actions">
+        <a class="button primary" href={`mailto:${links.email}`}>Email Cameron</a>
+        <a class="button" href={links.linkedin}>LinkedIn</a>
+        <a class="button" href={links.github}>GitHub</a>
+        <a class="button" href="/story/#contact">Contact form</a>
       </div>
-      <h2 id="contact-title">{byId['contact'].title}</h2>
-      <p class="lede">{intro.description2}</p>
-
-      <div class="contact-grid">
-        <div>
-          <ul class="contact-links contact-row">
-            <li><a href={`mailto:${links.email}`}>Email {links.email}</a></li>
-            <li><a href={links.calendly}>Book a meeting on Calendly</a></li>
-            <li><a href={links.linkedin}>Connect on LinkedIn</a></li>
-            <li><a href={links.github}>See my code on GitHub</a></li>
-            <li><a href={links.resumePdf}>Resume (PDF)</a></li>
-          </ul>
-        </div>
-
-        {
-          formMode === 'none' ? (
-            <div class="contact-form">
-              <h3>Send a message</h3>
-              <p>
-                The quickest way to reach me is <a href={`mailto:${links.email}`}>email</a>, or you can{' '}
-                <a href={links.calendly}>book a time on Calendly</a>.
-              </p>
-            </div>
-          ) : (
-            <form
-              class="contact-form"
-              name="contact"
-              method="POST"
-              action={formMode === 'formspree' ? formEndpoint : '/thanks/'}
-              data-netlify={formMode === 'netlify' ? 'true' : undefined}
-              netlify-honeypot={formMode === 'netlify' ? 'company' : undefined}
-              data-ajax-form={formMode === 'formspree' ? '' : undefined}
-            >
-              <h3>Send a message</h3>
-              {formMode === 'netlify' && <input type="hidden" name="form-name" value="contact" />}
-              <p class="hp" aria-hidden="true">
-                <label>
-                  Leave this field empty{' '}
-                  <input
-                    type="text"
-                    name={formMode === 'formspree' ? '_gotcha' : 'company'}
-                    tabindex="-1"
-                    autocomplete="off"
-                  />
-                </label>
-              </p>
-              <div class="field">
-                <label for="name">Name</label>
-                <input id="name" name="name" type="text" autocomplete="name" required />
-              </div>
-              <div class="field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" required />
-              </div>
-              <div class="field">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" required />
-              </div>
-              <p class="form-note">
-                I only use these details to reply to you. See the <a href="/privacy/">privacy page</a>.
-              </p>
-              <button class="button primary" type="submit">
-                Send message
-              </button>
-              <p class="form-status" role="status" aria-live="polite" data-form-status />
-            </form>
-          )
-        }
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </Base>
-
-<script>
-  import '../scripts/story';
-  import '../scripts/form';
-  import '../scripts/draw';
-  import '../scripts/terminal';
-</script>
