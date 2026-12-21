@@ -1,48 +1,139 @@
 ---
 /**
- * The opening drawing: a paper plane laid out in pencil, the way a part is drawn
- * before anything is built. Construction lines first, then the outline, then notes.
+ * The opening drawing: a Raspberry Pi mount sketched in pencil, the board hovering where it
+ * will sit. Construction lines first, then the outline, then dimensions and notes.
+ * Drawn in isometric with the same measurements as the 3D model (1 unit = 10 mm).
  * Pure decoration: hidden from screen readers.
  */
-const P = (x: number, y: number) => `${x} ${y}`;
-const A = [72, 280];
-const B = [520, 88];
-const C = [376, 488];
-const D = [280, 344];
+type P3 = [number, number, number];
+const S = 29;
+const CX = 282;
+const CY = 352;
+const C30 = Math.cos(Math.PI / 6);
+const iso = (x: number, y: number, z: number): [number, number] => [
+  CX + (x - z) * C30 * S,
+  CY - y * S + (x + z) * 0.5 * S,
+];
+const pt = (p: P3) =>
+  iso(...p)
+    .map((n) => n.toFixed(1))
+    .join(' ');
+const poly = (pts: P3[]) => `M${pts.map(pt).join(' L')} Z`;
+const line = (a: P3, b: P3) => `M${pt(a)} L${pt(b)}`;
+
+/** The three faces you can see of a box from this angle: top, front and right. */
+function box(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) {
+  return [
+    poly([
+      [x0, y1, z0],
+      [x1, y1, z0],
+      [x1, y1, z1],
+      [x0, y1, z1],
+    ]),
+    poly([
+      [x0, y0, z1],
+      [x1, y0, z1],
+      [x1, y1, z1],
+      [x0, y1, z1],
+    ]),
+    poly([
+      [x1, y0, z0],
+      [x1, y0, z1],
+      [x1, y1, z1],
+      [x1, y1, z0],
+    ]),
+  ];
+}
+
+/** A standoff: an isometric ellipse on top and two sides down to the plate. */
+function standoff(x: number, z: number) {
+  const [tx, ty] = iso(x, 1.0, z);
+  const [bx, by] = iso(x, 0.4, z);
+  const rx = 0.34 * S * 1.22;
+  const ry = 0.34 * S * 0.7;
+  const f = (n: number) => n.toFixed(1);
+  return (
+    `M${f(tx - rx)} ${f(ty)} L${f(bx - rx)} ${f(by)} M${f(tx + rx)} ${f(ty)} L${f(bx + rx)} ${f(by)} ` +
+    `M${f(tx - rx)} ${f(ty)} a${f(rx)} ${f(ry)} 0 1 0 ${f(rx * 2)} 0 a${f(rx)} ${f(ry)} 0 1 0 ${f(-rx * 2)} 0`
+  );
+}
+
+const holes: [number, number][] = [
+  [-3.9, -2.45],
+  [1.9, -2.45],
+  [-3.9, 2.45],
+  [1.9, 2.45],
+];
+const PI_Y = 6.4;
+const base = box(-5, 5, 0, 0.4, -3.6, 3.6);
+const wall = box(-5, 5, 0.4, 5, -3.6, -3.2);
+const board = box(-4.25, 4.25, PI_Y, PI_Y + 0.14, -2.8, 2.8);
+const ports = [
+  box(2.9, 4.6, PI_Y + 0.14, PI_Y + 1.5, -2.55, -1.25),
+  box(2.9, 4.6, PI_Y + 0.14, PI_Y + 1.5, -0.8, 0.5),
+  box(2.5, 4.6, PI_Y + 0.14, PI_Y + 1.35, 1.05, 2.65),
+];
+const gussets = [-4.55, 4.55].map((x) =>
+  poly([
+    [x, 0.4, -3.2],
+    [x, 0.4, -1.5],
+    [x, 2.3, -3.2],
+  ]),
+);
+const keyholes = [-3, 3].map((x) => iso(x, 3.9, -3.2));
+
+// Dimension lines along the front and right edges of the base, and the drop arrow.
+const d1a = iso(-5, 0, 4.7);
+const d1b = iso(5, 0, 4.7);
+const d2a = iso(6.1, 0, -3.6);
+const d2b = iso(6.1, 0, 3.6);
+const d1m = iso(0, 0, 4.7);
+const d2m = iso(6.1, 0, 0);
+const arrowTop = iso(-1.2, PI_Y - 0.3, 0.6);
+const arrowEnd = iso(-1.2, 2.2, 0.6);
+const xy = (p: [number, number]) => p.map((n) => n.toFixed(1)).join(' ');
 ---
 
-<svg class="hero-drawing" viewBox="0 0 600 540" aria-hidden="true" focusable="false" data-hero-drawing>
+<svg class="hero-drawing" viewBox="0 0 600 560" aria-hidden="true" focusable="false" data-hero-drawing>
   <g class="pencil" filter="url(#pencil)">
     <g class="cons" data-draw="cons">
-      <path d="M20 302 L590 58" />
-      <path d="M548 10 L352 554" />
-      <path d="M10 280 L590 280" class="center" />
-      <path d="M280 20 L280 530" class="center" />
-      <path d="M20 255 L560 433" />
-      <path d={`M${P(400, 344)} A 120 120 0 0 0 ${P(160, 344)}`} />
-      <path d="M180 344 A 100 100 0 0 1 380 344" class="faint" />
-      <circle cx={A[0]} cy={A[1]} r="5" />
-      <circle cx={B[0]} cy={B[1]} r="5" />
-      <circle cx={C[0]} cy={C[1]} r="5" />
-      <circle cx={D[0]} cy={D[1]} r="5" />
-      <path d="M476 107 A 48 48 0 0 1 504 133" />
+      <path d={line([-7.5, 0, 0], [7.5, 0, 0])} class="center" />
+      <path d={line([0, 0, -6], [0, 0, 6])} class="center" />
+      <path d={line([0, -0.5, 0], [0, 9.2, 0])} class="center" />
+      <path d={line([-5, 0, 3.6], [-5, 0, 5.1])} />
+      <path d={line([5, 0, 3.6], [5, 0, 5.1])} />
+      <path d={line([5, 0, -3.6], [6.6, 0, -3.6])} />
+      <path d={line([5, 0, 3.6], [6.6, 0, 3.6])} />
+      {holes.map(([x, z]) => <path d={line([x, 1.0, z], [x, PI_Y, z])} class="faint" />)}
     </g>
     <g class="obj" data-draw="obj">
-      <path d={`M${P(A[0], A[1])} L${P(B[0], B[1])} L${P(C[0], C[1])} L${P(D[0], D[1])} Z`} />
-      <path d={`M${P(B[0], B[1])} L${P(D[0], D[1])} L248 472 L312 376`} />
+      {base.map((d) => <path d={d} />)}
+      {wall.map((d) => <path d={d} />)}
+      {gussets.map((d) => <path d={d} />)}
+      {holes.map(([x, z]) => <path d={standoff(x, z)} />)}
+      {
+        keyholes.map(([x, y]) => (
+          <path d={`M${(x - 8).toFixed(1)} ${y.toFixed(1)} a8 6 0 1 1 16 0 L${(x + 3.5).toFixed(1)} ${(y + 17).toFixed(1)} a3.5 2.5 0 0 1 -7 0 Z`} />
+        ))
+      }
+      {board.map((d) => <path d={d} class="board" />)}
+      {ports.map((p) => p.map((d) => <path d={d} class="board" />))}
     </g>
     <g class="dims" data-draw="dims">
-      <path d="M58 248 L506 56" />
-      <path d="M58 248 L52 234 M506 56 L500 42" />
-      <path d="M66 245 L80 236 L78 252 Z" class="head" />
-      <path d="M498 59 L484 68 L486 52 Z" class="head" />
+      <path d={`M${xy(d1a)} L${xy(d1b)}`} />
+      <path d={`M${xy(d2a)} L${xy(d2b)}`} />
+      <path d={`M${xy(arrowTop)} L${xy(arrowEnd)}`} />
+      <path d={`M${(arrowEnd[0] - 7).toFixed(1)} ${(arrowEnd[1] - 13).toFixed(1)} L${xy(arrowEnd)} L${(arrowEnd[0] + 7).toFixed(1)} ${(arrowEnd[1] - 13).toFixed(1)}`} />
     </g>
   </g>
   <g class="notes" data-draw="notes">
-    <text x="240" y="128" transform="rotate(-23 240 128)">leading edge</text>
-    <text x="516" y="150">47°</text>
-    <text x="292" y="270">datum A</text>
-    <text x="296" y="520">fold</text>
-    <text x="40" y="420">v1: does it fly?</text>
+    <text x={(d1m[0] - 34).toFixed(1)} y={(d1m[1] + 30).toFixed(1)} transform={`rotate(30 ${(d1m[0] - 34).toFixed(1)} ${(d1m[1] + 30).toFixed(1)})`}>100 mm</text>
+    <text x={(d2m[0] + 6).toFixed(1)} y={(d2m[1] + 30).toFixed(1)} transform={`rotate(-30 ${(d2m[0] + 6).toFixed(1)} ${(d2m[1] + 30).toFixed(1)})`}>72 mm</text>
+    <text x="372" y="52">Pi 4, 85 × 56</text>
+    <text x="14" y="234">drops in here</text>
+    <text x="8" y="286">M2.5 standoffs</text>
+    <text x="512" y="250">wall</text>
+    <text x="512" y="272">bracket</text>
+    <text x="236" y="548">v1: will it hold?</text>
   </g>
 </svg>

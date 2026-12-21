@@ -6,9 +6,9 @@ import ChapterIndex from '../components/ChapterIndex.astro';
 import ChapterHeading from '../components/ChapterHeading.astro';
 import HeroDrawing from '../components/HeroDrawing.astro';
 import TitleBlock from '../components/TitleBlock.astro';
-import Plane from '../components/Plane.astro';
+import BlueprintDrawing from '../components/BlueprintDrawing.astro';
 import Role from '../components/Role.astro';
-import { chapters } from '../data/chapters';
+import { chapters, sceneRevs } from '../data/chapters';
 import { currentRole, intro, jobs, links, projects, skills } from '../data/portfolio';
 import { formEndpoint, formMode } from '../data/hosting';
 
@@ -24,6 +24,7 @@ const sketches = import.meta.glob<{ default: ImageMetadata }>('../assets/project
 const sketchFor = (name: string) => sketches[`../assets/projects/sketch/${name}.png`].default;
 
 const storyChapters = chapters.filter((c) => c.jobs);
+const isScene = (rev: string) => (sceneRevs as string[]).includes(rev);
 const recentRoles = [...jobs].sort((a, b) => b.startDate.localeCompare(a.startDate)).slice(0, 3);
 
 const featuredSkillNames = [
@@ -37,23 +38,33 @@ const featuredSkills = featuredSkillNames
   .filter((s): s is (typeof skills)[number] => Boolean(s));
 const otherSkills = skills.filter((s) => !featuredSkillNames.includes(s.name));
 const itemNo = (i: number) => String(i + 1).padStart(2, '0');
+
+// The boot log on the Rev F screen. Decoration: the same facts are in the page's headings.
+const bootLines: [string, string][] = [
+  ['[    0.000000] Booting Linux on physical CPU 0x0', 'log'],
+  ['[    0.412337] Machine model: Raspberry Pi 4 Model B', 'log'],
+  ['[    1.208114] mmc0: new high speed SDXC card at address aaaa', 'log'],
+  ['[    2.004621] eth0: link up, 1 Gbps full duplex', 'log'],
+  ['[  OK  ] Mounted the case. Torque within spec.', 'ok'],
+  ['[  OK  ] Started portfolio.service', 'ok'],
+  ['pi-mount login: cameron', 'typed'],
+  ['cameron@pi-mount:~$ ./hello', 'typed'],
+  ['CAMERON CONWAY', 'big'],
+  ['SYSTEM ONLINE', 'big online'],
+];
 ---
 
 <Base withIndex>
   <Fragment slot="before-main">
     <ChapterIndex />
-    <div class="paint-layer" data-paint-layer aria-hidden="true">
-      <canvas class="paint-canvas" data-paint-canvas></canvas>
+    <div class="scene" data-scene aria-hidden="true">
+      <canvas class="scene-canvas" data-scene-canvas></canvas>
+      <div class="scene-fade" data-scene-fade></div>
+      <div class="scene-legend">
+        <span>Low</span><span class="scene-legend-bar"></span><span>High</span>
+      </div>
+      <p class="scene-caption" data-scene-caption></p>
     </div>
-    <svg class="trail" data-trail aria-hidden="true" focusable="false">
-      <defs>
-        <mask id="trail-mask" maskUnits="userSpaceOnUse" data-trail-maskbox>
-          <path data-trail-mask fill="none" stroke="#fff" stroke-width="10" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" />
-        </mask>
-      </defs>
-      <path data-trail-path fill="none" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="18 5 3 5" mask="url(#trail-mask)" />
-    </svg>
-    <div class="plane" data-plane data-rev="A" aria-hidden="true"><Plane /></div>
   </Fragment>
 
   <!-- Sheet 01, Rev A: the opening drawing on graph paper -->
@@ -66,8 +77,9 @@ const itemNo = (i: number) => String(i + 1).padStart(2, '0');
           <p class="kicker">Portfolio, first draft</p>
           <h1 id="start-title"><span class="lettering">Cameron Conway</span></h1>
           <p class="tagline">
-            Task Lead at P17 Solutions. As you scroll, this page goes from pencil draft to
-            finished painting, the same way my projects go from first idea to final release.
+            Task Lead at P17 Solutions. As you scroll, a Raspberry Pi mount goes from pencil
+            sketch to blueprint, CAD model, stress test and 3D print, then boots up. It is the
+            same path my work takes, from first idea to a system that runs.
           </p>
           <div class="hero-actions">
             <a class="button primary" href="#short-version">Read the short version</a>
@@ -119,9 +131,17 @@ const itemNo = (i: number) => String(i + 1).padStart(2, '0');
   <!-- Sheets 03 to 06, Rev A to Rev C: experience, oldest first -->
   {
     storyChapters.map((c) => (
-      <section id={c.id} class="chapter" data-chapter data-rev={c.rev} aria-labelledby={`${c.id}-title`}>
+      <section
+        id={c.id}
+        class:list={['chapter', { 'scene-sheet': isScene(c.rev) }]}
+        data-chapter
+        data-rev={c.rev}
+        aria-labelledby={`${c.id}-title`}
+      >
+        {isScene(c.rev) && <div class="stage-window" aria-hidden="true" />}
         <div class="inner">
           <ChapterHeading chapter={c} />
+          {c.id === 'hands-on' && <BlueprintDrawing />}
           <div class="roles">
             {jobs
               .filter((j) => j.chapter === c.jobs)
@@ -134,8 +154,9 @@ const itemNo = (i: number) => String(i + 1).padStart(2, '0');
     ))
   }
 
-  <!-- Sheet 07, Rev D: now -->
-  <section id="now" class="chapter" data-chapter data-rev="D" aria-labelledby="now-title">
+  <!-- Sheet 07, Rev D: now, under load -->
+  <section id="now" class="chapter scene-sheet" data-chapter data-rev="D" aria-labelledby="now-title">
+    <div class="stage-window" aria-hidden="true"></div>
     <div class="inner">
       <ChapterHeading chapter={byId['now']} />
       <div class="roles">
@@ -169,8 +190,9 @@ const itemNo = (i: number) => String(i + 1).padStart(2, '0');
     </div>
   </section>
 
-  <!-- Sheet 08, Rev D: projects, each one rendering from its sketch -->
-  <section id="builds" class="chapter" data-chapter data-rev="D" aria-labelledby="builds-title">
+  <!-- Sheet 08, Rev E: projects, printed while you read -->
+  <section id="builds" class="chapter scene-sheet" data-chapter data-rev="E" aria-labelledby="builds-title">
+    <div class="stage-window" aria-hidden="true"></div>
     <div class="inner">
       <ChapterHeading chapter={byId['builds']} />
       <ol class="projects">
@@ -200,7 +222,7 @@ const itemNo = (i: number) => String(i + 1).padStart(2, '0');
                   />
                   <span class="render-line" aria-hidden="true" />
                   <span class="render-label" aria-hidden="true">
-                    Rev A to Rev D
+                    Sketch to final
                   </span>
                 </div>
                 <div class="body">
@@ -220,11 +242,23 @@ const itemNo = (i: number) => String(i + 1).padStart(2, '0');
     </div>
   </section>
 
-  <!-- Sheet 09, Rev D: the toolbox as a parts list -->
-  <section id="toolbox" class="chapter" data-chapter data-rev="D" aria-labelledby="toolbox-title">
+  <!-- Sheet 09, Rev F: first boot, with the toolbox read off the screen -->
+  <section id="toolbox" class="chapter scene-sheet" data-chapter data-rev="F" aria-labelledby="toolbox-title">
+    <div class="stage-window" aria-hidden="true"></div>
     <div class="inner">
       <ChapterHeading chapter={byId['toolbox']} />
-      <div class="panel bom-wrap reveal">
+      <div class="terminal reveal">
+        <div class="term-bar" aria-hidden="true">
+          <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+          <span class="term-title">cameron@pi-mount: ~</span>
+        </div>
+        <div class="term-screen">
+          <div class="term-boot" data-term-boot aria-hidden="true">
+            {bootLines.map(([text, kind]) => (
+              <span class:list={['line', kind]} data-line data-typed={kind === 'typed' || kind.startsWith('big') ? '' : undefined}>{text}</span>
+            ))}
+          </div>
+          <p class="term-cmd" aria-hidden="true">cameron@pi-mount:~$ cat toolbox.txt</p>
         <table class="bom">
           <caption class="visually-hidden">Main skill areas and the tools in each</caption>
           <thead>
@@ -270,18 +304,19 @@ const itemNo = (i: number) => String(i + 1).padStart(2, '0');
             </tbody>
           </table>
         </details>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Sheet 10, Rev D: contact, where the plane lands -->
-  <section id="contact" class="chapter contact" data-chapter data-rev="D" aria-labelledby="contact-title">
+  <!-- Sheet 10, Rev G: contact, with the finished part powered on -->
+  <section id="contact" class="chapter contact scene-sheet" data-chapter data-rev="G" aria-labelledby="contact-title">
+    <div class="stage-window" aria-hidden="true"></div>
     <div class="inner panel">
-      <div data-landed-plane class="landed-wrap"><Plane class="landed-plane" /></div>
-      <p class="stamp" aria-hidden="true">Released<span>Rev D</span></p>
+      <p class="stamp" aria-hidden="true">Online<span>Rev G</span></p>
       <div class="title-strip">
-        <span class="tb-cell tb-rev" aria-hidden="true">Rev D</span>
-        <span class="tb-cell tb-stage" aria-hidden="true">Final draft</span>
+        <span class="tb-cell tb-rev" aria-hidden="true">Rev G</span>
+        <span class="tb-cell tb-stage" aria-hidden="true">Online</span>
         <span class="tb-cell tb-sheet" aria-hidden="true">Sheet {byId['contact'].number} of {byId['contact'].number}</span>
       </div>
       <h2 id="contact-title">{byId['contact'].title}</h2>
@@ -361,4 +396,5 @@ const itemNo = (i: number) => String(i + 1).padStart(2, '0');
   import '../scripts/story';
   import '../scripts/form';
   import '../scripts/draw';
+  import '../scripts/terminal';
 </script>

@@ -15,6 +15,8 @@ const site =
 export default defineConfig({
   site,
   trailingSlash: 'ignore',
+  // Three.js is one lazy chunk, loaded only near the 3D chapters.
+  vite: { build: { chunkSizeWarningLimit: 700 } },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/thanks') && !page.includes('/404'),

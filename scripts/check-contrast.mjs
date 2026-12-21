@@ -10,8 +10,8 @@ const ratio = (a, b) => {
   return (x + 0.05) / (y + 0.05);
 };
 
-// Colours from src/styles/global.css. Washes and paint sit under semi-opaque
-// panels; the backgrounds below are the darkest a panel can get.
+// Colours from src/styles/global.css. On the 3D sheets text sits on panels at 90%
+// opacity over a dark scene; the panel colour below is what that comes to.
 const ink = '#1c1d1f';
 const inkSoft = '#4a4d52';
 const paper = '#f4f1e8';
@@ -32,16 +32,19 @@ const pairs = [
   ['Rev B card text', '#eef4ff', '#0e2a4e'],
   ['Rev B card secondary', '#c3d4ea', '#0e2a4e'],
   ['Rev B link and summary', '#9fd0ff', '#0e2a4e'],
-  ['Rev C body text on the darkest wash', ink, '#c4d0de'],
-  ['Rev C secondary text on the darkest wash', inkSoft, '#c4d0de'],
-  ['Rev C link on the darkest wash', '#1f4e79', '#c4d0de'],
-  ['Rev C link on paper', '#1f4e79', '#f7f2e7'],
-  ['Rev D body text on a panel', ink, '#fbf8f1'],
-  ['Rev D secondary text on a panel', inkSoft, '#fbf8f1'],
-  ['Rev D link on a panel', '#8a3412', '#fbf8f1'],
-  ['Rev D link on the form', '#8a3412', '#fffdf8'],
+  ['Revs C to G text on a panel', '#eef3fa', '#0e1626'],
+  ['Revs C to G secondary text on a panel', '#b7c4d6', '#0e1626'],
+  ['Revs C to G link on a panel', '#8cc8ff', '#0e1626'],
+  ['Revs C to G secondary on the bare board', '#b7c4d6', '#0a1424'],
+  ['scene readout', '#eef3fa', '#0a101c'],
+  ['primary button on a dark sheet', '#06101f', '#8cc8ff'],
+  ['contact form field text', '#eef3fa', '#070d18'],
+  ['contact form field border (non-text, 3:1)', '#8394ad', '#070d18', 3],
+  ['online stamp (decoration, checked anyway)', '#6dffa6', '#0e1626'],
+  ['terminal text', '#8dffb5', '#050a07'],
+  ['terminal secondary', '#5fc98a', '#050a07'],
+  ['terminal table heading', '#c9ffdc', '#050a07'],
   ['stats panel secondary', inkSoft, card],
-  ['form field border (non-text, 3:1)', '#52525b', '#ffffff', 3],
 ];
 
 let failed = 0;

@@ -1,11 +1,12 @@
 import { getMotion } from './motion';
+import { revs } from '../data/chapters';
 
 /**
  * The scroll story:
- *  - the sheet index marks where you are and which revision (A to D) you are reading
- *  - the paper plane follows your scroll, changes medium with the revision it is flying
- *    through (pencil, ink, watercolor, paint), and lands on Contact
+ *  - the sheet index marks where you are and which revision (A to G) you are reading
  *  - sections fade in as they arrive
+ *  - the finished part is stamped "Online" when Contact arrives
+ * The 3D model lives in scene.ts and the boot screen in terminal.ts.
  * Everything here is decoration. With scripts off or animations off, every word is still on
  * the page in the same order.
  */
@@ -19,7 +20,7 @@ document.querySelectorAll<HTMLAnchorElement>('[data-index-link]').forEach((a) =>
 /* ---------------- Chapter index ---------------- */
 
 let currentId = '';
-const revNames: Record<string, string> = { A: 'Drafting', B: 'Stabilizing', C: 'Prototyping', D: 'Final draft' };
+const revNames: Record<string, string> = Object.fromEntries(Object.entries(revs).map(([k, r]) => [k, r.name]));
 const revLetter = document.querySelector<HTMLElement>('[data-current-rev-letter]');
 const revName = document.querySelector<HTMLElement>('[data-current-rev-name]');
 
@@ -82,158 +83,26 @@ const revealObserver: IntersectionObserver | null =
     : null;
 reveals.forEach((el) => (revealObserver ? revealObserver.observe(el) : el.classList.add('in')));
 
-/* ---------------- Paper plane ---------------- */
+/* ---------------- Contact: stamped when it arrives ---------------- */
 
-const plane = document.querySelector<HTMLElement>('[data-plane]');
-const landed = document.querySelector<HTMLElement>('[data-landed-plane]');
-const contact = document.getElementById('contact');
-let lastX = 0;
-let lastY = 0;
-let angle = 0;
-let introDone = false;
-
-function planePosition(progress: number) {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const size = plane?.offsetWidth ?? 48;
-
-  // Small screens: the plane rides the bottom edge of the chapter strip like a
-  // progress bar, so it never covers the text you are reading.
-  if (w < 1024) {
-    const strip = document.querySelector('.chapter-index')?.getBoundingClientRect();
-    const y = (strip ? strip.bottom : 100) - size / 2;
-    return { x: 8 + progress * (w - size - 16), y };
-  }
-
-  // Wide screens: fly in the gutter to the right of the text column.
-  const column = document.querySelector('.chapter .inner')?.getBoundingClientRect();
-  const left = (column ? column.right : w * 0.8) + 12;
-  const right = w - size - 12;
-  const sway = (Math.sin(progress * Math.PI * 9) + 1) / 2;
-  const x = right > left ? left + (right - left) * sway : w - size - 4;
-  const y = h * (0.22 + 0.5 * progress) + Math.sin(progress * Math.PI * 4) * h * 0.06;
-  return { x, y };
+const contactPanel = document.querySelector<HTMLElement>('#contact .inner');
+function markArrived() {
+  contactPanel?.classList.add('arrived');
 }
-
-function updatePlane() {
-  if (!plane) return;
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-  const { x, y } = planePosition(progress);
-  const dx = x - lastX;
-  const dy = y - lastY;
-  if (Math.abs(dx) + Math.abs(dy) > 0.5) {
-    const target = (Math.atan2(dy, dx) * 180) / Math.PI;
-    angle += (target - angle) * 0.25;
-  }
-  lastX = x;
-  lastY = y;
-  if (introDone) {
-    plane.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle.toFixed(1)}deg)`;
-  }
-
-  const section = currentSection();
-  if (section && plane.dataset.rev !== section.dataset.rev) plane.dataset.rev = section.dataset.rev ?? 'A';
-
-  // Land on Contact.
-  if (contact) {
-    const top = contact.getBoundingClientRect().top;
-    const hasLanded = top < window.innerHeight * 0.55;
-    plane.classList.toggle('landed', hasLanded);
-    if (hasLanded) {
-      landed?.classList.add('arrived');
-    }
-  }
-
-  updateTrail(progress);
-}
-
-function introFlight() {
-  if (!plane) return;
-  const start = { x: -60, y: -40 };
-  const end = planePosition(0);
-  if (typeof plane.animate !== 'function') {
-    introDone = true;
-    plane.classList.add('ready');
-    updatePlane();
-    return;
-  }
-  plane.style.transform = `translate3d(${start.x}px, ${start.y}px, 0) rotate(30deg)`;
-  plane.classList.add('ready');
-  const anim = plane.animate(
-    [
-      { transform: `translate3d(${start.x}px, ${start.y}px, 0) rotate(30deg)` },
-      { transform: `translate3d(${end.x * 0.55}px, ${end.y * 0.4}px, 0) rotate(-10deg)`, offset: 0.6 },
-      { transform: `translate3d(${end.x}px, ${end.y}px, 0) rotate(15deg)` },
-    ],
-    { duration: 2200, easing: 'cubic-bezier(.25,.6,.3,1)', fill: 'forwards' },
-  );
-  anim.onfinish = () => {
-    introDone = true;
-    lastX = end.x;
-    lastY = end.y;
-    angle = 15;
-    anim.cancel();
-    updatePlane();
-  };
-}
-
-
-/* ---------------- Flight trail ---------------- */
-
-// A centre line (long dash, short dash) drawn behind the plane as you scroll, in the
-// medium of each revision it passes through.
-const trail = document.querySelector<SVGSVGElement>('[data-trail]');
-const trailPath = document.querySelector<SVGPathElement>('[data-trail-path]');
-const trailMask = document.querySelector<SVGPathElement>('[data-trail-mask]');
-const trailBox = document.querySelector<SVGMaskElement>('[data-trail-maskbox]');
-let trailReady = false;
-
-function buildTrail() {
-  trailReady = false;
-  if (!trail || !trailPath || !trailMask || !plane) return;
-  const wide = window.innerWidth >= 1024 && getMotion() === 'on';
-  trail.classList.toggle('on', wide);
-  if (!wide) return;
-
-  const doc = document.documentElement;
-  const width = doc.clientWidth;
-  // Measure without the trail itself, so it never makes the page longer.
-  trail.setAttribute('height', '0');
-  const height = doc.scrollHeight;
-  const max = height - window.innerHeight;
-  if (max <= 0) return;
-  trail.setAttribute('width', String(width));
-  trail.setAttribute('height', String(height));
-  trail.setAttribute('viewBox', `0 0 ${width} ${height}`);
-  trailBox?.setAttribute('x', '0');
-  trailBox?.setAttribute('y', '0');
-  trailBox?.setAttribute('width', String(width));
-  trailBox?.setAttribute('height', String(height));
-
-  const size = plane.offsetWidth || 48;
-  const landAt = contact ? contact.offsetTop : height;
-  const pts: string[] = [];
-  const steps = 360;
-  for (let i = 0; i <= steps; i++) {
-    const p = i / steps;
-    const { x, y } = planePosition(p);
-    const docY = y + p * max + size / 2;
-    if (docY > landAt) break;
-    pts.push(`${(x + size / 2).toFixed(1)},${docY.toFixed(1)}`);
-  }
-  if (pts.length < 2) return;
-  const d = `M${pts.join(' L')}`;
-  trailPath.setAttribute('d', d);
-  trailMask.setAttribute('d', d);
-
-  trailReady = true;
-}
-
-function updateTrail(progress: number) {
-  if (!trailReady || !trailMask) return;
-  trailMask.setAttribute('stroke-dashoffset', (1 - progress).toFixed(4));
-}
+const contactObserver: IntersectionObserver | null =
+  'IntersectionObserver' in window && contactPanel
+    ? new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            markArrived();
+            contactObserver?.disconnect();
+          }
+        },
+        { threshold: 0.3 },
+      )
+    : null;
+if (contactObserver && contactPanel) contactObserver.observe(contactPanel);
+else markArrived();
 
 /* Sketch to final cut: each project image "renders" once most of it is on screen */
 const medias = Array.from(document.querySelectorAll<HTMLElement>('.project .media'));
@@ -267,49 +136,21 @@ function onScroll() {
     ticking = false;
     const s = currentSection();
     if (s) setCurrent(s.id);
-    if (getMotion() === 'on') updatePlane();
   });
 }
 
-function startMotion() {
-  if (!plane) return;
-  if (window.scrollY < 40) {
-    introFlight();
-  } else {
-    introDone = true;
-    plane.classList.add('ready');
-    updatePlane();
-  }
+function showEverything() {
+  reveals.forEach((el) => el.classList.add('in'));
+  markArrived();
+  showAllFinished();
 }
 
 window.addEventListener('scroll', onScroll, { passive: true });
-window.addEventListener('resize', () => {
-  buildTrail();
-  onScroll();
-});
+window.addEventListener('resize', onScroll);
+window.addEventListener('load', onScroll);
 document.addEventListener('motionchange', (e) => {
-  const motion = (e as CustomEvent<string>).detail;
-  buildTrail();
-  if (motion === 'on') {
-    startMotion();
-  } else {
-    reveals.forEach((el) => el.classList.add('in'));
-    landed?.classList.add('arrived');
-    showAllFinished();
-  }
+  if ((e as CustomEvent<string>).detail === 'off') showEverything();
 });
 
-buildTrail();
-// Fonts and images can change the page height, so measure the trail again once they settle.
-window.addEventListener('load', () => {
-  buildTrail();
-  onScroll();
-});
 onScroll();
-if (getMotion() === 'on') {
-  startMotion();
-} else {
-  showAllFinished();
-  reveals.forEach((el) => el.classList.add('in'));
-  landed?.classList.add('arrived');
-}
+if (getMotion() === 'off') showEverything();

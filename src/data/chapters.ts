@@ -1,20 +1,27 @@
 import type { ChapterId } from './portfolio';
 
 /**
- * The page is one drawing that goes through four revisions as you scroll, the way a
- * project does: Rev A is a pencil draft, Rev B is inked and dimensioned, Rev C is a
- * prototype washed in watercolor, and Rev D is the finished oil painting.
+ * The page tells the story of one part being engineered as you scroll: a mount for a
+ * Raspberry Pi. Rev A is a pencil sketch, Rev B the blueprint, Rev C the CAD model,
+ * Rev D its stress test, Rev E the 3D print, Rev F the first boot and Rev G the
+ * finished part, powered on. Revs C to G are drawn live in 3D (scripts/scene.ts).
  * The colours for each revision live in global.css and are checked against
  * WCAG 2.1 AA by scripts/check-contrast.mjs.
  */
-export type Rev = 'A' | 'B' | 'C' | 'D';
+export type Rev = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G';
 
 export const revs: Record<Rev, { name: string; medium: string }> = {
-  A: { name: 'Drafting', medium: 'Pencil on graph paper' },
-  B: { name: 'Stabilizing', medium: 'Ink over pencil' },
-  C: { name: 'Prototyping', medium: 'Watercolor over wireframe' },
-  D: { name: 'Final draft', medium: 'Oil on canvas' },
+  A: { name: 'Sketch', medium: 'Pencil on graph paper' },
+  B: { name: 'Blueprint', medium: 'Ink on blueprint' },
+  C: { name: 'CAD model', medium: 'Wireframe to solid' },
+  D: { name: 'Stress test', medium: 'Load test, low to high' },
+  E: { name: '3D print', medium: 'Layer by layer' },
+  F: { name: 'First boot', medium: 'Terminal' },
+  G: { name: 'Online', medium: 'Powered on' },
 };
+
+/** Revisions drawn by the 3D scene, in order. */
+export const sceneRevs: Rev[] = ['C', 'D', 'E', 'F', 'G'];
 
 export interface Chapter {
   id: string;
@@ -60,7 +67,7 @@ export const chapters: Chapter[] = [
     intro:
       'Diagnosing and repairing lab hardware at US Instruments, and supporting customers at Ocean Heights Auto and Tire.',
     rev: 'B',
-    note: 'ink it once it holds up',
+    note: 'measure twice, ink it once',
     jobs: 'hands-on',
   },
   {
@@ -84,7 +91,7 @@ export const chapters: Chapter[] = [
     intro:
       "Building an interface for NASA's NOS Testbed, teaching electrical engineering labs and running operations for a STEM academy.",
     rev: 'C',
-    note: 'test it, then add colour',
+    note: 'model it before you build it',
     jobs: 'research',
   },
   {
@@ -96,23 +103,24 @@ export const chapters: Chapter[] = [
     intro:
       "Task Lead at P17 Solutions, working on POP, a data feed for the FAA's SWIM network.",
     rev: 'D',
-    note: 'current revision',
+    note: 'now put it under load',
   },
   {
     id: 'builds',
     number: '08',
     label: 'Things I built',
     title: "Things I've built",
-    intro: 'A few projects from along the way.',
-    rev: 'D',
+    intro: 'A few projects from along the way, each one built up layer by layer.',
+    rev: 'E',
+    note: 'build it for real',
   },
   {
     id: 'toolbox',
     number: '09',
     label: 'Toolbox',
     title: 'Toolbox',
-    intro: 'The tools and skills I reach for, listed like a parts list.',
-    rev: 'D',
+    intro: 'The tools and skills I reach for, read off the board at first boot.',
+    rev: 'F',
   },
-  { id: 'contact', number: '10', label: 'Contact', title: "Let's build what's next", rev: 'D' },
+  { id: 'contact', number: '10', label: 'Contact', title: "Let's build what's next", rev: 'G' },
 ];

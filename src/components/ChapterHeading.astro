@@ -18,7 +18,7 @@ const rev = revs[chapter.rev];
 <h2 id={`${chapter.id}-title`}>{chapter.title}</h2>
 {chapter.intro && <p class="lede">{chapter.intro}</p>}
 {
-  (chapter.rev === 'B' || chapter.rev === 'C') && (
+  chapter.rev !== 'A' && (
     <div class="dim" aria-hidden="true">
       <svg class="dim-end" viewBox="0 0 10 10" focusable="false"><path d="M0 5 L10 1 L10 9 Z" /></svg>
       <span class="dim-line" data-dim-line />

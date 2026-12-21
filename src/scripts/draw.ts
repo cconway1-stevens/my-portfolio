@@ -6,9 +6,9 @@ import { getMotion } from './motion';
 /**
  * The drawing layer. Everything here is decoration on top of real HTML text:
  *  - Rev A: pencil boxes are sketched around cards, and the opening drawing lays itself out
- *  - Rev B and C: dimension lines are drawn as their sheet scrolls past
+ *  - from Rev B on: dimension lines are drawn as their sheet scrolls past
  *  - margin notes are written in from left to right
- *  - Rev D: the oil painting is loaded only when you get close to it
+ *  - Revs C to G: the 3D model is loaded only when you get close to it
  * With motion off (the header toggle or the system setting), every line is shown finished
  * and nothing moves.
  */
@@ -146,47 +146,64 @@ function animate() {
   });
 }
 
-/* ---------------- Rev D: load the painting only when it is close ---------------- */
+/* ---------------- Revs C to G: the 3D model ---------------- */
 
-const firstPainted = document.querySelector<HTMLElement>('[data-rev="D"][data-chapter]');
-let paintLoaded = false;
-function loadPaint() {
-  if (paintLoaded) return;
-  paintLoaded = true;
-  import('./paint').then((m) => m.startPaint()).catch(() => {
-    document.documentElement.classList.add('no-webgl');
-  });
-}
-if (firstPainted && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver(
-    (entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        io.disconnect();
-        loadPaint();
-      }
-    },
-    { rootMargin: '150% 0px 150% 0px' },
-  );
-  io.observe(firstPainted);
-} else {
-  loadPaint();
-}
-
-/* The painted backdrop only shows while a Rev D sheet is on screen, so the
-   margins of the earlier sheets stay paper. */
-const oilSheets = document.querySelectorAll<HTMLElement>('.chapter[data-rev="D"]');
-if (oilSheets.length && 'IntersectionObserver' in window) {
+// The scene only shows while one of its chapters is on screen, so the margins of the
+// paper and blueprint chapters stay paper.
+const sceneSheets = document.querySelectorAll<HTMLElement>('.scene-sheet');
+const root = document.documentElement;
+if (sceneSheets.length && 'IntersectionObserver' in window) {
   const visible = new Set<Element>();
-  const oilIo = new IntersectionObserver((entries) => {
+  const sceneIo = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (e.isIntersecting) visible.add(e.target);
       else visible.delete(e.target);
     }
-    document.documentElement.classList.toggle('oil-in-view', visible.size > 0);
+    root.classList.toggle('scene-in-view', visible.size > 0);
+    document.dispatchEvent(new Event('sceneview'));
   });
-  oilSheets.forEach((el) => oilIo.observe(el));
+  sceneSheets.forEach((el) => sceneIo.observe(el));
 } else {
-  document.documentElement.classList.add('oil-in-view');
+  root.classList.add('scene-in-view');
+}
+
+// Three.js is only downloaded when you get close to the first 3D chapter, and only if the
+// browser can draw it. Without WebGL the chapters keep a plain dark drafting board.
+function webglOk() {
+  try {
+    const c = document.createElement('canvas');
+    return Boolean(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
+let sceneLoaded = false;
+function loadScene() {
+  if (sceneLoaded) return;
+  sceneLoaded = true;
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (saveData || !webglOk()) {
+    root.classList.add('no-webgl');
+    return;
+  }
+  import('./scene')
+    .then((m) => m.startScene())
+    .catch(() => root.classList.add('no-webgl'));
+}
+const firstScene = sceneSheets[0];
+if (firstScene && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        loadScene();
+      }
+    },
+    { rootMargin: '150% 0px 150% 0px' },
+  );
+  io.observe(firstScene);
+} else if (firstScene) {
+  loadScene();
 }
 
 /* ---------------- Wiring ---------------- */
