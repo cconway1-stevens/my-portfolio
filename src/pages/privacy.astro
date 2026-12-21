@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { links } from '../data/portfolio';
+import { formMode, host } from '../data/hosting';
 const updated = 'December 21, 2026';
 ---
 
@@ -17,7 +18,7 @@ const updated = 'December 21, 2026';
     <h2>What this site collects</h2>
     <ul>
       <li>
-        <strong>The contact form.</strong> If you send a message, the site keeps the name, email address and
+        <strong>Messages you send.</strong> If you send a message, the site keeps the name, email address and
         message you typed. They are used only to reply to you. They are never sold or shared for marketing.
       </li>
       <li>
@@ -33,10 +34,27 @@ const updated = 'December 21, 2026';
     <h2>Who handles your data</h2>
     <ul>
       <li>
-        <strong>Hosting and the form.</strong> The site and its contact form run on Netlify. Like any web host,
-        Netlify processes standard request details such as your IP address to serve the page and stop abuse.
-        Netlify's own privacy policy covers that processing.
+        <strong>Hosting.</strong> The site runs on {host}. Like any web host, {host} processes standard request
+        details such as your IP address to serve the page and stop abuse. {host}'s own privacy policy covers that
+        processing.
       </li>
+      {
+        formMode === 'netlify' && (
+          <li>
+            <strong>The contact form.</strong> Messages sent through the form are received and stored by Netlify
+            on this site's behalf.
+          </li>
+        )
+      }
+      {
+        formMode === 'formspree' && (
+          <li>
+            <strong>The contact form.</strong> Messages sent through the form are delivered by Formspree, which
+            stores them on this site's behalf and forwards them by email. Formspree's own privacy policy covers
+            that processing.
+          </li>
+        )
+      }
       <li>
         <strong>Links to other sites.</strong> Links to LinkedIn, GitHub, Calendly and similar services take you
         to those sites, which have their own privacy policies. Nothing about your visit here is sent to them

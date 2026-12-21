@@ -8,6 +8,7 @@ import Plane from '../components/Plane.astro';
 import Role from '../components/Role.astro';
 import { chapters } from '../data/chapters';
 import { intro, jobs, links, projects, skills } from '../data/portfolio';
+import { formEndpoint, formMode } from '../data/hosting';
 
 const byId = Object.fromEntries(chapters.map((c) => [c.id, c]));
 const style = (id: string) => `--accent: ${byId[id].accent}; --tint: ${byId[id].tint};`;
@@ -31,11 +32,42 @@ const featuredSkills = featuredSkillNames
   .map((n) => skills.find((s) => s.name === n))
   .filter((s): s is (typeof skills)[number] => Boolean(s));
 const otherSkills = skills.filter((s) => !featuredSkillNames.includes(s.name));
+
+// Hero name, split into letters so they can unfold one by one.
+const nameWords = ['Cameron', 'Conway'];
+const letterColors = chapters.filter((c) => c.stage >= 1 && c.stage <= 5).map((c) => c.accent);
+
+// Numbers that count up in the short version.
+const firstYear = [...jobs].map((j) => j.startDate.slice(0, 4)).sort()[0];
+const toolCount = new Set(skills.flatMap((s) => s.tags)).size;
+const stats = [
+  { value: jobs.length, label: `roles since ${firstYear}` },
+  { value: projects.length, label: 'projects built and shipped' },
+  { value: skills.length, label: 'skill areas' },
+  { value: toolCount, label: 'tools in the toolbox' },
+];
 ---
 
 <Base withIndex>
   <Fragment slot="before-main">
     <ChapterIndex />
+    <svg class="trail" data-trail aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="trail-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1" data-trail-grad />
+        <mask id="trail-mask" maskUnits="userSpaceOnUse" data-trail-maskbox>
+          <path data-trail-mask fill="none" stroke="#fff" stroke-width="10" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" />
+        </mask>
+      </defs>
+      <path
+        data-trail-path
+        fill="none"
+        stroke="url(#trail-grad)"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-dasharray="2 9"
+        mask="url(#trail-mask)"
+      />
+    </svg>
     <div class="plane" data-plane aria-hidden="true"><Plane /></div>
   </Fragment>
 
@@ -50,7 +82,22 @@ const otherSkills = skills.filter((s) => !featuredSkillNames.includes(s.name));
     aria-labelledby="start-title"
   >
     <div class="inner">
-      <h1 id="start-title"><span class="word">Cameron</span> <span class="word">Conway</span></h1>
+      <h1 id="start-title">
+        <span class="visually-hidden">Cameron Conway</span>
+        <span aria-hidden="true">
+          {
+            nameWords.map((word, w) => (
+              <span class="word">
+                {[...word].map((ch, i) => (
+                  <span class="ch" style={`--i: ${w * 7 + i}; --c: ${letterColors[(w * 7 + i) % letterColors.length]};`}>
+                    {ch}
+                  </span>
+                ))}
+              </span>
+            ))
+          }
+        </span>
+      </h1>
       <p class="tagline">
         Software engineer. Researcher. Teacher. A story told from black and white to full color.
       </p>
@@ -75,6 +122,21 @@ const otherSkills = skills.filter((s) => !featuredSkillNames.includes(s.name));
     <div class="inner">
       <ChapterHeading chapter={byId['short-version']} />
       <p class="lede">{intro.description1}</p>
+      <ul class="stats reveal" aria-label="At a glance">
+        {
+          stats.map((st) => (
+            <li>
+              <span class="stat-num">
+                <span class="visually-hidden">{st.value}</span>
+                <span aria-hidden="true" data-count={st.value}>
+                  {st.value}
+                </span>
+              </span>
+              <span class="stat-label">{st.label}</span>
+            </li>
+          ))
+        }
+      </ul>
       <dl class="facts">
         <div>
           <dt>Recent roles</dt>
@@ -228,7 +290,8 @@ const otherSkills = skills.filter((s) => !featuredSkillNames.includes(s.name));
     aria-labelledby="contact-title"
   >
     <div class="inner">
-      <Plane class="landed-plane" />
+      <span class="ghost-num" aria-hidden="true">08</span>
+      <div data-landed-plane class="landed-wrap"><Plane class="landed-plane" /></div>
       <div class="chapter-kicker"><span class="num" aria-hidden="true">08</span></div>
       <h2 id="contact-title">{byId['contact'].title}</h2>
       <p class="lede">{intro.description2}</p>
@@ -244,36 +307,60 @@ const otherSkills = skills.filter((s) => !featuredSkillNames.includes(s.name));
           </ul>
         </div>
 
-        <form
-          class="contact-form"
-          name="contact"
-          method="POST"
-          action="/thanks/"
-          data-netlify="true"
-          netlify-honeypot="company"
-        >
-          <h3>Send a message</h3>
-          <input type="hidden" name="form-name" value="contact" />
-          <p class="hp">
-            <label>Leave this field empty <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
-          </p>
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required />
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required />
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" required></textarea>
-          </div>
-          <p class="form-note">
-            I only use these details to reply to you. See the <a href="/privacy/">privacy page</a>.
-          </p>
-          <button class="button primary" type="submit">Send message</button>
-        </form>
+        {
+          formMode === 'none' ? (
+            <div class="contact-form">
+              <h3>Send a message</h3>
+              <p>
+                The quickest way to reach me is <a href={`mailto:${links.email}`}>email</a>, or you can{' '}
+                <a href={links.calendly}>book a time on Calendly</a>.
+              </p>
+            </div>
+          ) : (
+            <form
+              class="contact-form"
+              name="contact"
+              method="POST"
+              action={formMode === 'formspree' ? formEndpoint : '/thanks/'}
+              data-netlify={formMode === 'netlify' ? 'true' : undefined}
+              netlify-honeypot={formMode === 'netlify' ? 'company' : undefined}
+              data-ajax-form={formMode === 'formspree' ? '' : undefined}
+            >
+              <h3>Send a message</h3>
+              {formMode === 'netlify' && <input type="hidden" name="form-name" value="contact" />}
+              <p class="hp">
+                <label>
+                  Leave this field empty{' '}
+                  <input
+                    type="text"
+                    name={formMode === 'formspree' ? '_gotcha' : 'company'}
+                    tabindex="-1"
+                    autocomplete="off"
+                  />
+                </label>
+              </p>
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required />
+              </div>
+              <p class="form-note">
+                I only use these details to reply to you. See the <a href="/privacy/">privacy page</a>.
+              </p>
+              <button class="button primary" type="submit">
+                Send message
+              </button>
+              <p class="form-status" role="status" aria-live="polite" data-form-status />
+            </form>
+          )
+        }
       </div>
     </div>
   </section>
@@ -281,4 +368,5 @@ const otherSkills = skills.filter((s) => !featuredSkillNames.includes(s.name));
 
 <script>
   import '../scripts/story';
+  import '../scripts/form';
 </script>

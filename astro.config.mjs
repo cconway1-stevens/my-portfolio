@@ -2,10 +2,18 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Change `site` to the final domain when it is decided. It is used for the
-// canonical URL, the Open Graph image URL and the sitemap.
+// `site` is used for canonical links, the Open Graph image and the sitemap.
+// Set SITE_URL on the host once the final domain is decided. Until then it
+// follows the host's own production address (Vercel or Netlify).
+const env = process.env;
+const site =
+  env.SITE_URL ||
+  (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : '') ||
+  (env.NETLIFY && env.URL) ||
+  'https://verdant-toffee-de3197.netlify.app';
+
 export default defineConfig({
-  site: 'https://verdant-toffee-de3197.netlify.app',
+  site,
   trailingSlash: 'ignore',
   integrations: [
     sitemap({

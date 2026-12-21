@@ -283,7 +283,13 @@ p {
   border-top: 1px solid var(--rule);
 }
 
+.chapter {
+  overflow: clip;
+}
+
 .chapter > .inner {
+  position: relative;
+  z-index: 1;
   max-width: 62rem;
   margin: 0 auto;
 }
@@ -376,9 +382,19 @@ p {
 }
 
 .hero h1 {
-  font-size: clamp(3rem, 11vw, 7.5rem);
-  line-height: 0.95;
-  margin-bottom: 1.5rem;
+  font-size: clamp(3.5rem, 15vw, 11rem);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.75rem;
+}
+
+.hero h1 .word {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero h1 .ch {
+  display: inline-block;
 }
 
 .hero .tagline {
@@ -533,6 +549,7 @@ details[open] summary {
 }
 
 .project {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -713,6 +730,12 @@ details[open] summary {
   display: none;
 }
 
+.landed-wrap {
+  position: relative;
+  z-index: 3;
+  width: 5rem;
+}
+
 .landed-plane {
   width: 5rem;
   height: auto;
@@ -837,29 +860,11 @@ html.js[data-motion='on'] .reveal.in {
   transform: none;
 }
 
-html.js[data-motion='on'] .hero h1 .word {
-  display: inline-block;
-  animation: ink-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+html.js[data-motion='on'] .landed-wrap:not(.arrived) {
+  opacity: 0;
 }
 
-html.js[data-motion='on'] .hero h1 .word:nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-@keyframes ink-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.3em);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
-html.js[data-motion='on'] .landed-plane.arrived {
+html.js[data-motion='on'] .landed-wrap.arrived {
   animation: touchdown 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
@@ -942,4 +947,264 @@ main:focus {
 
 .landed-plane .body {
   fill: #fde68a;
+}
+
+/* ------------------------------------------------------------------
+   Wow layer: giant chapter numerals, stats, paper-cut cards,
+   colour blooms, the flight trail and the landing burst.
+   Everything that moves only moves with scripts on and motion on.
+   ------------------------------------------------------------------ */
+
+/* Giant outlined chapter numbers behind each heading */
+.ghost-num {
+  position: absolute;
+  z-index: -1;
+  top: -0.32em;
+  right: -0.04em;
+  font-family: var(--serif);
+  font-size: clamp(7rem, 26vw, 20rem);
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--accent);
+  opacity: 0.16;
+  pointer-events: none;
+  user-select: none;
+}
+
+.contact .ghost-num {
+  -webkit-text-stroke-color: #fff;
+  opacity: 0.22;
+}
+
+@supports (animation-timeline: view()) {
+  html.js[data-motion='on'] .ghost-num {
+    animation: drift 1ms linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+
+  @keyframes drift {
+    from {
+      transform: translateY(35%);
+    }
+    to {
+      transform: translateY(-35%);
+    }
+  }
+}
+
+/* Hero: letters unfold like paper, and pick up a chapter colour under the pointer */
+html.js[data-motion='on'] .hero h1 .ch {
+  transform-origin: 50% 0;
+  animation: unfold 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 45ms + 120ms);
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(600px) rotateX(-95deg);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.js[data-motion='on'] .hero h1 .ch:hover {
+    color: var(--c);
+    transform: translateY(-0.06em) rotate(-5deg);
+  }
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats li {
+  border-top: 2px solid var(--ink);
+  padding-top: 0.75rem;
+}
+
+.stat-num {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(2.75rem, 7vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* Project cards: paper cut-outs with a coloured shadow, tilting in 3D under the pointer */
+.project {
+  box-shadow: 6px 6px 0 var(--accent);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s ease;
+}
+
+.project:hover,
+.project:focus-within {
+  box-shadow: 12px 12px 0 var(--accent);
+}
+
+.project::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.45), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.project.tilting::after {
+  opacity: 1;
+}
+
+.project.tilting {
+  transition:
+    transform 0.08s linear,
+    box-shadow 0.3s ease;
+}
+
+.project .media img {
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html[data-motion='on'] .project:hover .media img {
+  transform: scale(1.06);
+}
+
+/* Colour blooms out from the plane as each chapter arrives */
+html.js[data-motion='on'] .chapter.can-bloom {
+  background-color: var(--paper);
+}
+
+html.js[data-motion='on'] .chapter.can-bloom::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--tint);
+  clip-path: circle(0 at var(--bx, 100%) var(--by, 0));
+  transition: clip-path 1.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+html.js[data-motion='on'] .chapter.can-bloom.bloomed::before {
+  clip-path: circle(160vmax at var(--bx, 100%) var(--by, 0));
+}
+
+html.js[data-motion='on'] .chapter.can-bloom::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: var(--bx, 100%);
+  top: var(--by, 0);
+  width: 0;
+  height: 0;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.js[data-motion='on'] .chapter.can-bloom.bloomed::after {
+  animation: ripple 1.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@keyframes ripple {
+  from {
+    width: 0;
+    height: 0;
+    opacity: 0.55;
+  }
+  to {
+    width: 240vmax;
+    height: 240vmax;
+    opacity: 0;
+  }
+}
+
+/* The flight trail the plane draws as you scroll (wide screens) */
+.trail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 34;
+  pointer-events: none;
+  display: none;
+  overflow: visible;
+}
+
+html.js[data-motion='on'] .trail.on {
+  display: block;
+}
+
+/* The landing burst */
+.confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  width: 9px;
+  height: 13px;
+  border-radius: 2px;
+}
+
+.confetti i.tri {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* Formspree status line */
+.form-status:empty {
+  display: none;
+}
+
+.form-status {
+  margin: 1rem 0 0;
+  font-weight: 600;
+}
+
+html[data-motion='off'] .trail,
+html[data-motion='off'] .confetti {
+  display: none !important;
+}
+
+@media print {
+  .ghost-num,
+  .trail,
+  .confetti {
+    display: none !important;
+  }
 }

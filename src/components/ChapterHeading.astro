@@ -6,6 +6,7 @@ interface Props {
 const { chapter } = Astro.props;
 ---
 
+<span class="ghost-num" aria-hidden="true">{chapter.number}</span>
 <div class="chapter-kicker">
   <span class="num" aria-hidden="true">{chapter.number}</span>
   {chapter.years && <span>{chapter.years}</span>}

@@ -35,6 +35,12 @@ Built to WCAG 2.1 AA: skip link, landmarks, keyboard access with visible focus, 
 
 ## Deploy
 
-Netlify builds with `npm run build` and publishes `dist/` (see `netlify.toml`). The contact form is a Netlify Form named `contact`.
+The site is plain static files in `dist/`, so it runs on Netlify or Vercel with no changes.
+
+- **Netlify:** builds with `npm run build` and publishes `dist/` (see `netlify.toml`). With no other setting, the contact form is a Netlify Form named `contact`.
+- **Vercel:** import the repository in Vercel; it detects Astro and uses `vercel.json` for headers. Netlify Forms do not exist there, so set `PUBLIC_FORM_ENDPOINT` to a Formspree form address (`https://formspree.io/f/...`) in the Vercel project's environment variables. Without it, the form is replaced by the email and Calendly links.
+- **Either host:** set `SITE_URL` to the final domain once there is one. It drives canonical links, Open Graph and the sitemap. Until then the host's own production address is used.
+
+The privacy page names the host and the form service from the same settings, so it stays accurate.
 
 The audit of the previous site and the research behind this design are in `docs/REDESIGN.md`.
