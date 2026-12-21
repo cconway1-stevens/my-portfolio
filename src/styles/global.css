@@ -1297,6 +1297,18 @@ html.no-webgl .stage-window {
 
 
 /* Case notes: a short, redacted summary of a real system */
+.case-note,
+.resources {
+  padding: 1.25rem 1.25rem 1.35rem;
+}
+
+@media (min-width: 40rem) {
+  .case-note,
+  .resources {
+    padding: 1.5rem 1.75rem;
+  }
+}
+
 .case-note h3 {
   margin: 0 0 0.75rem;
   font-size: 1.15rem;
