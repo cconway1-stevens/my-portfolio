@@ -12,7 +12,7 @@
   --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --header-h: 3.75rem;
-  --index-w: 13.5rem;
+  --index-w: 15rem;
   color-scheme: light;
 }
 
@@ -556,12 +556,12 @@ details[open] summary {
   background: #fff;
   border: 1.5px solid var(--ink);
   border-radius: 14px;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .project .media {
   aspect-ratio: 16 / 9;
-  overflow: hidden;
+  overflow: clip;
   border-bottom: 1.5px solid var(--ink);
   background: #f4f4f5;
 }

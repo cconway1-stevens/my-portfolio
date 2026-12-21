@@ -46,7 +46,7 @@ function setOpen(open: boolean) {
   if (open) refresh();
 }
 
-toggle?.addEventListener('click', () => setOpen(panel?.hidden ?? false));
+toggle?.addEventListener('click', () => setOpen(panel?.hidden === true));
 hideButton?.addEventListener('click', () => {
   setOpen(false);
   setHidden(true);
