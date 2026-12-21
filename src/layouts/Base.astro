@@ -1,0 +1,144 @@
+---
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-400-italic.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-serif/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/kalam/latin-400.css';
+import '../styles/global.css';
+import { links } from '../data/portfolio';
+import SiteStats from '../components/SiteStats.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  withIndex?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  title = 'Cameron Conway, software engineer',
+  description = 'Cameron Conway is a Task Lead at P17 Solutions, leading a team of about 15 on an FAA data feed. Earlier work spans client software, a NASA testbed interface, DoD-funded research and teaching at Stevens.',
+  withIndex = false,
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+const year = new Date().getFullYear();
+const page = Astro.url.pathname.replace(/\/$/, '') || '/';
+const views = [
+  { href: '/', key: '/', label: 'Overview' },
+  { href: '/timeline/', key: '/timeline', label: 'Timeline' },
+  { href: '/story/', key: '/story', label: 'Story' },
+];
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Cameron Conway',
+  jobTitle: 'Software Engineer',
+  url: Astro.site?.toString(),
+  sameAs: [links.linkedin, links.github],
+};
+---
+
+<!doctype html>
+<html lang="en" data-motion="on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#f4f1e8" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cameron Conway, engineering portfolio." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+
+    <!-- Runs before paint so motion settings never flash. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var saved = null;
+        try {
+          saved = localStorage.getItem('motion');
+        } catch (e) {}
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        d.dataset.motion = saved || (reduce ? 'off' : 'on');
+      })();
+    </script>
+  </head>
+  <body class={withIndex ? 'has-index' : undefined}>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header view-header">
+      <a class="brand" href="/">Cameron Conway</a>
+      <nav class="site-nav view-nav" aria-label="Portfolio views">
+        <ul>
+          {views.map((view) => (
+            <li><a href={view.href} aria-current={page === view.key ? 'page' : undefined}>{view.label}</a></li>
+          ))}
+          <li><a href={links.resumePdf}>Résumé <span class="visually-hidden">(PDF)</span></a></li>
+        </ul>
+      </nav>
+      {withIndex && (
+        <button class="motion-toggle" type="button" aria-pressed="true" data-motion-toggle>
+          Motion<span aria-hidden="true">: <span data-motion-label>on</span></span>
+        </button>
+      )}
+    </header>
+
+    <!-- Shared pencil filter: a slight hand wobble and graphite grain on drawn lines. -->
+    <svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
+      <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="wobble" />
+        <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="shaky" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="2" result="grain" />
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.35" result="grainA" />
+        <feComposite in="shaky" in2="grainA" operator="in" />
+      </filter>
+    </svg>
+
+    <slot name="before-main" />
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="/#contact">Contact</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/accessibility/">Accessibility</a></li>
+          {withIndex && <li hidden><button class="link-button" type="button" data-hud-show>How this page was made</button></li>}
+        </ul>
+      </nav>
+      <p>&copy; {year} Cameron Conway. Drawn in Astro, animated with GSAP, modeled in Three.js. No trackers, no cookies.</p>
+    </footer>
+
+    {withIndex && <SiteStats />}
+
+    <script>
+      import { initMotionToggle } from '../scripts/motion';
+      import '../scripts/stats';
+      initMotionToggle();
+    </script>
+  </body>
+</html>

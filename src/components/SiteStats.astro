@@ -1,0 +1,57 @@
+---
+/**
+ * The "director's monitor": live numbers about this page, measured in the
+ * visitor's own browser. Collapsed to a small chip by default. Visitors can
+ * open it, close it, or hide it entirely (remembered on their device).
+ */
+const rows = [
+  ['fps', 'Frame rate'],
+  ['weight', 'Page weight'],
+  ['js', 'JavaScript'],
+  ['fcp', 'First paint'],
+  ['lcp', 'Largest paint'],
+  ['cls', 'Layout shift'],
+  ['dom', 'Page elements'],
+  ['scroll', 'Scrolled'],
+  ['scene', 'Sheet'],
+  ['3d', '3D'],
+  ['motion', 'Motion'],
+];
+---
+
+<aside class="hud" aria-label="Live site stats" data-hud>
+  <div id="hud-panel" class="hud-panel" data-hud-panel hidden>
+    <p class="hud-title">
+      How this page was made
+    </p>
+    <dl class="hud-grid">
+      {
+        rows.map(([key, label]) => (
+          <div>
+            <dt>{label}</dt>
+            <dd data-stat={key}>measuring</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <svg class="hud-spark" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <polyline data-hud-spark fill="none" stroke="currentColor" stroke-width="1.5" points="" />
+    </svg>
+    <p class="hud-note">
+      Measured live in your browser. Static site built with Astro: no trackers, no cookies, checked against WCAG 2.1 AA.
+    </p>
+    <button class="hud-hide" type="button" data-hud-hide>Hide stats</button>
+  </div>
+  <button
+    class="hud-chip"
+    type="button"
+    aria-expanded="false"
+    aria-controls="hud-panel"
+    data-hud-toggle
+  >
+    <span class="visually-hidden">Site stats.</span>
+    <span data-hud-chip-label>Live stats</span>
+    <span data-hud-chip-live hidden><span data-hud-chip-fps>—</span>&nbsp;fps<span class="chip-extra"><span aria-hidden="true"> · </span><span class="visually-hidden">,</span>
+    <span data-hud-chip-weight>—</span></span></span>
+  </button>
+</aside>

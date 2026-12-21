@@ -1,41 +1,29 @@
 {
   "name": "my-portfolio",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
-  "dependencies": {
-    "@craco/craco": "^5.9.0",
-    "@heroicons/react": "^1.0.6",
-    "@lhci/server": "^0.11.0",
-    "gh-pages": "^5.0.0",
-    "react": "^17.0.2",
-    "react-a11y": "^1.1.0",
-    "react-dom": "^17.0.2",
-    "react-ga": "^3.3.1",
-    "react-helmet": "^6.1.0",
-    "react-scripts": "^1.1.5"
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
   },
   "scripts": {
-    "start": "craco start",
-    "build": "craco build",
-    "test": "craco test",
-    "eject": "react-scripts eject",
-    "homepage": "http://cconway1-stevens.github.io/my-portfolio",
-    "predeploy": "yarn run build",
-    "deploy": "gh-pages -d build",
-    "format": "prettier --write ."
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "astro build"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-serif": "^5.3.1",
+    "@fontsource/kalam": "^5.3.1",
+    "astro": "^7.5.2",
+    "gsap": "^3.15.1",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0"
   },
   "devDependencies": {
-    "autoprefixer": "^9.8.6",
-    "postcss": "^7.0.36",
-    "prettier": "^2.8.0",
-    "react-axe": "^3.5.4",
-    "stylelint-config-standard": "^30.0.1",
-    "tailwindcss": "npm:@tailwindcss/postcss7-compat@^2.0.2"
+    "@types/three": "^0.188.0"
   }
 }

@@ -1,0 +1,2197 @@
+/* ==================================================================
+   Cameron Conway: one part, seven revisions.
+
+   Rev A  Sketch       pencil on graph paper
+   Rev B  Blueprint    ink on blueprint
+   Rev C  CAD model    \
+   Rev D  Stress test   |  a dark drafting board, with the part drawn
+   Rev E  3D print      |  live in 3D behind the text (scripts/scene.ts)
+   Rev F  First boot    |
+   Rev G  Online       /
+
+   Every text colour below is checked against WCAG 2.1 AA by
+   scripts/check-contrast.mjs. Decoration never carries meaning.
+   ================================================================== */
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+:root {
+  --paper: #f4f1e8;
+  --paper-card: #faf8f2;
+  --ink: #1c1d1f;
+  --ink-soft: #4a4d52;
+  --pencil: #6b6f76;
+  --rule: #c9c2b0;
+  --grid-minor: rgb(70 110 160 / 0.09);
+  --grid-major: rgb(70 110 160 / 0.17);
+  --accent: var(--ink);
+  --focus: var(--ink);
+  --rough: #3a3d42;
+
+  --bp: #12345e;
+  --bp-ink: #eef4ff;
+  --bp-soft: #c3d4ea;
+  --bp-line: #cfe3ff;
+
+  /* Revs C to G: panels on the dark drafting board */
+  --dk-board: #0a1424;
+  --dk-panel: #0e1626;
+  --dk-ink: #eef3fa;
+  --dk-soft: #b7c4d6;
+  --dk-accent: #8cc8ff;
+  --dk-line: #33455f;
+  --term-bg: #050a07;
+  --term-ink: #8dffb5;
+  --term-soft: #5fc98a;
+
+  --serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --hand: 'Kalam', 'Segoe Print', 'Bradley Hand', cursive;
+
+  --header-h: 3.75rem;
+  --index-w: 15rem;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* On small screens the sheet strip sticks under the header too, so a jump to a note clears both. */
+@media (max-width: 63.99rem) {
+  html:has(body.has-index) {
+    scroll-padding-top: calc(var(--header-h) + 4.25rem);
+  }
+}
+
+html[data-motion='on'] {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.16em;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+svg.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Graph paper, used by Rev A. Minor squares every 8px, major every 40px. */
+.graph-paper,
+.chapter[data-rev='A'] {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size:
+    40px 40px,
+    40px 40px,
+    8px 8px,
+    8px 8px;
+}
+
+/* ------------------------------------------------------------------
+   Header
+   ------------------------------------------------------------------ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+  background: rgb(244 241 232 / 0.97);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-header .brand {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.125rem;
+  text-decoration: none;
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a,
+.motion-toggle {
+  display: inline-block;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  border-radius: 3px;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+.motion-toggle {
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  background: none;
+  color: var(--ink);
+  border: 1px solid var(--ink-soft);
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 2.5rem;
+}
+
+.motion-toggle[aria-pressed='false'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (max-width: 46rem) {
+  .site-nav .optional {
+    display: none;
+  }
+
+  .site-header {
+    gap: 0.5rem;
+  }
+
+  .site-nav a {
+    padding-inline: 0.45rem;
+  }
+}
+
+@media (max-width: 36rem) {
+  .site-header {
+    gap: 0.25rem;
+    padding-inline: 0.5rem;
+  }
+
+  .site-header .brand {
+    font-size: clamp(0.875rem, 4vw, 1rem);
+  }
+
+  .site-nav ul {
+    gap: 0;
+  }
+
+  .site-nav .mobile-optional {
+    display: none;
+  }
+
+  .site-nav a,
+  .motion-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: 0.375rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Sheet index: a strip on small screens, a revision table on wide ones
+   ------------------------------------------------------------------ */
+.chapter-index {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 30;
+  background: rgb(244 241 232 / 0.97);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+}
+
+.index-rev {
+  display: none;
+}
+
+.chapter-index ol {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.chapter-index li {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.rev-group {
+  display: none;
+}
+
+.chapter-index li.rev-start:not(:first-child) {
+  margin-left: 0.5rem;
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--rule);
+}
+
+.chapter-index a {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.78rem;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  border-left: 2px solid transparent;
+}
+
+.chapter-index .num {
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter-index a.visited .num {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.chapter-index a[aria-current='true'] {
+  color: var(--ink);
+  font-weight: 500;
+  background: #e9e4d6;
+  border-left-color: var(--ink);
+}
+
+.chapter-index a[aria-current='true'] .num {
+  text-decoration: none;
+}
+
+@media (min-width: 64rem) {
+  .chapter-index {
+    position: fixed;
+    top: calc(var(--header-h) + 1.25rem);
+    left: 1rem;
+    width: var(--index-w);
+    padding: 0.85rem 0.75rem 0.75rem;
+    background: rgb(244 241 232 / 0.96);
+    border: 1px solid var(--rule);
+  }
+
+  /* The current revision, marked the way drawings mark a change: a letter in a triangle. */
+  .index-rev {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .index-rev-letter {
+    display: grid;
+    place-items: end center;
+    width: 2rem;
+    height: 1.75rem;
+    padding-bottom: 0.1rem;
+    background: var(--ink);
+    color: var(--paper);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0;
+  }
+
+  .chapter-index ol {
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .chapter-index li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .chapter-index li.rev-start:not(:first-child) {
+    margin: 0.5rem 0 0;
+    padding: 0.5rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .rev-group {
+    display: block;
+    padding: 0 0.55rem 0.15rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .chapter-index a {
+    min-height: 2rem;
+    font-size: 0.8125rem;
+  }
+
+  .has-index main,
+  .has-index .site-footer {
+    margin-left: calc(var(--index-w) + 2rem);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Sheets
+   ------------------------------------------------------------------ */
+.chapter {
+  position: relative;
+  padding: clamp(4rem, 10vw, 7.5rem) clamp(1.25rem, 5vw, 4rem);
+  border-top: 1px solid var(--rule);
+  overflow: clip;
+}
+
+.chapter > .inner {
+  position: relative;
+  z-index: 1;
+  max-width: 62rem;
+  margin: 0 auto;
+}
+
+.sheet-head {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+
+/* The strip above each heading, set like a drawing's title block. */
+.title-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border: 1px solid currentColor;
+}
+
+.tb-cell {
+  padding: 0.2rem 0.6rem;
+}
+
+.tb-cell + .tb-cell {
+  border-left: 1px solid currentColor;
+}
+
+.tb-rev {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.chapter h2 {
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+}
+
+.chapter .lede {
+  font-size: 1.1875rem;
+  max-width: 42rem;
+  color: var(--ink-soft);
+}
+
+/* Margin notes, pencilled in by hand. */
+.margin-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.25rem 0 0;
+  font-family: var(--hand);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: var(--ink-soft);
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+
+.note-arrow {
+  width: 2.75rem;
+  height: 1.5rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  order: -1;
+  transform: scaleX(-1) rotate(10deg);
+}
+
+@media (min-width: 80rem) {
+  .margin-note {
+    position: absolute;
+    top: 2.75rem;
+    right: -1rem;
+    max-width: 14rem;
+    margin: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    transform: rotate(-4deg);
+  }
+
+  .note-arrow {
+    order: 1;
+    transform: none;
+  }
+}
+
+/* Dimension lines: an arrow at each end, the medium written in the middle. */
+.dim {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 42rem;
+  margin-top: 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-inline: 1px solid currentColor;
+  padding-inline: 0.15rem;
+  min-height: 1.6rem;
+}
+
+.dim-line {
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+}
+
+.dim-line:first-of-type {
+  transform-origin: right center;
+}
+
+.dim-line:last-of-type {
+  transform-origin: left center;
+}
+
+.dim-end {
+  width: 0.7rem;
+  height: 0.7rem;
+  flex: none;
+  fill: currentColor;
+}
+
+.dim-label {
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------
+   Pencil boxes (drawn by scripts/draw.ts)
+   ------------------------------------------------------------------ */
+.sketch-box {
+  position: relative;
+}
+
+.rough {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rough path {
+  fill: none;
+  stroke: var(--rough);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.rough path + path {
+  opacity: 0.55;
+}
+
+.sketch-box > :not(.rough) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------------
+   Sheet 01: the opening drawing
+   ------------------------------------------------------------------ */
+.hero {
+  padding: clamp(0.75rem, 2.5vw, 2rem);
+  border-top: 0;
+}
+
+.sheet {
+  position: relative;
+  max-width: 78rem;
+  min-height: min(52rem, calc(100svh - var(--header-h) - 4rem));
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 3.5rem);
+  border: 2px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.zones {
+  position: absolute;
+  display: flex;
+  justify-content: space-around;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.zones-top {
+  top: -1.4rem;
+  left: 0;
+  right: 0;
+}
+
+.zones-side {
+  top: 0;
+  bottom: 0;
+  left: -1.35rem;
+  flex-direction: column;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  flex: 1;
+}
+
+.kicker {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 1.25rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.9rem, 8.5vw, 6.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
+}
+
+/* Lettering guide lines, as if the name was hand-lettered between two faint rules. */
+.lettering {
+  display: inline;
+  padding-inline: 0.05em;
+  background-image:
+    linear-gradient(rgb(70 110 160 / 0.4), rgb(70 110 160 / 0.4)),
+    linear-gradient(rgb(70 110 160 / 0.4), rgb(70 110 160 / 0.4));
+  background-size:
+    100% 1px,
+    100% 1px;
+  background-position:
+    0 22%,
+    0 86%;
+  background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.tagline {
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  max-width: 36rem;
+  color: var(--ink-soft);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.hero-story {
+  margin-top: 1rem;
+  max-width: 34rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 36rem) {
+  .hero h1 {
+    margin-bottom: 0.875rem;
+  }
+
+  .hero-grid {
+    gap: 1.25rem;
+  }
+}
+
+.hero-drawing {
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  justify-self: center;
+  overflow: visible;
+}
+
+.hero-drawing .cons > * {
+  fill: none;
+  stroke: #8b919a;
+  stroke-width: 1;
+}
+
+.hero-drawing .center {
+  stroke-dasharray: 16 4 3 4;
+}
+
+.hero-drawing .faint {
+  opacity: 0.5;
+}
+
+.hero-drawing .obj > * {
+  fill: none;
+  stroke: #2a2c30;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.hero-drawing .obj > .board {
+  fill: rgb(244 241 232 / 0.9);
+}
+
+.hero-drawing .dims > * {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 1;
+}
+
+.hero-drawing .dims .head {
+  fill: var(--pencil);
+  stroke: none;
+}
+
+.hero-drawing .notes text {
+  font-family: var(--hand);
+  font-size: 19px;
+  fill: #4f545b;
+}
+
+.title-block {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: flex-end;
+  width: min(100%, 22rem);
+  margin-top: 2rem;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-card);
+}
+
+.title-block div {
+  display: flex;
+  flex-direction: column;
+  padding: 0.3rem 0.55rem;
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.title-block div:nth-child(2n) {
+  border-right: 0;
+}
+
+.title-block div:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.title-block .k {
+  color: var(--ink-soft);
+  font-size: 0.6rem;
+}
+
+.title-block .v {
+  font-weight: 500;
+}
+
+@media (min-width: 60rem) {
+  .hero-grid {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .title-block {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(100%, 30rem);
+  }
+
+  .title-block div:nth-child(2n) {
+    border-right: 1px solid var(--ink);
+  }
+
+  .title-block div:nth-child(3n) {
+    border-right: 0;
+  }
+
+  .title-block div:nth-last-child(-n + 3) {
+    border-bottom: 0;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------------ */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.15rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  text-decoration: none;
+  background: var(--paper-card);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.button.primary {
+  background: var(--ink);
+  color: #fff;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------
+   Rev A: pencil on graph paper (sheets 02 and 03)
+   ------------------------------------------------------------------ */
+.chapter[data-rev='A'] .sketch-box {
+  background: rgb(250 248 242 / 0.9);
+}
+
+html:not(.js) .sketch-box {
+  border: 1.5px solid var(--ink);
+}
+
+.facts {
+  display: grid;
+  gap: 1.75rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin: 0;
+}
+
+.facts > div {
+  padding: 1rem 1.15rem;
+}
+
+.facts dt {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.35rem;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.facts ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+/* ------------------------------------------------------------------
+   Roles
+   ------------------------------------------------------------------ */
+.roles {
+  display: grid;
+  gap: 2rem;
+}
+
+.role {
+  padding: 1.5rem 1.5rem 1.25rem;
+}
+
+.role h3 {
+  font-size: 1.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.role .meta {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
+
+.role .meta strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.role ul {
+  margin: 0 0 0.75rem;
+  padding-left: 1.2rem;
+}
+
+.role li + li {
+  margin-top: 0.4rem;
+}
+
+details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+  min-height: 2.25rem;
+  display: list-item;
+  padding: 0.25rem 0;
+}
+
+details[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 56rem) {
+  .chapter[data-rev='A'] .roles,
+  .chapter[data-rev='B'] .roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ------------------------------------------------------------------
+   Rev B: ink over pencil, on blueprint (sheets 04 and 05)
+   ------------------------------------------------------------------ */
+.chapter[data-rev='B'] {
+  --accent: #9fd0ff;
+  --focus: #ffffff;
+  --rough: rgb(200 222 255 / 0.55);
+  color: var(--bp-ink);
+  background-color: var(--bp);
+  background-image:
+    linear-gradient(rgb(170 205 255 / 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(170 205 255 / 0.16) 1px, transparent 1px),
+    linear-gradient(rgb(170 205 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(170 205 255 / 0.07) 1px, transparent 1px);
+  background-size:
+    48px 48px,
+    48px 48px,
+    12px 12px,
+    12px 12px;
+  border-top-color: #0b2445;
+}
+
+.chapter[data-rev='B'] .lede,
+.chapter[data-rev='B'] .title-strip,
+.chapter[data-rev='B'] .dim,
+.chapter[data-rev='B'] .margin-note,
+.chapter[data-rev='B'] .role .meta {
+  color: var(--bp-soft);
+}
+
+.chapter[data-rev='B'] .tb-rev,
+.chapter[data-rev='B'] .role .meta strong {
+  color: var(--bp-ink);
+}
+
+/* The inked card sits a little off the pencil box underneath it. */
+.chapter[data-rev='B'] .role {
+  background: rgb(14 42 78 / 0.85);
+  border: 1.5px solid var(--bp-line);
+  box-shadow:
+    inset 0 0 0 4px rgb(14 42 78 / 0.85),
+    inset 0 0 0 5px rgb(207 227 255 / 0.35);
+}
+
+.chapter[data-rev='B'] .role .rough {
+  transform: translate(5px, 6px) rotate(0.4deg);
+}
+
+.chapter[data-rev='B'] .role h3 {
+  color: #ffffff;
+}
+
+/* The blueprint drawing of the mount (sheet 04) */
+.bp-figure {
+  margin: 0 0 2.5rem;
+  max-width: 44rem;
+}
+
+.bp-drawing {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bp-drawing .ln,
+.bp-drawing .ref,
+.bp-drawing .ctr,
+.bp-drawing .dimln {
+  fill: none;
+  stroke: var(--bp-line);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.bp-drawing .ref {
+  stroke-dasharray: 6 3 2 3;
+  opacity: 0.8;
+}
+
+.bp-drawing .ctr {
+  stroke-width: 0.7;
+  stroke-dasharray: 10 3 2 3;
+  opacity: 0.75;
+}
+
+.bp-drawing .dimln {
+  stroke-width: 0.9;
+}
+
+.bp-drawing .bp-head {
+  fill: var(--bp-line);
+}
+
+.bp-drawing text {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  fill: var(--bp-ink);
+}
+
+.bp-drawing .small {
+  font-size: 10px;
+}
+
+/* ------------------------------------------------------------------
+   Revs C to G: the part in 3D, behind panels on a dark drafting board
+   ------------------------------------------------------------------ */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--dk-board);
+  background-image:
+    linear-gradient(rgb(110 170 240 / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(110 170 240 / 0.09) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+html.scene-in-view .scene {
+  opacity: 1;
+}
+
+html:not(.js) .scene {
+  display: none;
+}
+
+.scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+html.scene-ready .scene-canvas {
+  opacity: 1;
+}
+
+html.no-webgl .scene-canvas,
+html.no-webgl .scene-caption,
+html.no-webgl .scene-legend {
+  display: none;
+}
+
+/* The dive into the processor ends in black, then the terminal takes over. */
+.scene-fade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* A readout in the corner, like a CAD or slicer status bar. */
+.scene-caption {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  margin: 0;
+  padding: 0.35rem 0.65rem;
+  font: 500 0.75rem/1.3 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--dk-ink);
+  background: rgb(10 16 28 / 0.85);
+  border: 1px solid var(--dk-line);
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-caption:empty {
+  display: none;
+}
+
+.scene-legend {
+  position: absolute;
+  right: 1rem;
+  bottom: 3.4rem;
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.65rem;
+  font: 500 0.75rem/1 var(--mono);
+  color: var(--dk-ink);
+  background: rgb(10 16 28 / 0.85);
+  border: 1px solid var(--dk-line);
+}
+
+html.scene-ready[data-rev='D'] .scene-legend {
+  display: flex;
+}
+
+.scene-legend-bar {
+  width: 7rem;
+  height: 0.55rem;
+  background: linear-gradient(90deg, #0a2ee6, #00d0ff, #2bff6a, #ffe600, #ff2a00);
+}
+
+@media (max-width: 63.99rem) {
+  .scene-caption,
+  .scene-legend {
+    display: none !important;
+  }
+}
+
+.scene-sheet {
+  --accent: var(--dk-accent);
+  --focus: #ffffff;
+  --rough: rgb(180 205 240 / 0.5);
+  color: var(--dk-ink);
+  background: transparent;
+  border-top: 0;
+  min-height: 110svh;
+}
+
+/* Without scripts there is no 3D layer: each sheet carries the drafting board itself. */
+html:not(.js) .scene-sheet {
+  background-color: var(--dk-board);
+  background-image:
+    linear-gradient(rgb(110 170 240 / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(110 170 240 / 0.09) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* On small screens, each sheet opens on a clear view of the part before the text arrives. */
+.stage-window {
+  height: clamp(11rem, 32svh, 19rem);
+}
+
+html:not(.js) .stage-window,
+html.no-webgl .stage-window {
+  display: none;
+}
+
+.panel,
+.scene-sheet .sheet-head,
+.scene-sheet .role {
+  background: rgb(14 22 38 / 0.9);
+  border: 1px solid var(--dk-line);
+  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.7);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.scene-sheet .sheet-head {
+  display: block;
+  padding: 1.5rem 1.75rem 1.25rem;
+}
+
+.scene-sheet .lede,
+.scene-sheet .title-strip,
+.scene-sheet .dim,
+.scene-sheet .margin-note,
+.scene-sheet .role .meta,
+.scene-sheet .part-no,
+.scene-sheet .form-note,
+.scene-sheet .resources .source {
+  color: var(--dk-soft);
+}
+
+.scene-sheet .tb-rev,
+.scene-sheet .role .meta strong {
+  color: var(--dk-ink);
+}
+
+.scene-sheet .sheet-head .lede {
+  margin-bottom: 0;
+}
+
+.scene-sheet .roles {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.scene-sheet .role h3 {
+  color: #ffffff;
+}
+
+/* On the 3D sheets the note sits inside the panel. */
+@media (min-width: 80rem) {
+  .scene-sheet .margin-note {
+    top: 1.1rem;
+    right: 1.5rem;
+    max-width: 11rem;
+  }
+
+  .scene-sheet .sheet-head h2 {
+    padding-right: 9rem;
+  }
+}
+
+/* Wide screens: the text keeps to a column on the left, the part turns in the space beside it. */
+@media (min-width: 75rem) {
+  .stage-window {
+    display: none;
+  }
+
+  .scene-sheet > .inner {
+    max-width: 38rem;
+    margin-left: 0;
+  }
+}
+
+/* Now: the current role and the public pages behind it */
+.resources h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.resources ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.resources a {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.resources .source,
+.resources .note {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.resources .source {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+
+/* Case notes: a short, redacted summary of a real system */
+.case-note,
+.resources {
+  padding: 1.25rem 1.25rem 1.35rem;
+}
+
+@media (min-width: 40rem) {
+  .case-note,
+  .resources {
+    padding: 1.5rem 1.75rem;
+  }
+}
+
+.case-note h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.case-note dl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.case-note dl > div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.case-note dt {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dk-soft);
+}
+
+.case-note dd {
+  margin: 0;
+  color: var(--dk-ink);
+}
+
+@media (min-width: 40rem) {
+  .case-note dl > div {
+    grid-template-columns: 9rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+}
+
+.research-note {
+  margin-block: 0 1.25rem;
+}
+
+.research-note p {
+  margin: 1rem 0 0;
+}
+
+/* Quick links at the top of the short version */
+.quick-links {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* ------------------------------------------------------------------
+   Projects: each one a detail drawing that renders from its sketch
+   ------------------------------------------------------------------ */
+.projects {
+  display: grid;
+  gap: 2.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project {
+  display: grid;
+  padding: 0;
+  overflow: clip;
+}
+
+.project .media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: clip;
+  background: #1a2233;
+  min-height: 0;
+}
+
+.project .media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project .body {
+  padding: 1.5rem 1.75rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.part-no {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.25rem;
+}
+
+.tag {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.project h3 {
+  font-size: 1.6rem;
+}
+
+.project p {
+  flex: 0 0 auto;
+}
+
+.project a.more {
+  margin-top: auto;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+
+/* Sketch to final: the pencil version wipes away to reveal the finished one. */
+.media .sketch,
+.media .render-line,
+.media .render-label {
+  display: none;
+}
+
+html.js[data-motion='on'] .media .sketch {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html.js[data-motion='on'] .media .render-line {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  opacity: 0;
+  background: #ffb36b;
+  box-shadow: 0 0 14px 3px rgb(255 138 60 / 0.85);
+}
+
+html.js[data-motion='on'] .media .render-label {
+  display: block;
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.3rem 0.5rem;
+  background: var(--ink);
+  color: #ffffff;
+  font: 500 0.6875rem/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html.js[data-motion='on'] .media.rendered .sketch {
+  animation: wipe 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
+}
+
+html.js[data-motion='on'] .media.rendered .render-line {
+  animation: scan 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
+}
+
+html.js[data-motion='on'] .media.rendered .render-label {
+  animation: label-out 2.2s ease 0.25s both;
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes scan {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes label-out {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+ /* ------------------------------------------------------------------
+   Toolbox (Rev F): a terminal at first boot, with the parts list on screen
+   ------------------------------------------------------------------ */
+.terminal {
+  border: 1px solid #2c5a3c;
+  background: var(--term-bg);
+  box-shadow:
+    0 0 0 1px #000,
+    0 0 40px -6px rgb(60 255 140 / 0.25),
+    0 30px 60px -30px rgb(0 0 0 / 0.9);
+  color: var(--term-ink);
+  font-family: var(--mono);
+  --accent: var(--term-ink);
+  --focus: var(--term-ink);
+}
+
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #1d3a27;
+  background: #0b140e;
+  font-size: 0.75rem;
+  color: var(--term-soft);
+}
+
+.term-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #1f3a28;
+}
+
+.term-title {
+  margin-left: 0.5rem;
+}
+
+.term-screen {
+  position: relative;
+  padding: 1rem 1.15rem 1.25rem;
+  overflow-x: auto;
+  text-shadow: 0 0 6px rgb(80 255 150 / 0.35);
+  /* Faint scan lines, like an old monitor. */
+  background-image: repeating-linear-gradient(180deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px);
+}
+
+.term-boot {
+  margin: 0 0 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.term-boot .line {
+  display: block;
+  min-height: 1.55em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.term-boot .line.pending {
+  visibility: hidden;
+}
+
+.term-boot .log {
+  color: var(--term-soft);
+}
+
+.term-boot .ok {
+  color: var(--term-ink);
+}
+
+.term-boot .big {
+  margin-top: 0.4rem;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.25;
+  color: #c9ffdc;
+  text-shadow: 0 0 14px rgb(80 255 150 / 0.6);
+}
+
+.term-boot .big + .big {
+  margin-top: 0;
+}
+
+.term-boot .online {
+  color: #ffffff;
+}
+
+.term-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  margin-left: 0.1em;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.term-cmd {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--term-ink);
+}
+
+.bom {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.bom thead th {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--term-soft);
+  border-bottom: 1px dashed var(--term-soft);
+  padding: 0.4rem 0.75rem 0.5rem 0;
+}
+
+.bom td,
+.bom tbody th {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.7rem 0.75rem 0.7rem 0;
+  border-bottom: 1px dashed #1f4a2e;
+}
+
+.bom tbody th {
+  font-weight: 500;
+  color: #c9ffdc;
+  min-width: 10rem;
+}
+
+.bom .item {
+  color: var(--term-soft);
+  width: 3rem;
+}
+
+/* On phones each level stacks above its tools, so the list never runs past the terminal. */
+@media (max-width: 36rem) {
+  .bom thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .bom tr {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px dashed #1f4a2e;
+  }
+
+  .bom td,
+  .bom tbody th {
+    padding: 0;
+    border-bottom: 0;
+    min-width: 0;
+  }
+
+  .bom tbody td:last-child {
+    grid-column: 1 / -1;
+    margin-top: 0.35rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+.more-skills {
+  margin-top: 1.25rem;
+}
+
+.terminal details summary {
+  color: var(--term-ink);
+}
+
+/* ------------------------------------------------------------------
+   Contact: the last sheet, released
+   ------------------------------------------------------------------ */
+.contact .inner.panel {
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.contact .title-strip {
+  margin-top: 0.5rem;
+}
+
+.contact h2 {
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+}
+
+.stamp {
+  position: absolute;
+  top: clamp(1.25rem, 3vw, 2.5rem);
+  right: clamp(1.25rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 0.35rem 0.8rem 0.4rem;
+  border: 3px double #6dffa6;
+  color: #6dffa6;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.2;
+  transform: rotate(-8deg);
+  opacity: 0.85;
+}
+
+.stamp span {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.24em;
+}
+
+html.js[data-motion='on'] .contact .inner:not(.arrived) .stamp {
+  opacity: 0;
+  transform: rotate(-8deg) scale(1.6);
+}
+
+html.js[data-motion='on'] .contact .inner.arrived .stamp {
+  animation: stamp 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) 0.6s both;
+}
+
+@keyframes stamp {
+  to {
+    opacity: 0.85;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+.contact-grid {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  margin-top: 2rem;
+  align-items: start;
+}
+
+.contact-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.contact-links a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.contact-form {
+  border: 1px solid var(--dk-line);
+  padding: 1.5rem;
+  background: rgb(6 11 20 / 0.6);
+}
+
+.contact-form h3 {
+  font-size: 1.4rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  font: inherit;
+  color: var(--dk-ink);
+  padding: 0.65rem 0.75rem;
+  border: 1.5px solid #8394ad;
+  border-radius: 2px;
+  background: #070d18;
+}
+
+.field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.form-note {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status {
+  margin: 1rem 0 0;
+  font-weight: 600;
+}
+
+.hp {
+  display: none;
+}
+
+.landed-plane {
+  width: 4.5rem;
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+
+.landed-plane .body {
+  fill: #f3e2c3;
+  stroke: #5a2a10;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.landed-plane .fold {
+  fill: none;
+  stroke: #5a2a10;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+/* ------------------------------------------------------------------
+   Footer and simple pages
+   ------------------------------------------------------------------ */
+.site-footer {
+  position: relative;
+  padding: 2rem clamp(1.25rem, 5vw, 4rem);
+  font-size: 0.9375rem;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+
+.site-footer a {
+  display: inline-block;
+  padding: 0.35rem 0;
+}
+
+.link-button {
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.prose {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 2rem);
+}
+
+.prose h1 {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+  margin-top: 2.25rem;
+}
+
+.prose ul {
+  padding-left: 1.25rem;
+}
+
+.prose li + li {
+  margin-top: 0.4rem;
+}
+
+.prose .updated {
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------------
+   Motion: only when scripts run and motion is on
+   ------------------------------------------------------------------ */
+html.js[data-motion='on'] .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+html.js[data-motion='on'] .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect the system setting even before scripts run. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-motion='off'] *,
+html[data-motion='off'] *::before,
+html[data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+
+/* ------------------------------------------------------------------
+   How this page was made: live stats, opened from the footer
+   ------------------------------------------------------------------ */
+.hud {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  font-family: var(--mono);
+}
+
+/* On phones the stats button stays small so it covers as little text as possible. */
+@media (max-width: 36rem) {
+  .hud {
+    right: 0.5rem;
+    bottom: 0.5rem;
+  }
+
+  .hud-chip {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.75rem;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .hud-chip .chip-extra {
+    display: none;
+  }
+}
+
+html:not(.js) .hud,
+.hud[hidden] {
+  display: none;
+}
+
+.hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.85rem;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.hud-panel {
+  width: min(21rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 6rem);
+  overflow: auto;
+  padding: 1rem;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.hud-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hud-grid {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.hud-grid div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.hud-grid dt {
+  color: var(--ink-soft);
+}
+
+.hud-grid dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-spark {
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 0.75rem 0 0.5rem;
+  color: #1f4e79;
+}
+
+.hud-note {
+  margin: 0.5rem 0 0.75rem;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+.hud-hide {
+  min-height: 2.25rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--ink-soft);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------
+   Print: just the words
+   ------------------------------------------------------------------ */
+@media print {
+  .site-header,
+  .chapter-index,
+  .scene,
+  .stage-window,
+  .bp-figure,
+  .rough,
+  .hud,
+  .contact-form,
+  .skip-link,
+  .hero-drawing,
+  .margin-note,
+  .dim,
+  .stamp {
+    display: none !important;
+  }
+
+  .has-index main,
+  .has-index .site-footer {
+    margin-left: 0;
+  }
+
+  .chapter,
+  .chapter[data-rev] {
+    color: #000;
+    background: none !important;
+  }
+
+  .chapter[data-rev='B'] .role,
+  .panel,
+  .scene-sheet .sheet-head,
+  .scene-sheet .role,
+  .terminal {
+    background: none;
+    box-shadow: none;
+    color: #000;
+    text-shadow: none;
+  }
+}
+
+/* Buttons and links on the dark sheets */
+.scene-sheet .button {
+  background: transparent;
+  color: var(--dk-ink);
+  border-color: var(--dk-soft);
+}
+
+.scene-sheet .button.primary {
+  background: var(--dk-accent);
+  color: #06101f;
+  border-color: var(--dk-accent);
+}
+
+.scene-sheet .rough {
+  display: none;
+}
+
+/* Shared navigation: every portfolio route stays visible at phone width. */
+.view-header .view-nav a {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.view-header .view-nav a[aria-current='page'] {
+  background: #e9e4d6;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 36rem) {
+  :root {
+    --header-h: 3.25rem;
+  }
+
+  .view-header {
+    gap: 0.125rem;
+    padding-inline: 0.375rem;
+  }
+
+  .view-header .brand {
+    display: none;
+  }
+
+  .view-header .view-nav {
+    display: block;
+    flex: 1;
+  }
+
+  .view-header .view-nav ul {
+    justify-content: space-between;
+  }
+
+  .view-header .view-nav a,
+  .view-header .motion-toggle {
+    padding-inline: 0.375rem;
+    font-size: 0.8125rem;
+  }
+
+  .view-header .motion-toggle {
+    margin-left: 0.2rem;
+  }
+
+  .view-header .motion-toggle > [aria-hidden] {
+    display: none;
+  }
+}

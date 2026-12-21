@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import { links } from '../data/portfolio';
+import { formMode, host } from '../data/hosting';
+const updated = 'December 21, 2026';
+---
+
+<Base title="Privacy | Cameron Conway" description="What this site collects, why, and how to ask for it to be deleted.">
+  <article class="prose">
+    <h1>Privacy</h1>
+    <p class="updated">Last updated {updated}</p>
+
+    <p>
+      This is the personal portfolio of Cameron Conway. It is built to collect as little as possible.
+      This page explains what it does collect and what you can ask for.
+    </p>
+
+    <h2>What this site collects</h2>
+    <ul>
+      <li>
+        <strong>Messages you send.</strong> If you send a message, the site keeps the name, email address and
+        message you typed. They are used only to reply to you. They are never sold or shared for marketing.
+      </li>
+      <li>
+        <strong>Your animation setting.</strong> If you turn animations on or off, your browser remembers that
+        choice in its local storage on your device. It never leaves your device.
+      </li>
+    </ul>
+    <p>
+      The site has no analytics, no advertising and no tracking cookies, and it does not load fonts or scripts from
+      other companies.
+    </p>
+
+    <h2>Who handles your data</h2>
+    <ul>
+      <li>
+        <strong>Hosting.</strong> The site runs on {host}. Like any web host, {host} processes standard request
+        details such as your IP address to serve the page and stop abuse. {host}'s own privacy policy covers that
+        processing.
+      </li>
+      {
+        formMode === 'netlify' && (
+          <li>
+            <strong>The contact form.</strong> Messages sent through the form are received and stored by Netlify
+            on this site's behalf.
+          </li>
+        )
+      }
+      {
+        formMode === 'formspree' && (
+          <li>
+            <strong>The contact form.</strong> Messages sent through the form are delivered by Formspree, which
+            stores them on this site's behalf and forwards them by email. Formspree's own privacy policy covers
+            that processing.
+          </li>
+        )
+      }
+      <li>
+        <strong>Links to other sites.</strong> Links to LinkedIn, GitHub, Calendly and similar services take you
+        to those sites, which have their own privacy policies. Nothing about your visit here is sent to them
+        unless you click through.
+      </li>
+    </ul>
+
+    <h2>How long messages are kept</h2>
+    <p>
+      Messages are kept only as long as needed to reply and follow up, and are deleted on request.
+    </p>
+
+    <h2>Your choices</h2>
+    <p>
+      You can ask to see, correct or delete anything you sent through this site by emailing
+      <a href={`mailto:${links.email}`}>{links.email}</a>.
+    </p>
+
+    <h2>Children</h2>
+    <p>This site is not directed at children under 13 and does not knowingly collect their information.</p>
+
+    <h2>Changes</h2>
+    <p>If this page changes, the date at the top will change too.</p>
+  </article>
+</Base>

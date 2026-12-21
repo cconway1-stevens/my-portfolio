@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { currentRole, jobs, links } from '../data/portfolio';
+import '../styles/overview.css';
+
+const orderedJobs = [...jobs].sort((a, b) => b.startDate.localeCompare(a.startDate));
+const monthYear = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const formatDate = (value: string) => monthYear.format(new Date(value));
+---
+
+<Base title="Career Timeline | Cameron Conway" description="Cameron Conway’s roles in engineering, research, and teaching, most recent first.">
+  <div class="overview timeline-view">
+    <header class="timeline-intro">
+      <p class="brief-label">Cameron Conway / experience</p>
+      <h1>Career timeline</h1>
+      <p class="brief-lede">Most recent first. Some research and teaching roles overlapped.</p>
+      <a class="button primary" href={links.resumePdf}>Download résumé <span class="visually-hidden">(PDF)</span></a>
+    </header>
+
+    <ol class="career-list" aria-label="Roles by start date, most recent first">
+      <li class="career-entry current-entry">
+        <p class="career-date"><time datetime="2024-10">Oct 2024</time> to present</p>
+        <div>
+          <h2>{currentRole.title}</h2>
+          <p class="career-org">{currentRole.company}</p>
+          <ul class="career-progression" aria-label="Progression at P17">
+            <li><strong>Oct 2026</strong> Task Lead</li>
+            <li><strong>2025</strong> Team Lead</li>
+            <li><strong>Oct 2024</strong> Software Engineer</li>
+          </ul>
+          <p>Lead a team of about {currentRole.teamSize}, oversee staffing and budget, and continue engineering work on an FAA data feed.</p>
+          <a class="brief-link" href="/story/#case-pop">Read the P17 case note</a>
+        </div>
+      </li>
+      {orderedJobs.map((job) => (
+        <li class="career-entry">
+          <p class="career-date">
+            <time datetime={job.startDate.slice(0, 7)}>{formatDate(job.startDate)}</time>
+            {' to '}
+            {job.endDate ? <time datetime={job.endDate.slice(0, 7)}>{formatDate(job.endDate)}</time> : 'present'}
+          </p>
+          <div>
+            <h2>{job.title}</h2>
+            <p class="career-org">{job.company}</p>
+            {job.responsibilities[0] && <p>{job.responsibilities[0]}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <p class="career-footer"><a class="button" href="/story/">Explore the engineering story</a></p>
+  </div>
+</Base>

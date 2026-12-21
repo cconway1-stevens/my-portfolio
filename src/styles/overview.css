@@ -1,0 +1,253 @@
+/* Quiet, résumé-first pages. The large animation lives at /story/. */
+.overview {
+  width: min(100%, 66rem);
+  padding: clamp(1.25rem, 5vw, 4rem) clamp(1rem, 5vw, 3.5rem) 3.5rem;
+  margin-inline: auto;
+}
+
+.brief-hero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(1.125rem, 4.5vw, 3.75rem);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--bp);
+  background: var(--paper-card);
+}
+
+.brief-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: linear-gradient(to left, black, transparent 70%);
+}
+
+.brief-label {
+  margin: 0 0 .6rem;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: .73rem;
+  letter-spacing: .065em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.overview h1 {
+  margin: 0 0 .45rem;
+  font-size: clamp(2.15rem, 7.8vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+
+.brief-role {
+  margin: 0 0 .65rem;
+  font-size: clamp(1.02rem, 2.8vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--bp);
+}
+
+.brief-lede {
+  margin: 0 0 1.05rem;
+  max-width: 54ch;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.brief-actions .button {
+  justify-content: center;
+  padding-inline: .8rem;
+}
+
+.brief-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem 1rem;
+  max-width: 28rem;
+  margin: 1.2rem 0 0;
+  padding-top: .85rem;
+  border-top: 1px solid var(--rule);
+}
+
+.brief-facts dt {
+  font-size: .78rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.brief-facts dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(1rem, 3.5vw, 1.25rem);
+}
+
+.brief-section {
+  margin-top: clamp(1.75rem, 5vw, 3.25rem);
+}
+
+.brief-section h2 {
+  font-size: clamp(1.7rem, 4vw, 2.7rem);
+  margin-bottom: .75rem;
+}
+
+.brief-work {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+.brief-card, .brief-route {
+  padding: clamp(.95rem, 3vw, 1.5rem);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper-card);
+}
+
+.brief-card h3 {
+  margin: 0 0 .55rem;
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+}
+
+.brief-card p:not(.brief-label), .career-entry p:not(.career-date) {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.brief-card p:not(.brief-label) {
+  margin-bottom: .5rem;
+}
+
+.brief-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  color: var(--bp);
+}
+
+.brief-project {
+  margin: .3rem 0 0;
+  color: var(--ink-soft);
+}
+
+.brief-education ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+}
+
+.brief-route {
+  display: grid;
+  gap: .2rem;
+  align-content: center;
+  min-height: 4.75rem;
+  text-decoration: none;
+}
+
+.brief-route strong {
+  color: var(--bp);
+}
+
+.brief-route:hover strong {
+  text-decoration: underline;
+}
+
+.brief-route > span {
+  font-size: .95rem;
+  color: var(--ink-soft);
+}
+
+.timeline-intro {
+  margin-bottom: 1.6rem;
+}
+
+.timeline-intro .brief-lede {
+  margin-top: .75rem;
+}
+
+.career-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.career-entry {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.1rem .75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.current-entry {
+  border-left: 3px solid var(--bp);
+  background: var(--paper-card);
+}
+
+.career-entry h2 {
+  font-size: clamp(1.24rem, 3vw, 1.55rem);
+  margin: 0 0 .2rem;
+}
+
+.career-entry p {
+  margin-bottom: .4rem;
+}
+
+.career-entry p:last-child {
+  margin-bottom: 0;
+}
+
+.career-date {
+  color: var(--ink-soft);
+  font: .78rem/1.45 var(--mono);
+  margin: .2rem 0 0;
+}
+
+.career-org {
+  color: var(--bp);
+  font-weight: 600;
+}
+
+.career-progression {
+  padding: 0;
+  margin: .7rem 0;
+  list-style: none;
+  font-size: .94rem;
+}
+
+.career-progression li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  column-gap: .25rem;
+}
+
+.career-footer {
+  margin-top: 1.1rem;
+}
+
+@media (max-width: 42rem) {
+  .brief-work, .career-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .career-entry {
+    gap: .2rem;
+  }
+
+  .overview {
+    padding-top: .85rem;
+  }
+}

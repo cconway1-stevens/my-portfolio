@@ -1,0 +1,27 @@
+---
+import { chapters, revs } from '../data/chapters';
+---
+
+<nav class="chapter-index" aria-label="Sheets">
+  <p class="index-rev" aria-hidden="true">
+    <span class="index-rev-letter" data-current-rev-letter>A</span>
+    <span data-current-rev-name>{revs.A.name}</span>
+  </p>
+  <ol>
+    {
+      chapters.map((c, i) => (
+        <li data-rev={c.rev} class={i === 0 || chapters[i - 1].rev !== c.rev ? 'rev-start' : undefined}>
+          {(i === 0 || chapters[i - 1].rev !== c.rev) && (
+            <span class="rev-group" aria-hidden="true">
+              Rev {c.rev} · {revs[c.rev].name}
+            </span>
+          )}
+          <a href={`#${c.id}`} data-index-link={c.id} data-rev={c.rev}>
+            <span class="num" aria-hidden="true">{c.number}</span>
+            <span class="label">{c.label}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

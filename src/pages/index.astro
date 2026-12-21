@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import { currentRole, links } from '../data/portfolio';
+import '../styles/overview.css';
+---
+
+<Base title="Cameron Conway | Software Engineer & Task Lead">
+  <div class="overview">
+    <section class="brief-hero" aria-labelledby="intro-title">
+      <p class="brief-label">Engineering portfolio / at a glance</p>
+      <h1 id="intro-title">Cameron Conway</h1>
+      <p class="brief-role">Software Engineer &amp; Task Lead</p>
+      <p class="brief-lede">At P17 Solutions, I lead the team behind a supplemental FAA data feed. I manage staffing, budget, and technical delivery while continuing to work as an engineer.</p>
+      <div class="brief-actions">
+        <a class="button primary" href={links.resumePdf}>Download résumé <span class="visually-hidden">(PDF)</span></a>
+        <a class="button" href="#contact">Contact</a>
+      </div>
+      <dl class="brief-facts" aria-label="Current role at a glance" id="now">
+        <div><dt>Team size</dt><dd>About {currentRole.teamSize}</dd></div>
+        <div><dt>Task Lead since</dt><dd>{currentRole.taskLeadSince}</dd></div>
+      </dl>
+    </section>
+
+    <section class="brief-section" id="builds" aria-labelledby="work-title">
+      <p class="brief-label">01 / selected work</p>
+      <h2 id="work-title">What I’ve worked on</h2>
+      <div class="brief-work">
+        <article class="brief-card">
+          <p class="brief-label">P17 Solutions · FAA data systems</p>
+          <h3>Keeping an FAA data feed running</h3>
+          <p>Our team virtualized the system and rolled out new hardware. My role spans the task order, staffing and budget, technical delivery, and hands-on engineering.</p>
+          <a class="brief-link" href="/story/#case-pop">Read the P17 case note</a>
+        </article>
+        <article class="brief-card">
+          <p class="brief-label">Stevens · NASA testbed project</p>
+          <h3>Designing an interface for virtual missions</h3>
+          <p>At Stevens, I used interviews and testing to turn user feedback into requirements and a refined interface prototype for NASA’s Earth science testbed.</p>
+          <a class="brief-link" href="/story/#case-nost">Read the testbed case note</a>
+        </article>
+      </div>
+      <p class="brief-project">A personal project: <a class="brief-link" href="/story/#project-docutransform">DocuTransform</a>, a tool for converting text into documents.</p>
+    </section>
+
+    <section class="brief-section brief-education" aria-labelledby="education-title">
+      <p class="brief-label">02 / education</p>
+      <h2 id="education-title">Stevens Institute of Technology</h2>
+      <ul>
+        <li>M.Eng. in Engineering Management</li>
+        <li>B.E. in Software Engineering</li>
+      </ul>
+    </section>
+
+    <section class="brief-section brief-more" id="short-version" aria-labelledby="more-title">
+      <p class="brief-label">03 / go deeper</p>
+      <h2 id="more-title">Two ways to explore</h2>
+      <div class="brief-work">
+        <a class="brief-route" href="/timeline/"><strong>Career timeline <span aria-hidden="true">→</span></strong><span>Roles and dates, newest first.</span></a>
+        <a class="brief-route" href="/story/"><strong>Engineering story <span aria-hidden="true">→</span></strong><span>From a pencil sketch to a Raspberry Pi that boots.</span></a>
+      </div>
+    </section>
+
+    <section class="brief-section brief-contact" id="contact" aria-labelledby="brief-contact-title">
+      <p class="brief-label">04 / contact</p>
+      <h2 id="brief-contact-title">Get in touch</h2>
+      <div class="brief-actions">
+        <a class="button primary" href={`mailto:${links.email}`}>Email Cameron</a>
+        <a class="button" href={links.linkedin}>LinkedIn</a>
+        <a class="button" href={links.github}>GitHub</a>
+        <a class="button" href="/story/#contact">Contact form</a>
+      </div>
+    </section>
+  </div>
+</Base>
