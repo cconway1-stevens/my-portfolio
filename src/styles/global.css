@@ -247,8 +247,31 @@ svg.defs {
 }
 
 @media (max-width: 36rem) {
-  .site-nav {
+  .site-header {
+    gap: 0.25rem;
+    padding-inline: 0.5rem;
+  }
+
+  .site-header .brand {
+    font-size: clamp(0.875rem, 4vw, 1rem);
+  }
+
+  .site-nav ul {
+    gap: 0;
+  }
+
+  .site-nav .mobile-optional {
     display: none;
+  }
+
+  .site-nav a,
+  .motion-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: 0.375rem;
+    font-size: 0.8125rem;
   }
 }
 
@@ -673,7 +696,23 @@ svg.defs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 2rem;
+  margin-top: 1.25rem;
+}
+
+.hero-story {
+  margin-top: 1rem;
+  max-width: 34rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 36rem) {
+  .hero h1 {
+    margin-bottom: 0.875rem;
+  }
+
+  .hero-grid {
+    gap: 1.25rem;
+  }
 }
 
 .hero-drawing {
@@ -1140,7 +1179,7 @@ html:not(.js) .scene-sheet {
 
 /* On small screens, each sheet opens on a clear view of the part before the text arrives. */
 .stage-window {
-  height: 48svh;
+  height: clamp(11rem, 32svh, 19rem);
 }
 
 html:not(.js) .stage-window,
@@ -1285,6 +1324,14 @@ html.no-webgl .stage-window {
     gap: 1rem;
     align-items: baseline;
   }
+}
+
+.research-note {
+  margin-block: 0 1.25rem;
+}
+
+.research-note p {
+  margin: 1rem 0 0;
 }
 
 /* Quick links at the top of the short version */

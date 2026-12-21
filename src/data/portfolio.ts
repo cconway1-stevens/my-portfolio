@@ -155,13 +155,13 @@ export const jobs: Job[] = [
     "chapter": "shipping"
   },
   {
-    "title": "Systems Researcher for NASA",
-    "company": "NASA",
+    "title": "Systems Researcher, NASA NOS Testbed project",
+    "company": "Collective Design Lab at Stevens Institute of Technology",
     "location": "Hoboken, New Jersey, United States",
     "startDate": "2023-05-01",
     "endDate": "2023-09-01",
     "responsibilities": [
-      "Built a graphical user interface for the NOS Testbed at NASA's Earth Science Technology Office in one month.",
+      "Designed and refined a graphical interface prototype for the NOS Testbed.",
       "Ran user testing and revised the interface from the feedback.",
       "Presented the finished interface to stakeholders at NASA Headquarters.",
       "Wrote the technical documentation and user manual for the interface."
@@ -201,10 +201,18 @@ export const jobs: Job[] = [
 
 export const projects: Project[] = [
   {
-    "title": "this.Site",
+    "title": "DocuTransform",
+    "subtitle": "Streamlit",
+    "description": "A Streamlit tool that converts text files to Markdown, Word, PDF and RTF, with LaTeX-style equations and image placeholders.",
+    "link": "https://github.com/cconway1-stevens/chat-helper",
+    "image": "docutransform",
+    "alt": "Title card reading DocuTransform over an illustrated desk with a notebook, coffee and keyboard."
+  },
+  {
+    "title": "Engineering portfolio",
     "subtitle": "Astro and Three.js",
-    "description": "This site. Built in Astro, with GSAP for the scroll story and Three.js for the 3D Raspberry Pi mount. It passes WCAG 2.1 AA checks and honors reduced motion.",
-    "link": "https://github.com/cconway1-stevens/my-portfolio",
+    "description": "The current Astro redesign uses GSAP and Three.js to follow a Raspberry Pi mount from sketch to first boot. The earlier React version is pictured.",
+    "link": "https://github.com/cconway1-stevens/my-portfolio/pull/10",
     "image": "this-site",
     "alt": "Title card for this site: a screenshot of the old portfolio homepage beside the words My-Portfolio and React."
   },
@@ -215,14 +223,6 @@ export const projects: Project[] = [
     "link": "https://www.canva.com/design/DAFTc0p9H2E/xIRLxMxXTKcup87oQFA5gA/watch?utm_content=DAFTc0p9H2E&utm_campaign=designshare&utm_medium=link&utm_source=publishsharelink",
     "image": "chorenscore",
     "alt": "Title card reading Meet Chore N Score, a SSW 555 project, with an illustrated family and the ChoreNScore logo."
-  },
-  {
-    "title": "DocuTransform",
-    "subtitle": "Streamlit",
-    "description": "A Streamlit tool that converts text files to Markdown, Word, PDF and RTF, with LaTeX-style equations and image placeholders.",
-    "link": "https://github.com/cconway1-stevens/chat-helper",
-    "image": "docutransform",
-    "alt": "Title card reading DocuTransform over an illustrated desk with a notebook, coffee and keyboard."
   },
   {
     "title": "PenguinAI",

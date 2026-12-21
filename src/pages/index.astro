@@ -67,14 +67,16 @@ const bootLines: [string, string][] = [
           <p class="kicker">Engineering portfolio</p>
           <h1 id="start-title"><span class="lettering">Cameron Conway</span></h1>
           <p class="tagline">
-            Task Lead at P17 Solutions. As you scroll, a Raspberry Pi mount goes from pencil
-            sketch to blueprint, CAD model, stress test and 3D print, then boots up. It is the
-            same path my work takes, from first idea to a system that runs.
+            Software engineer and Task Lead at P17 Solutions. I lead a team of about 15 and still write software for an FAA data-sharing program.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="#short-version">Read the short version</a>
-            <a class="button" href="#first-lessons">Start at Rev A</a>
+            <a class="button primary" href="#builds">Selected work</a>
+            <a class="button" href={links.resumePdf}>Résumé <span class="visually-hidden">(PDF)</span></a>
           </div>
+          <p class="hero-story">
+            Follow a Raspberry Pi mount from pencil sketch to first boot.
+            <a href="#short-version">Start the story</a>.
+          </p>
         </div>
         <HeroDrawing />
       </div>
@@ -128,6 +130,16 @@ const bootLines: [string, string][] = [
         <div class="inner">
           <ChapterHeading chapter={c} />
           {c.id === 'hands-on' && <BlueprintDrawing />}
+          {c.id === 'research' && (
+            <aside class="case-note panel research-note" aria-labelledby="case-nost">
+              <h3 id="case-nost">How do you test a mission before it flies?</h3>
+              <dl>
+                <div><dt>The testbed</dt><dd>NASA’s New Observing Strategies Testbed (NOS-T) lets researchers run virtual Earth science missions and test how instruments can work together.</dd></div>
+                <div><dt>My contribution</dt><dd>At the Collective Design Lab at Stevens, I gathered user feedback, documented requirements, and used both to refine the interface prototype.</dd></div>
+              </dl>
+              <p><a href="https://ntrs.nasa.gov/citations/20210015874">NASA’s technical brief</a></p>
+            </aside>
+          )}
           <div class="roles">
             {jobs
               .filter((j) => j.chapter === c.jobs)

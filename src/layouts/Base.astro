@@ -59,7 +59,7 @@ const person = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Cameron Conway, with a paper plane drawn in black ink." />
+    <meta property="og:image:alt" content="Cameron Conway, engineering portfolio." />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
@@ -86,10 +86,10 @@ const person = {
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li class="optional"><a href="/#short-version">Short version</a></li>
-          <li class="optional"><a href="/#first-lessons">Experience</a></li>
+          <li class="optional"><a href="/#now">Experience</a></li>
           <li><a href="/#builds">Projects</a></li>
-          <li><a href="/#contact">Contact</a></li>
-          <li><a href={links.resumePdf}>Resume <span class="visually-hidden">(PDF)</span></a></li>
+          <li class="mobile-optional"><a href="/#contact">Contact</a></li>
+          <li><a href={links.resumePdf}>Résumé <span class="visually-hidden">(PDF)</span></a></li>
         </ul>
       </nav>
       <button class="motion-toggle" type="button" aria-pressed="true" data-motion-toggle>
@@ -117,6 +117,7 @@ const person = {
     <footer class="site-footer">
       <nav aria-label="Footer">
         <ul>
+          <li><a href="/#contact">Contact</a></li>
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/accessibility/">Accessibility</a></li>
           <li hidden><button class="link-button" type="button" data-hud-show>How this page was made</button></li>
