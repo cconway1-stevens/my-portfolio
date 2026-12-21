@@ -169,3 +169,63 @@ fast chapter index (as plain names, not numbers).
 - https://www.joshuasnoddy.com/blog/why-ai-websites-look-the-same/
 - References that avoid the tells: https://www.joshwcomeau.com/, https://rauno.me/,
   https://pudding.cool/, https://bruno-simon.com/
+
+## 8. Focused direction: "Rev A to Rev D" (plan, not built yet)
+
+Cameron's brief (Dec 21, on a call): start as real scratch work and grow more complex,
+from drafting to stabilizing to prototyping to final draft, with the art moving from a
+simple sketch to an oil painting, an engineering undertone, and rich animation.
+
+The site becomes one drawing that gets revised as you scroll. Each stage is a revision,
+like an engineering drawing's revision block, and the drawing itself gets more complete,
+not just restyled.
+
+| Rev | Stage | Chapters | Medium | Motion |
+|---|---|---|---|---|
+| A | Drafting | Start, First lessons | Graphite on graph paper, construction lines, margin notes, eraser smudges | Lines draw themselves with a slight hand wobble; the plane is a pencil outline |
+| B | Stabilizing | Hands on, Shipping software | Ink over pencil, blueprint style: dimension lines, centerlines, callouts | Ink traces over the pencil on scroll; dimensions and callouts snap in |
+| C | Prototyping | Research and teaching | Watercolor washes bleeding into wireframes; real screenshots of his NASA interface | Washes bloom from the edges; wireframe parts become the real thing |
+| D | Final draft | Now (P17), Things I built, Contact | Oil paint with visible brush strokes | Paint is applied across the scene as you arrive; the plane is fully painted and lands |
+
+### How to build it in Astro
+- **GSAP with ScrollTrigger, DrawSVG and MotionPath** (all free since 2025): scroll
+  timelines, self-drawing lines and the plane flying a real path.
+- **SVG filters** (feTurbulence and feDisplacementMap) for pencil grain, hand wobble and
+  wash edges. Light, no WebGL needed for Rev A to C.
+- **One WebGL canvas behind the text** for Rev D (and wash blending in Rev C), using OGL
+  (small) or Three.js. A Kuwahara filter turns the illustration into oil paint, plus a
+  brush-relief pass. Rendered at reduced resolution and capped frame rate, paused when
+  off screen, loaded after the page is readable.
+- **All text stays real HTML** above the art, so screen readers, search and zoom work.
+
+### Accessibility and speed
+- Reduced motion: each Rev shows a finished still image of its stage, with no scrolling
+  effects. The Motion toggle stays.
+- The chapter index keeps working by keyboard, by name.
+- No scroll hijacking. Native scrolling only.
+- Budget: page readable before any effect loads; WebGL only on capable devices, with a
+  static painted image as the fallback.
+
+### Where AI-made versions of this usually fail
+- A noise texture pasted over everything instead of a medium that changes.
+- The same filter on every section, so nothing evolves.
+- Oil-paint filters turned up until text and shapes go to mush.
+- Text drawn inside the canvas, which screen readers can't read.
+- Scroll hijacking and jank on phones.
+- Effects with no meaning. Here every change marks a real step in his career.
+
+### What gets cut from today's demo
+Ghost numbers and "SCENE 06" labels (replaced by real revision blocks), count-up stats,
+tilt cards, confetti, the pulsing dot, the rainbow accents and the purple finale. The
+stats monitor moves to a small "how this was made" footer link.
+
+### References for the medium shift
+- What the Rain Saw, a painted scroll film (Codrops, Dec 2026):
+  https://tympanus.net/codrops/2026/12/02/what-the-rain-saw/
+- Susurrus, a watercolor world with a Kuwahara pass: https://susurrus.vercel.app/
+  (write-up: https://tympanus.net/codrops/2026/04/24/susurrus-crafting-a-cozy-watercolor-world-with-three-js-and-shaders/)
+- On Crafting Painterly Shaders, Maxime Heckel:
+  https://blog.maximeheckel.com/posts/on-crafting-painterly-shaders
+- Bruno Simon's portfolio for interactive craft: https://bruno-simon.com/
+- GSAP free announcement: https://webflow.com/blog/gsap-becomes-free
+- Pencil effect in SVG: https://css-tricks.com/creating-a-pencil-effect-in-svg/
