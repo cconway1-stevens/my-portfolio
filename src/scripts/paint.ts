@@ -180,7 +180,7 @@ float strokes(vec2 p) {
     float shape = smoothstep(1.0, 0.45, r);
     // Paint piles up at the edge of a stroke, which is what catches the light.
     float ridge = smoothstep(0.5, 0.78, r) * smoothstep(1.02, 0.8, r);
-    float bristle = noise(vec2(lp.y * 0.9 / uScale + rnd * 50.0, lp.x * 0.035 / uScale));
+    float bristle = noise(vec2(lp.y * 0.45 / uScale + rnd * 50.0, lp.x * 0.03 / uScale));
     h += (shape * (0.5 + 0.5 * bristle) + ridge * 0.55) * (0.7 + 0.3 * rnd);
   }
   return h;
@@ -192,10 +192,10 @@ float height(vec2 p) {
 }
 void main() {
   vec2 p = vUv * uRes;
-  float e = 1.0;
+  float e = 1.5;
   float hx = height(p + vec2(e, 0.0)) - height(p - vec2(e, 0.0));
   float hy = height(p + vec2(0.0, e)) - height(p - vec2(0.0, e));
-  vec3 n = normalize(vec3(-hx * 4.2, -hy * 4.2, 1.0));
+  vec3 n = normalize(vec3(-hx * 10.0, -hy * 10.0, 1.0));
   vec3 base = texture2D(uPaint, vUv + n.xy * 0.004).rgb;
   vec3 L = normalize(vec3((uLight - vUv) * vec2(uRes.x / uRes.y, 1.0), 0.55));
   float diff = clamp(dot(n, L), 0.0, 1.0);
