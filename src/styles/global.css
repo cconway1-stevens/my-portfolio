@@ -985,15 +985,20 @@ details[open] summary {
   border: 1.5px dashed #5b6b80;
 }
 
-/* A wash of colour bleeds in under each card's text when it arrives. */
+/* A wash of colour bleeds in behind each card's heading when it arrives,
+   leaving the body text on clean paper. */
 .chapter[data-rev='C'] .role::after {
   content: '';
   position: absolute;
-  inset: -22px -18px;
+  top: -20px;
+  left: -18px;
+  width: 78%;
+  height: 9.5rem;
   z-index: 0;
   background: url('/textures/wash.webp') center / 100% 100% no-repeat;
-  opacity: 0.85;
+  opacity: 0.7;
   pointer-events: none;
+  transform-origin: 20% 30%;
 }
 
 .chapter[data-rev='C'] .role:nth-child(3n + 2)::after {
@@ -1013,7 +1018,7 @@ html.js[data-motion='on'] .chapter[data-rev='C'] .role::after {
 }
 
 html.js[data-motion='on'] .chapter[data-rev='C'] .role.in::after {
-  opacity: 0.85;
+  opacity: 0.7;
   transform: none;
 }
 
@@ -1025,10 +1030,25 @@ html.js[data-motion='on'] .chapter[data-rev='C'] .role.in::after {
   inset: 0;
   z-index: -1;
   background: #3f4d66;
+  opacity: 0;
+  transition: opacity 0.6s ease;
 }
 
-html:not(.js) .paint-layer,
+html.oil-in-view .paint-layer {
+  opacity: 1;
+}
+
 html.no-webgl .paint-layer {
+  background: #3f4d66 url('/textures/oil.webp') center / cover no-repeat;
+}
+
+/* Without scripts there is no fixed backdrop: each final sheet carries the
+   oil texture itself. */
+html:not(.js) .paint-layer {
+  display: none;
+}
+
+html:not(.js) .chapter[data-rev='D'] {
   background: #3f4d66 url('/textures/oil.webp') center / cover no-repeat;
 }
 
@@ -1072,6 +1092,19 @@ html.no-webgl .paint-canvas {
 
 .chapter[data-rev='D'] .sheet-head .lede {
   margin-bottom: 0;
+}
+
+/* On the painted sheets the note sits inside the panel, so it stays on paper. */
+@media (min-width: 80rem) {
+  .chapter[data-rev='D'] .margin-note {
+    top: 1.1rem;
+    right: 1.5rem;
+    max-width: 11rem;
+  }
+
+  .chapter[data-rev='D'] .sheet-head h2 {
+    padding-right: 8rem;
+  }
 }
 
 .panel {

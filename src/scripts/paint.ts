@@ -166,7 +166,7 @@ uniform float uScale;
 ${NOISE}
 float strokes(vec2 p) {
   float h = 0.0;
-  vec2 cell = vec2(30.0, 15.0) * uScale;
+  vec2 cell = vec2(46.0, 19.0) * uScale;
   for (int layer = 0; layer < 2; layer++) {
     float fl = float(layer);
     vec2 g = (p + cell * 0.5 * fl) / cell;
@@ -176,9 +176,12 @@ float strokes(vec2 p) {
     float ang = (noise(id * 0.18 + fl * 3.0) - 0.5) * 1.8 + (rnd - 0.5) * 0.6;
     vec2 dir = vec2(cos(ang), sin(ang));
     vec2 lp = vec2(dot(f, dir), dot(f, vec2(-dir.y, dir.x)));
-    float shape = smoothstep(1.0, 0.45, length(lp / vec2(cell.x * 0.8, cell.y * 0.75)));
-    float bristle = noise(vec2(lp.y * 0.85 / uScale + rnd * 50.0, lp.x * 0.04 / uScale));
-    h += shape * (0.55 + 0.45 * bristle) * (0.7 + 0.3 * rnd);
+    float r = length(lp / vec2(cell.x * 0.8, cell.y * 0.75));
+    float shape = smoothstep(1.0, 0.45, r);
+    // Paint piles up at the edge of a stroke, which is what catches the light.
+    float ridge = smoothstep(0.5, 0.78, r) * smoothstep(1.02, 0.8, r);
+    float bristle = noise(vec2(lp.y * 0.9 / uScale + rnd * 50.0, lp.x * 0.035 / uScale));
+    h += (shape * (0.5 + 0.5 * bristle) + ridge * 0.55) * (0.7 + 0.3 * rnd);
   }
   return h;
 }
@@ -192,13 +195,13 @@ void main() {
   float e = 1.0;
   float hx = height(p + vec2(e, 0.0)) - height(p - vec2(e, 0.0));
   float hy = height(p + vec2(0.0, e)) - height(p - vec2(0.0, e));
-  vec3 n = normalize(vec3(-hx * 2.2, -hy * 2.2, 1.0));
+  vec3 n = normalize(vec3(-hx * 4.2, -hy * 4.2, 1.0));
   vec3 base = texture2D(uPaint, vUv + n.xy * 0.004).rgb;
   vec3 L = normalize(vec3((uLight - vUv) * vec2(uRes.x / uRes.y, 1.0), 0.55));
   float diff = clamp(dot(n, L), 0.0, 1.0);
   vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
-  float spec = pow(max(dot(n, H), 0.0), 36.0) * 0.32;
-  vec3 col = base * (0.72 + 0.42 * diff) + spec * vec3(1.0, 0.97, 0.9);
+  float spec = pow(max(dot(n, H), 0.0), 26.0) * 0.42;
+  vec3 col = base * (0.62 + 0.52 * diff) + spec * vec3(1.0, 0.97, 0.9);
   col *= 0.97 + 0.03 * sin(p.x * 1.7 / uScale) * sin(p.y * 1.7 / uScale);
   gl_FragColor = vec4(col, 1.0);
 }`;

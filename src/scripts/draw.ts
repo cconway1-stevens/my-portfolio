@@ -172,6 +172,23 @@ if (firstPainted && 'IntersectionObserver' in window) {
   loadPaint();
 }
 
+/* The painted backdrop only shows while a Rev D sheet is on screen, so the
+   margins of the earlier sheets stay paper. */
+const oilSheets = document.querySelectorAll<HTMLElement>('.chapter[data-rev="D"]');
+if (oilSheets.length && 'IntersectionObserver' in window) {
+  const visible = new Set<Element>();
+  const oilIo = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) visible.add(e.target);
+      else visible.delete(e.target);
+    }
+    document.documentElement.classList.toggle('oil-in-view', visible.size > 0);
+  });
+  oilSheets.forEach((el) => oilIo.observe(el));
+} else {
+  document.documentElement.classList.add('oil-in-view');
+}
+
 /* ---------------- Wiring ---------------- */
 
 sketchAll();
