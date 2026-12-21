@@ -1922,6 +1922,25 @@ html[data-motion='off'] *::after {
   font-family: var(--mono);
 }
 
+/* On phones the stats button stays small so it covers as little text as possible. */
+@media (max-width: 36rem) {
+  .hud {
+    right: 0.5rem;
+    bottom: 0.5rem;
+  }
+
+  .hud-chip {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.75rem;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .hud-chip .chip-extra {
+    display: none;
+  }
+}
+
 html:not(.js) .hud,
 .hud[hidden] {
   display: none;

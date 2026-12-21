@@ -178,15 +178,16 @@ function webglOk() {
   }
 }
 let sceneLoaded = false;
+const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+// Decide up front, so a phone without WebGL never shows empty windows waiting for a model.
+const canDraw3d = sceneSheets.length > 0 && !saveData && webglOk();
+if (sceneSheets.length > 0 && !canDraw3d) {
+  root.classList.add('no-webgl');
+  root.dataset.scene3d = saveData ? 'Off (data saver)' : 'Off (no WebGL)';
+}
 function loadScene() {
-  if (sceneLoaded) return;
+  if (sceneLoaded || !canDraw3d) return;
   sceneLoaded = true;
-  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  if (saveData || !webglOk()) {
-    root.classList.add('no-webgl');
-    root.dataset.scene3d = saveData ? 'Off (data saver)' : 'Off (no WebGL)';
-    return;
-  }
   root.dataset.scene3d = 'Loading';
   import('./scene')
     .then((m) => m.startScene())
@@ -195,8 +196,9 @@ function loadScene() {
       root.dataset.scene3d = 'Off (could not start)';
     });
 }
-const firstScene = sceneSheets[0];
-if (firstScene && 'IntersectionObserver' in window) {
+// Load as soon as any 3D chapter comes near, so a jump from the sheet list to a later
+// chapter still finds the model ready.
+if (canDraw3d && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(
     (entries) => {
       if (entries.some((e) => e.isIntersecting)) {
@@ -206,8 +208,8 @@ if (firstScene && 'IntersectionObserver' in window) {
     },
     { rootMargin: '150% 0px 150% 0px' },
   );
-  io.observe(firstScene);
-} else if (firstScene) {
+  sceneSheets.forEach((el) => io.observe(el));
+} else if (canDraw3d) {
   loadScene();
 }
 
