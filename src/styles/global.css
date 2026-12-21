@@ -1,19 +1,61 @@
+/* ==================================================================
+   Cameron Conway: one drawing, four revisions.
+
+   Rev A  Drafting     pencil on graph paper
+   Rev B  Stabilizing  ink over pencil, on blueprint
+   Rev C  Prototyping  watercolor over a wireframe
+   Rev D  Final draft  oil on canvas (WebGL, see scripts/paint.ts)
+
+   Every text colour below is checked against WCAG 2.1 AA by
+   scripts/check-contrast.mjs. Decoration never carries meaning.
+   ================================================================== */
+
 /* ------------------------------------------------------------------
    Base
    ------------------------------------------------------------------ */
 :root {
-  --ink: #111111;
-  --ink-soft: #3f3f46;
-  --paper: #ffffff;
-  --rule: #d4d4d8;
+  --paper: #f4f1e8;
+  --paper-card: #faf8f2;
+  --ink: #1c1d1f;
+  --ink-soft: #4a4d52;
+  --pencil: #6b6f76;
+  --rule: #c9c2b0;
+  --grid-minor: rgb(70 110 160 / 0.09);
+  --grid-major: rgb(70 110 160 / 0.17);
   --accent: var(--ink);
-  --tint: var(--paper);
-  --focus: #111111;
-  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
-  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --focus: var(--ink);
+  --rough: #3a3d42;
+  --trail: #8b919a;
+
+  --bp: #12345e;
+  --bp-ink: #eef4ff;
+  --bp-soft: #c3d4ea;
+  --bp-line: #cfe3ff;
+
+  --wc-paper: #f7f2e7;
+  --wc-accent: #1f4e79;
+
+  --oil-panel: #fbf8f1;
+  --oil-accent: #8a3412;
+
+  --serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --hand: 'Kalam', 'Segoe Print', 'Bradley Hand', cursive;
+
   --header-h: 3.75rem;
   --index-w: 15rem;
   color-scheme: light;
+}
+
+html[data-rev='B'] {
+  --trail: #9fc4ef;
+}
+html[data-rev='C'] {
+  --trail: #3b6ea5;
+}
+html[data-rev='D'] {
+  --trail: #f3e2c3;
 }
 
 *,
@@ -60,7 +102,7 @@ h1,
 h2,
 h3 {
   font-family: var(--serif);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.01em;
   margin: 0 0 0.5em;
@@ -74,6 +116,10 @@ p {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+main:focus {
+  outline: none;
 }
 
 .visually-hidden {
@@ -103,6 +149,29 @@ p {
   top: 1rem;
 }
 
+svg.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Graph paper, used by Rev A. Minor squares every 8px, major every 40px. */
+.graph-paper,
+.chapter[data-rev='A'] {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size:
+    40px 40px,
+    40px 40px,
+    8px 8px,
+    8px 8px;
+}
+
 /* ------------------------------------------------------------------
    Header
    ------------------------------------------------------------------ */
@@ -115,13 +184,13 @@ p {
   align-items: center;
   gap: 1rem;
   padding: 0 clamp(1rem, 3vw, 2rem);
-  background: rgba(255, 255, 255, 0.96);
+  background: rgb(244 241 232 / 0.97);
   border-bottom: 1px solid var(--rule);
 }
 
 .site-header .brand {
   font-family: var(--serif);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 1.125rem;
   text-decoration: none;
   margin-right: auto;
@@ -142,7 +211,7 @@ p {
   padding: 0.5rem 0.65rem;
   font-size: 0.9375rem;
   text-decoration: none;
-  border-radius: 6px;
+  border-radius: 3px;
 }
 
 .site-nav a:hover {
@@ -151,7 +220,8 @@ p {
 
 .motion-toggle {
   font: inherit;
-  font-size: 0.875rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
   background: none;
   color: var(--ink);
   border: 1px solid var(--ink-soft);
@@ -186,14 +256,19 @@ p {
 }
 
 /* ------------------------------------------------------------------
-   Chapter index (pinned on wide screens, a strip on small ones)
+   Sheet index: a strip on small screens, a revision table on wide ones
    ------------------------------------------------------------------ */
 .chapter-index {
   position: sticky;
   top: var(--header-h);
   z-index: 30;
-  background: rgba(255, 255, 255, 0.97);
+  background: rgb(244 241 232 / 0.97);
   border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+}
+
+.index-rev {
+  display: none;
 }
 
 .chapter-index ol {
@@ -206,92 +281,137 @@ p {
   scrollbar-width: thin;
 }
 
-.chapter-index a {
-  --dot: var(--rule);
+.chapter-index li {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  flex: none;
+}
+
+.rev-group {
+  display: none;
+}
+
+.chapter-index li.rev-start:not(:first-child) {
+  margin-left: 0.5rem;
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--rule);
+}
+
+.chapter-index a {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   min-height: 2.25rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.8125rem;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.78rem;
   text-decoration: none;
   white-space: nowrap;
   color: var(--ink-soft);
-}
-
-.chapter-index .dot {
-  flex: none;
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 50%;
-  border: 2px solid var(--ink);
-  background: transparent;
-  transition: background-color 0.4s ease;
-}
-
-.chapter-index a.visited .dot {
-  background: var(--chapter-color);
-}
-
-.chapter-index a[aria-current='true'] {
-  color: var(--ink);
-  font-weight: 700;
-  background: #f4f4f5;
+  border-left: 2px solid transparent;
 }
 
 .chapter-index .num {
   font-variant-numeric: tabular-nums;
-  color: var(--ink-soft);
+}
+
+.chapter-index a.visited .num {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.chapter-index a[aria-current='true'] {
+  color: var(--ink);
+  font-weight: 500;
+  background: #e9e4d6;
+  border-left-color: var(--ink);
+}
+
+.chapter-index a[aria-current='true'] .num {
+  text-decoration: none;
 }
 
 @media (min-width: 64rem) {
   .chapter-index {
     position: fixed;
-    top: calc(var(--header-h) + 2rem);
+    top: calc(var(--header-h) + 1.25rem);
     left: 1rem;
     width: var(--index-w);
-    background: transparent;
-    border: 0;
+    padding: 0.85rem 0.75rem 0.75rem;
+    background: rgb(244 241 232 / 0.96);
+    border: 1px solid var(--rule);
+  }
+
+  /* The current revision, marked the way drawings mark a change: a letter in a triangle. */
+  .index-rev {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .index-rev-letter {
+    display: grid;
+    place-items: end center;
+    width: 2rem;
+    height: 1.75rem;
+    padding-bottom: 0.1rem;
+    background: var(--ink);
+    color: var(--paper);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0;
   }
 
   .chapter-index ol {
     flex-direction: column;
+    gap: 0;
     padding: 0;
     overflow: visible;
   }
 
-  .chapter-index li + li a::before {
-    content: '';
-    position: absolute;
-    left: calc(0.6rem + 0.375rem - 1px);
-    top: -0.55rem;
-    height: 0.9rem;
-    border-left: 2px dotted var(--rule);
+  .chapter-index li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .chapter-index li.rev-start:not(:first-child) {
+    margin: 0.5rem 0 0;
+    padding: 0.5rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .rev-group {
+    display: block;
+    padding: 0 0.55rem 0.15rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
   }
 
   .chapter-index a {
-    position: relative;
-    font-size: 0.875rem;
+    min-height: 2rem;
+    font-size: 0.8125rem;
   }
 
   .has-index main,
   .has-index .site-footer {
-    margin-left: calc(var(--index-w) + 1rem);
+    margin-left: calc(var(--index-w) + 2rem);
   }
 }
 
 /* ------------------------------------------------------------------
-   Story sections
+   Sheets
    ------------------------------------------------------------------ */
 .chapter {
   position: relative;
-  padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 5vw, 4rem);
-  background: var(--tint);
+  padding: clamp(4rem, 10vw, 7.5rem) clamp(1.25rem, 5vw, 4rem);
   border-top: 1px solid var(--rule);
-}
-
-.chapter {
   overflow: clip;
 }
 
@@ -302,27 +422,39 @@ p {
   margin: 0 auto;
 }
 
-.chapter-kicker {
-  display: flex;
-  gap: 0.75rem;
-  align-items: baseline;
-  font-size: 0.875rem;
+.sheet-head {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+
+/* The strip above each heading, set like a drawing's title block. */
+.title-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
-  margin-bottom: 0.75rem;
+  border: 1px solid currentColor;
 }
 
-.chapter-kicker .num {
-  font-family: var(--serif);
-  font-size: 1.25rem;
-  letter-spacing: 0;
-  color: var(--accent);
-  font-weight: 700;
+.tb-cell {
+  padding: 0.2rem 0.6rem;
+}
+
+.tb-cell + .tb-cell {
+  border-left: 1px solid currentColor;
+}
+
+.tb-rev {
+  font-weight: 500;
+  color: var(--ink);
 }
 
 .chapter h2 {
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
 }
 
 .chapter .lede {
@@ -331,82 +463,211 @@ p {
   color: var(--ink-soft);
 }
 
-/* Stage 0: pencil on paper */
-.stage-0 {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 31px,
-    #f0f0f0 31px,
-    #f0f0f0 32px
-  );
-}
-
-.stage-0 .role {
-  border-style: dashed;
-}
-
-/* The accent rule that marks colour arriving */
-.chapter[data-stage] h2::after {
-  content: '';
-  display: block;
-  width: 4rem;
-  height: 4px;
-  margin-top: 0.75rem;
-  background: var(--accent);
-}
-
-.stage-0 h2::after {
-  background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 10px);
-}
-
-/* Photos and cards pick up colour with the story */
-.stage-0 .media img {
-  filter: grayscale(1) contrast(1.05);
-}
-.stage-1 .media img {
-  filter: grayscale(0.85);
-}
-.stage-2 .media img {
-  filter: grayscale(0.6);
-}
-.stage-3 .media img {
-  filter: grayscale(0.35);
-}
-.stage-4 .media img,
-.stage-5 .media img {
-  filter: none;
-}
-
-/* ------------------------------------------------------------------
-   Hero
-   ------------------------------------------------------------------ */
-.hero {
-  min-height: calc(100vh - var(--header-h));
-  min-height: calc(100svh - var(--header-h));
-  display: grid;
+/* Margin notes, pencilled in by hand. */
+.margin-note {
+  display: inline-flex;
   align-items: center;
-  border-top: 0;
+  gap: 0.4rem;
+  margin: 0.25rem 0 0;
+  font-family: var(--hand);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: var(--ink-soft);
+  transform: rotate(-2deg);
+  transform-origin: left center;
 }
 
-.hero h1 {
-  font-size: clamp(3.5rem, 15vw, 11rem);
-  line-height: 0.88;
-  letter-spacing: -0.025em;
-  margin-bottom: 1.75rem;
+.note-arrow {
+  width: 2.75rem;
+  height: 1.5rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  order: -1;
+  transform: scaleX(-1) rotate(10deg);
 }
 
-.hero h1 .word {
-  display: block;
+@media (min-width: 80rem) {
+  .margin-note {
+    position: absolute;
+    top: 2.75rem;
+    right: -1rem;
+    max-width: 14rem;
+    margin: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    transform: rotate(-4deg);
+  }
+
+  .note-arrow {
+    order: 1;
+    transform: none;
+  }
+}
+
+/* Dimension lines: an arrow at each end, the medium written in the middle. */
+.dim {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 42rem;
+  margin-top: 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-inline: 1px solid currentColor;
+  padding-inline: 0.15rem;
+  min-height: 1.6rem;
+}
+
+.dim-line {
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+}
+
+.dim-line:first-of-type {
+  transform-origin: right center;
+}
+
+.dim-line:last-of-type {
+  transform-origin: left center;
+}
+
+.dim-end {
+  width: 0.7rem;
+  height: 0.7rem;
+  flex: none;
+  fill: currentColor;
+}
+
+.dim-label {
   white-space: nowrap;
 }
 
-.hero h1 .ch {
-  display: inline-block;
+/* ------------------------------------------------------------------
+   Pencil boxes (drawn by scripts/draw.ts)
+   ------------------------------------------------------------------ */
+.sketch-box {
+  position: relative;
 }
 
-.hero .tagline {
-  font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+.rough {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rough path {
+  fill: none;
+  stroke: var(--rough);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.rough path + path {
+  opacity: 0.55;
+}
+
+.sketch-box > :not(.rough) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------------
+   Sheet 01: the opening drawing
+   ------------------------------------------------------------------ */
+.hero {
+  padding: clamp(0.75rem, 2.5vw, 2rem);
+  border-top: 0;
+}
+
+.sheet {
+  position: relative;
+  max-width: 78rem;
+  min-height: min(52rem, calc(100svh - var(--header-h) - 4rem));
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 3.5rem);
+  border: 2px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.zones {
+  position: absolute;
+  display: flex;
+  justify-content: space-around;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.zones-top {
+  top: -1.4rem;
+  left: 0;
+  right: 0;
+}
+
+.zones-side {
+  top: 0;
+  bottom: 0;
+  left: -1.35rem;
+  flex-direction: column;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  flex: 1;
+}
+
+.kicker {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 1.25rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.9rem, 8.5vw, 6.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
+}
+
+/* Lettering guide lines, as if the name was hand-lettered between two faint rules. */
+.lettering {
+  display: inline;
+  padding-inline: 0.05em;
+  background-image:
+    linear-gradient(rgb(70 110 160 / 0.4), rgb(70 110 160 / 0.4)),
+    linear-gradient(rgb(70 110 160 / 0.4), rgb(70 110 160 / 0.4));
+  background-size:
+    100% 1px,
+    100% 1px;
+  background-position:
+    0 22%,
+    0 86%;
+  background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.tagline {
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
   max-width: 36rem;
   color: var(--ink-soft);
 }
@@ -418,10 +679,113 @@ p {
   margin-top: 2rem;
 }
 
-.scroll-cue {
-  margin-top: 3rem;
-  font-size: 0.875rem;
+.hero-drawing {
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  justify-self: center;
+  overflow: visible;
+}
+
+.hero-drawing .cons > * {
+  fill: none;
+  stroke: #8b919a;
+  stroke-width: 1;
+}
+
+.hero-drawing .center {
+  stroke-dasharray: 16 4 3 4;
+}
+
+.hero-drawing .faint {
+  opacity: 0.5;
+}
+
+.hero-drawing .obj > * {
+  fill: none;
+  stroke: #2a2c30;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.hero-drawing .dims > * {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 1;
+}
+
+.hero-drawing .dims .head {
+  fill: var(--pencil);
+  stroke: none;
+}
+
+.hero-drawing .notes text {
+  font-family: var(--hand);
+  font-size: 19px;
+  fill: #4f545b;
+}
+
+.title-block {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: flex-end;
+  width: min(100%, 22rem);
+  margin-top: 2rem;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-card);
+}
+
+.title-block div {
+  display: flex;
+  flex-direction: column;
+  padding: 0.3rem 0.55rem;
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.title-block div:nth-child(2n) {
+  border-right: 0;
+}
+
+.title-block div:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.title-block .k {
   color: var(--ink-soft);
+  font-size: 0.6rem;
+}
+
+.title-block .v {
+  font-weight: 500;
+}
+
+@media (min-width: 60rem) {
+  .hero-grid {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .title-block {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(100%, 30rem);
+  }
+
+  .title-block div:nth-child(2n) {
+    border-right: 1px solid var(--ink);
+  }
+
+  .title-block div:nth-child(3n) {
+    border-right: 0;
+  }
+
+  .title-block div:nth-last-child(-n + 3) {
+    border-bottom: 0;
+  }
 }
 
 /* ------------------------------------------------------------------
@@ -433,11 +797,10 @@ p {
   gap: 0.5rem;
   min-height: 2.75rem;
   padding: 0.6rem 1.15rem;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  font-weight: 600;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
   text-decoration: none;
-  background: var(--paper);
+  background: var(--paper-card);
   color: var(--ink);
   cursor: pointer;
   font: inherit;
@@ -454,23 +817,31 @@ p {
 }
 
 /* ------------------------------------------------------------------
-   Short version
+   Rev A: pencil on graph paper (sheets 02 and 03)
    ------------------------------------------------------------------ */
-.facts {
-  display: grid;
-  gap: 1.5rem 2.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  margin: 2rem 0 0;
+.chapter[data-rev='A'] .sketch-box {
+  background: rgb(250 248 242 / 0.9);
 }
 
-.facts div {
-  border-top: 2px solid var(--ink);
-  padding-top: 0.75rem;
+html:not(.js) .sketch-box {
+  border: 1.5px solid var(--ink);
+}
+
+.facts {
+  display: grid;
+  gap: 1.75rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin: 0;
+}
+
+.facts > div {
+  padding: 1rem 1.15rem;
 }
 
 .facts dt {
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-soft);
   margin-bottom: 0.35rem;
@@ -490,21 +861,15 @@ p {
    ------------------------------------------------------------------ */
 .roles {
   display: grid;
-  gap: 1.5rem;
-  margin-top: 2.5rem;
+  gap: 2rem;
 }
 
 .role {
-  background: #fff;
-  border: 1.5px solid var(--ink);
-  border-left-width: 6px;
-  border-left-color: var(--accent);
-  border-radius: 10px;
   padding: 1.5rem 1.5rem 1.25rem;
 }
 
 .role h3 {
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   margin-bottom: 0.25rem;
 }
 
@@ -516,6 +881,7 @@ p {
 
 .role .meta strong {
   color: var(--ink);
+  font-weight: 600;
 }
 
 .role ul {
@@ -527,46 +893,6 @@ p {
   margin-top: 0.4rem;
 }
 
-/* Now: the current role and the public pages behind it */
-.resources {
-  border: 1.5px dashed var(--accent);
-  border-radius: 10px;
-  padding: 1.25rem 1.5rem;
-  background: var(--tint);
-}
-.resources h3 {
-  margin: 0 0 0.75rem;
-  font-size: 1.05rem;
-}
-.resources ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.9rem;
-}
-.resources a {
-  font-weight: 600;
-  color: var(--accent);
-}
-.resources .source,
-.resources .note {
-  display: block;
-  font-size: 0.95rem;
-}
-.resources .source {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-@media (min-width: 56rem) {
-  #now .roles {
-    grid-template-columns: 1.5fr 1fr;
-    align-items: start;
-  }
-}
-
 details summary {
   cursor: pointer;
   font-weight: 600;
@@ -576,42 +902,249 @@ details summary {
   padding: 0.25rem 0;
 }
 
-.stage-0 details summary {
-  color: var(--ink);
-}
-
 details[open] summary {
   margin-bottom: 0.5rem;
 }
 
+@media (min-width: 56rem) {
+  .chapter[data-rev='A'] .roles,
+  .chapter[data-rev='B'] .roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* ------------------------------------------------------------------
-   Projects
+   Rev B: ink over pencil, on blueprint (sheets 04 and 05)
+   ------------------------------------------------------------------ */
+.chapter[data-rev='B'] {
+  --accent: #9fd0ff;
+  --focus: #ffffff;
+  --rough: rgb(200 222 255 / 0.55);
+  color: var(--bp-ink);
+  background-color: var(--bp);
+  background-image:
+    linear-gradient(rgb(170 205 255 / 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(170 205 255 / 0.16) 1px, transparent 1px),
+    linear-gradient(rgb(170 205 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(170 205 255 / 0.07) 1px, transparent 1px);
+  background-size:
+    48px 48px,
+    48px 48px,
+    12px 12px,
+    12px 12px;
+  border-top-color: #0b2445;
+}
+
+.chapter[data-rev='B'] .lede,
+.chapter[data-rev='B'] .title-strip,
+.chapter[data-rev='B'] .dim,
+.chapter[data-rev='B'] .margin-note,
+.chapter[data-rev='B'] .role .meta {
+  color: var(--bp-soft);
+}
+
+.chapter[data-rev='B'] .tb-rev,
+.chapter[data-rev='B'] .role .meta strong {
+  color: var(--bp-ink);
+}
+
+/* The inked card sits a little off the pencil box underneath it. */
+.chapter[data-rev='B'] .role {
+  background: rgb(14 42 78 / 0.85);
+  border: 1.5px solid var(--bp-line);
+  box-shadow:
+    inset 0 0 0 4px rgb(14 42 78 / 0.85),
+    inset 0 0 0 5px rgb(207 227 255 / 0.35);
+}
+
+.chapter[data-rev='B'] .role .rough {
+  transform: translate(5px, 6px) rotate(0.4deg);
+}
+
+.chapter[data-rev='B'] .role h3 {
+  color: #ffffff;
+}
+
+/* ------------------------------------------------------------------
+   Rev C: watercolor over a wireframe (sheet 06)
+   ------------------------------------------------------------------ */
+.chapter[data-rev='C'] {
+  --accent: var(--wc-accent);
+  --rough: rgb(58 61 66 / 0.35);
+  background:
+    url('/textures/watercolor.webp') center top / 100% auto repeat-y,
+    var(--wc-paper);
+}
+
+.chapter[data-rev='C'] .roles {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+
+.chapter[data-rev='C'] .role {
+  background: rgb(255 253 248 / 0.72);
+  border: 1.5px dashed #5b6b80;
+}
+
+/* A wash of colour bleeds in under each card's text when it arrives. */
+.chapter[data-rev='C'] .role::after {
+  content: '';
+  position: absolute;
+  inset: -22px -18px;
+  z-index: 0;
+  background: url('/textures/wash.webp') center / 100% 100% no-repeat;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.chapter[data-rev='C'] .role:nth-child(3n + 2)::after {
+  filter: hue-rotate(140deg);
+}
+
+.chapter[data-rev='C'] .role:nth-child(3n)::after {
+  filter: hue-rotate(200deg) saturate(1.4);
+}
+
+html.js[data-motion='on'] .chapter[data-rev='C'] .role::after {
+  opacity: 0;
+  transform: scale(0.82);
+  transition:
+    opacity 1.6s ease 0.35s,
+    transform 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s;
+}
+
+html.js[data-motion='on'] .chapter[data-rev='C'] .role.in::after {
+  opacity: 0.85;
+  transform: none;
+}
+
+/* ------------------------------------------------------------------
+   Rev D: oil on canvas (sheets 07 to 10)
+   ------------------------------------------------------------------ */
+.paint-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #3f4d66;
+}
+
+html:not(.js) .paint-layer,
+html.no-webgl .paint-layer {
+  background: #3f4d66 url('/textures/oil.webp') center / cover no-repeat;
+}
+
+.paint-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+html.paint-ready .paint-canvas {
+  opacity: 1;
+}
+
+html.no-webgl .paint-canvas {
+  display: none;
+}
+
+.chapter[data-rev='D'] {
+  --accent: var(--oil-accent);
+  background: transparent;
+  border-top: 0;
+}
+
+.panel,
+.chapter[data-rev='D'] .sheet-head {
+  background: var(--oil-panel);
+  border: 1px solid #d8ceb9;
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 22px 44px -22px rgb(20 15 5 / 0.6),
+    0 2px 6px rgb(20 15 5 / 0.18);
+}
+
+.chapter[data-rev='D'] .sheet-head {
+  display: block;
+  max-width: 46rem;
+  padding: 1.5rem 1.75rem 1.25rem;
+}
+
+.chapter[data-rev='D'] .sheet-head .lede {
+  margin-bottom: 0;
+}
+
+.panel {
+  padding: 1.5rem 1.75rem;
+}
+
+.now-role h3 {
+  font-size: 1.6rem;
+}
+
+/* Now: the current role and the public pages behind it */
+.resources h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.resources ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.resources a {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.resources .source,
+.resources .note {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.resources .source {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 56rem) {
+  #now .roles {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: start;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Projects: each one a detail drawing that renders from its sketch
    ------------------------------------------------------------------ */
 .projects {
   display: grid;
-  gap: 1.75rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  margin-top: 2.5rem;
+  gap: 2.5rem;
   list-style: none;
+  margin: 0;
   padding: 0;
 }
 
 .project {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background: #fff;
-  border: 1.5px solid var(--ink);
-  border-radius: 14px;
+  display: grid;
+  padding: 0;
   overflow: clip;
 }
 
 .project .media {
-  aspect-ratio: 16 / 9;
+  position: relative;
+  aspect-ratio: 16 / 10;
   overflow: clip;
-  border-bottom: 1.5px solid var(--ink);
-  background: #f4f4f5;
+  background: #e9e4d6;
+  min-height: 0;
 }
 
 .project .media img {
@@ -621,16 +1154,23 @@ details[open] summary {
 }
 
 .project .body {
-  padding: 1.25rem 1.35rem 1.5rem;
+  padding: 1.5rem 1.75rem 1.75rem;
   display: flex;
   flex-direction: column;
-  flex: 1;
+}
+
+.part-no {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.25rem;
 }
 
 .tag {
-  align-self: flex-start;
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
@@ -638,81 +1178,232 @@ details[open] summary {
 }
 
 .project h3 {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
 }
 
 .project p {
-  flex: 1;
+  flex: 0 0 auto;
 }
 
 .project a.more {
-  font-weight: 700;
+  margin-top: auto;
+  font-weight: 600;
   color: var(--accent);
 }
 
+@media (min-width: 56rem) {
+  .project {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: stretch;
+  }
+
+  .project .media {
+    aspect-ratio: auto;
+    min-height: 18rem;
+  }
+
+  .projects li:nth-child(even) .project .media {
+    order: 2;
+  }
+}
+
+/* Sketch to final: the pencil version wipes away to reveal the finished one. */
+.media .sketch,
+.media .render-line,
+.media .render-label {
+  display: none;
+}
+
+html.js[data-motion='on'] .media .sketch {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html.js[data-motion='on'] .media .render-line {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  opacity: 0;
+  background: var(--oil-accent);
+  box-shadow: 0 0 12px 2px rgb(251 248 241 / 0.9);
+}
+
+html.js[data-motion='on'] .media .render-label {
+  display: block;
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.3rem 0.5rem;
+  background: var(--ink);
+  color: #ffffff;
+  font: 500 0.6875rem/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html.js[data-motion='on'] .media.rendered .sketch {
+  animation: wipe 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
+}
+
+html.js[data-motion='on'] .media.rendered .render-line {
+  animation: scan 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
+}
+
+html.js[data-motion='on'] .media.rendered .render-label {
+  animation: label-out 2.2s ease 0.25s both;
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes scan {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes label-out {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 /* ------------------------------------------------------------------
-   Skills
+   Toolbox: a parts list
    ------------------------------------------------------------------ */
-.skill-groups {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  margin-top: 2rem;
+.bom-wrap {
+  overflow-x: auto;
 }
 
-.skill-group h3 {
-  font-size: 1.25rem;
+.bom {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.975rem;
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.bom thead th {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--ink-soft);
+  border-bottom: 1.5px solid var(--ink);
+  padding: 0.4rem 0.75rem 0.5rem 0;
 }
 
-.chips li {
-  font-size: 0.875rem;
-  padding: 0.2rem 0.65rem;
-  border: 1.5px solid var(--accent);
-  border-radius: 999px;
-  background: #fff;
+.bom td,
+.bom tbody th {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.8rem 0.75rem 0.8rem 0;
+  border-bottom: 1px solid #d8ceb9;
+}
+
+.bom tbody th {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.08rem;
+  min-width: 11rem;
+}
+
+.bom .item {
+  font-family: var(--mono);
+  color: var(--ink-soft);
+  width: 3.5rem;
 }
 
 .more-skills {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
 }
 
 /* ------------------------------------------------------------------
-   Contact: the full-colour landing
+   Contact: the last sheet, released
    ------------------------------------------------------------------ */
-.contact {
-  --focus: #ffffff;
-  color: #fff;
-  background: linear-gradient(135deg, #1e3a8a 0%, #5b21b6 35%, #9d174d 70%, #9a3412 100%);
-  border-top: 0;
+.contact .inner.panel {
+  padding: clamp(1.75rem, 4vw, 3rem);
 }
 
-.contact .chapter-kicker,
-.contact .lede {
-  color: #fff;
+.contact .title-strip {
+  margin-top: 0.5rem;
 }
 
-.contact .chapter-kicker .num {
-  color: #fff;
+.contact h2 {
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
 }
 
-.contact h2::after {
-  background: linear-gradient(90deg, #fde68a, #a7f3d0, #bfdbfe, #fbcfe8);
+.stamp {
+  position: absolute;
+  top: clamp(1.25rem, 3vw, 2.5rem);
+  right: clamp(1.25rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 0.35rem 0.8rem 0.4rem;
+  border: 3px double #9b2c2c;
+  color: #9b2c2c;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.2;
+  transform: rotate(-8deg);
+  opacity: 0.85;
+}
+
+.stamp span {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.24em;
+}
+
+html.js[data-motion='on'] .contact .stamp {
+  opacity: 0;
+  transform: rotate(-8deg) scale(1.6);
+}
+
+html.js[data-motion='on'] .contact .landed-wrap.arrived ~ .stamp {
+  animation: stamp 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) 1.1s both;
+}
+
+@keyframes stamp {
+  to {
+    opacity: 0.85;
+    transform: rotate(-8deg) scale(1);
+  }
 }
 
 .contact-grid {
   display: grid;
   gap: 2.5rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  margin-top: 2.5rem;
+  margin-top: 2rem;
   align-items: start;
 }
 
@@ -721,7 +1412,7 @@ details[open] summary {
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 .contact-links a {
@@ -733,15 +1424,13 @@ details[open] summary {
 }
 
 .contact-form {
-  background: #fff;
-  color: var(--ink);
-  border-radius: 16px;
-  padding: 1.75rem;
-  --focus: #111111;
+  border: 1.5px solid var(--ink);
+  padding: 1.5rem;
+  background: #fffdf8;
 }
 
 .contact-form h3 {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
 }
 
 .field {
@@ -760,7 +1449,7 @@ details[open] summary {
   color: var(--ink);
   padding: 0.65rem 0.75rem;
   border: 1.5px solid #52525b;
-  border-radius: 8px;
+  border-radius: 2px;
   background: #fff;
 }
 
@@ -774,6 +1463,15 @@ details[open] summary {
   color: var(--ink-soft);
 }
 
+.form-status:empty {
+  display: none;
+}
+
+.form-status {
+  margin: 1rem 0 0;
+  font-weight: 600;
+}
+
 .hp {
   display: none;
 }
@@ -781,22 +1479,38 @@ details[open] summary {
 .landed-wrap {
   position: relative;
   z-index: 3;
-  width: 5rem;
+  width: 4.5rem;
 }
 
 .landed-plane {
-  width: 5rem;
+  width: 4.5rem;
   height: auto;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.landed-plane .body {
+  fill: #f3e2c3;
+  stroke: #5a2a10;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.landed-plane .fold {
+  fill: none;
+  stroke: #5a2a10;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
 }
 
 /* ------------------------------------------------------------------
    Footer and simple pages
    ------------------------------------------------------------------ */
 .site-footer {
+  position: relative;
   padding: 2rem clamp(1.25rem, 5vw, 4rem);
   font-size: 0.9375rem;
   border-top: 1px solid var(--rule);
+  background: var(--paper);
 }
 
 .site-footer ul {
@@ -811,6 +1525,16 @@ details[open] summary {
 .site-footer a {
   display: inline-block;
   padding: 0.35rem 0;
+}
+
+.link-button {
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .prose {
@@ -841,7 +1565,7 @@ details[open] summary {
 }
 
 /* ------------------------------------------------------------------
-   The paper plane
+   The paper plane: pencil, then ink, then watercolor, then paint
    ------------------------------------------------------------------ */
 .plane {
   position: fixed;
@@ -862,19 +1586,59 @@ details[open] summary {
   overflow: visible;
 }
 
-.plane .body {
-  fill: var(--plane-fill, #ffffff);
-  stroke: #111;
-  stroke-width: 2.2;
+.plane .body,
+.plane .fold {
   stroke-linejoin: round;
-  transition: fill 0.6s ease;
+  stroke-linecap: round;
+  transition:
+    fill 0.6s ease,
+    stroke 0.6s ease;
 }
 
 .plane .fold {
   fill: none;
-  stroke: #111;
+}
+
+.plane[data-rev='A'] .body {
+  fill: rgb(244 241 232 / 0.75);
+}
+.plane[data-rev='A'] .body,
+.plane[data-rev='A'] .fold {
+  stroke: #3a3d42;
+  stroke-width: 1.6;
+}
+.plane[data-rev='A'] svg {
+  filter: url(#pencil);
+}
+
+.plane[data-rev='B'] .body {
+  fill: #12345e;
+}
+.plane[data-rev='B'] .body,
+.plane[data-rev='B'] .fold {
+  stroke: #dbeaff;
+  stroke-width: 2;
+}
+
+.plane[data-rev='C'] .body {
+  fill: rgb(59 110 165 / 0.5);
+}
+.plane[data-rev='C'] .body,
+.plane[data-rev='C'] .fold {
+  stroke: #1f4e79;
+  stroke-width: 1.6;
+}
+
+.plane[data-rev='D'] .body {
+  fill: #f3e2c3;
+}
+.plane[data-rev='D'] .body,
+.plane[data-rev='D'] .fold {
+  stroke: #5a2a10;
   stroke-width: 2.2;
-  stroke-linejoin: round;
+}
+.plane[data-rev='D'] svg {
+  filter: drop-shadow(0 4px 3px rgb(0 0 0 / 0.35));
 }
 
 html.js[data-motion='on'] .plane.ready {
@@ -890,6 +1654,26 @@ html.js[data-motion='on'] .plane.landed {
     width: 1.75rem;
     height: 1.75rem;
   }
+}
+
+/* The flight path: a centre line behind the plane (wide screens) */
+.trail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 34;
+  pointer-events: none;
+  display: none;
+  overflow: visible;
+}
+
+.trail path {
+  stroke: var(--trail);
+  transition: stroke 0.6s ease;
+}
+
+html.js[data-motion='on'] .trail.on {
+  display: block;
 }
 
 /* ------------------------------------------------------------------
@@ -927,25 +1711,6 @@ html.js[data-motion='on'] .landed-wrap.arrived {
   }
 }
 
-/* Images saturate as they scroll into view, where the browser supports it. */
-@supports (animation-timeline: view()) {
-  html[data-motion='on'] .stage-1 .media img,
-  html[data-motion='on'] .stage-2 .media img,
-  html[data-motion='on'] .stage-3 .media img,
-  html[data-motion='on'] .stage-4 .media img,
-  html[data-motion='on'] .stage-5 .media img {
-    animation: develop 1ms linear both;
-    animation-timeline: view();
-    animation-range: entry 10% cover 45%;
-  }
-
-  @keyframes develop {
-    from {
-      filter: grayscale(1);
-    }
-  }
-}
-
 /* Respect the system setting even before scripts run. */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -965,652 +1730,14 @@ html[data-motion='off'] *::after {
   transition: none !important;
 }
 
-html[data-motion='off'] .plane {
-  display: none;
-}
-
-@media print {
-  .site-header,
-  .chapter-index,
-  .plane,
-  .contact-form,
-  .skip-link {
-    display: none !important;
-  }
-
-  .has-index main,
-  .has-index .site-footer {
-    margin-left: 0;
-  }
-
-  .contact {
-    color: #000;
-    background: none;
-  }
-}
-
-main:focus {
-  outline: none;
-}
-
-.landed-plane .body {
-  fill: #fde68a;
-}
-
-/* ------------------------------------------------------------------
-   Wow layer: giant chapter numerals, stats, paper-cut cards,
-   colour blooms, the flight trail and the landing burst.
-   Everything that moves only moves with scripts on and motion on.
-   ------------------------------------------------------------------ */
-
-/* Giant outlined chapter numbers behind each heading */
-.ghost-num {
-  position: absolute;
-  z-index: -1;
-  top: -0.32em;
-  right: -0.04em;
-  font-family: var(--serif);
-  font-size: clamp(7rem, 26vw, 20rem);
-  font-weight: 700;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 2px var(--accent);
-  opacity: 0.16;
-  pointer-events: none;
-  user-select: none;
-}
-
-.contact .ghost-num {
-  -webkit-text-stroke-color: #fff;
-  opacity: 0.22;
-}
-
-@supports (animation-timeline: view()) {
-  html.js[data-motion='on'] .ghost-num {
-    animation: drift 1ms linear both;
-    animation-timeline: view();
-    animation-range: entry 0% exit 100%;
-  }
-
-  @keyframes drift {
-    from {
-      transform: translateY(35%);
-    }
-    to {
-      transform: translateY(-35%);
-    }
-  }
-}
-
-/* Hero: letters unfold like paper, and pick up a chapter colour under the pointer */
-html.js[data-motion='on'] .hero h1 .ch {
-  transform-origin: 50% 0;
-  /* "backwards" so hover can still change colour and position once the opening has played */
-  animation:
-    unfold 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
-    ink 0.9s ease backwards;
-  animation-delay:
-    calc(var(--i) * 45ms + 120ms),
-    calc(var(--i) * 45ms + 1250ms);
-  transition:
-    color 0.25s ease,
-    transform 0.25s ease;
-}
-
-@keyframes ink {
-  from {
-    color: transparent;
-    -webkit-text-stroke: 1.5px #e4e4e7;
-  }
-  to {
-    color: #ffffff;
-    -webkit-text-stroke: 0 transparent;
-  }
-}
-
-@keyframes unfold {
-  from {
-    opacity: 0;
-    transform: perspective(600px) rotateX(-95deg);
-  }
-  55% {
-    opacity: 1;
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  html.js[data-motion='on'] .hero h1 .ch:hover {
-    color: var(--c);
-    transform: translateY(-0.06em) rotate(-5deg);
-  }
-}
-
-/* Stats */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  gap: 1rem;
-  margin: 2.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.stats li {
-  border-top: 2px solid var(--ink);
-  padding-top: 0.75rem;
-}
-
-.stat-num {
-  display: block;
-  font-family: var(--serif);
-  font-size: clamp(2.75rem, 7vw, 4.75rem);
-  font-weight: 700;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.stat-label {
-  display: block;
-  margin-top: 0.35rem;
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-}
-
-/* Project cards: paper cut-outs with a coloured shadow, tilting in 3D under the pointer */
-.project {
-  box-shadow: 6px 6px 0 var(--accent);
-  transition:
-    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.3s ease;
-}
-
-.project:hover,
-.project:focus-within {
-  box-shadow: 12px 12px 0 var(--accent);
-}
-
-.project::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.45), transparent 45%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-.project.tilting::after {
-  opacity: 1;
-}
-
-.project.tilting {
-  transition:
-    transform 0.08s linear,
-    box-shadow 0.3s ease;
-}
-
-.project .media img {
-  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-html[data-motion='on'] .project:hover .media img {
-  transform: scale(1.06);
-}
-
-/* Colour blooms out from the plane as each chapter arrives */
-html.js[data-motion='on'] .chapter.can-bloom {
-  background-color: var(--paper);
-}
-
-html.js[data-motion='on'] .chapter.can-bloom::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: var(--tint);
-  clip-path: circle(0 at var(--bx, 100%) var(--by, 0));
-  transition: clip-path 1.5s cubic-bezier(0.3, 0.7, 0.2, 1);
-  pointer-events: none;
-}
-
-html.js[data-motion='on'] .chapter.can-bloom.bloomed::before {
-  clip-path: circle(160vmax at var(--bx, 100%) var(--by, 0));
-}
-
-html.js[data-motion='on'] .chapter.can-bloom::after {
-  content: '';
-  position: absolute;
-  z-index: 0;
-  left: var(--bx, 100%);
-  top: var(--by, 0);
-  width: 0;
-  height: 0;
-  border: 3px solid var(--accent);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  pointer-events: none;
-}
-
-html.js[data-motion='on'] .chapter.can-bloom.bloomed::after {
-  animation: ripple 1.6s cubic-bezier(0.2, 0.7, 0.3, 1);
-}
-
-@keyframes ripple {
-  from {
-    width: 0;
-    height: 0;
-    opacity: 0.55;
-  }
-  to {
-    width: 240vmax;
-    height: 240vmax;
-    opacity: 0;
-  }
-}
-
-/* The flight trail the plane draws as you scroll (wide screens) */
-.trail {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 34;
-  pointer-events: none;
-  display: none;
-  overflow: visible;
-}
-
-html.js[data-motion='on'] .trail.on {
-  display: block;
-}
-
-/* The landing burst */
-.confetti {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.confetti i {
-  position: absolute;
-  width: 9px;
-  height: 13px;
-  border-radius: 2px;
-}
-
-.confetti i.tri {
-  border-radius: 0;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-/* Formspree status line */
-.form-status:empty {
-  display: none;
-}
-
-.form-status {
-  margin: 1rem 0 0;
-  font-weight: 600;
-}
-
-html[data-motion='off'] .trail,
-html[data-motion='off'] .confetti {
+html[data-motion='off'] .plane,
+html[data-motion='off'] .trail {
   display: none !important;
 }
 
-@media print {
-  .ghost-num,
-  .trail,
-  .confetti {
-    display: none !important;
-  }
-}
-
 /* ------------------------------------------------------------------
-   Cinema layer: the opening scene on a dark stage, scene labels, the
-   film-strip index, sketch-to-final renders and the director's monitor.
+   How this page was made: live stats, opened from the footer
    ------------------------------------------------------------------ */
-
-/* The opening: house lights down, a dithered spotlight on the stage */
-.theater {
-  --focus: #ffffff;
-  background: #0b0b0d;
-  color: #ffffff;
-  isolation: isolate;
-}
-
-.theater h1 {
-  color: #ffffff;
-}
-
-.theater .tagline,
-.theater .scroll-cue {
-  color: #e4e4e7;
-}
-
-.theater .button {
-  background: transparent;
-  color: #ffffff;
-  border-color: #ffffff;
-}
-
-.theater .button.primary {
-  background: #ffffff;
-  color: #0b0b0d;
-}
-
-.now-showing {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 1.75rem;
-  padding: 0.5rem 0.85rem;
-  border: 1px solid #52525b;
-  border-radius: 999px;
-  background: rgb(11 11 13 / 0.7);
-  color: #e4e4e7;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.now-showing .rec {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: #f87171;
-  box-shadow: 0 0 0 3px rgb(248 113 113 / 0.25);
-}
-
-.stage-canvas,
-.spotlight-fallback,
-.grain {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.stage-canvas {
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-}
-
-/* Without WebGL: a soft spotlight in plain CSS */
-.spotlight-fallback {
-  background:
-    radial-gradient(ellipse 30% 14% at 70% 70%, rgb(255 255 255 / 0.12), transparent 70%),
-    conic-gradient(from 168deg at 82% -10%, transparent 0deg, rgb(255 255 255 / 0.06) 12deg, transparent 26deg);
-}
-
-.hero.has-stage .spotlight-fallback {
-  display: none;
-}
-
-@media (min-width: 64rem) {
-  /* Keep the dithered light away from the text column */
-  .stage-canvas,
-  .spotlight-fallback {
-    -webkit-mask-image: linear-gradient(to right, transparent 28%, #000 62%);
-    mask-image: linear-gradient(to right, transparent 28%, #000 62%);
-  }
-}
-
-@media (max-width: 63.99rem) {
-  .stage-canvas {
-    opacity: 0.55;
-  }
-}
-
-/* Film grain, on the dark opening only */
-.grain {
-  inset: -40%;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-html.js[data-motion='on'] .grain {
-  animation: grain 0.9s steps(5) infinite;
-}
-
-@keyframes grain {
-  0% {
-    transform: translate(0, 0);
-  }
-  20% {
-    transform: translate(-6%, 4%);
-  }
-  40% {
-    transform: translate(5%, -7%);
-  }
-  60% {
-    transform: translate(-3%, 8%);
-  }
-  80% {
-    transform: translate(7%, 2%);
-  }
-}
-
-/* Scene labels */
-.scene-word {
-  margin-right: 0.35rem;
-  font-family: var(--sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-
-.contact .scene-word {
-  color: #ffffff;
-}
-
-/* The chapter index as a strip of film on wide screens */
-@media (min-width: 64rem) {
-  .chapter-index ol {
-    position: relative;
-    padding-left: 1.1rem;
-  }
-
-  .chapter-index ol::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: -0.75rem;
-    bottom: -0.75rem;
-    width: 0.7rem;
-    border-radius: 2px;
-    background-color: #111111;
-    background-image: repeating-linear-gradient(to bottom, transparent 0 5px, #ffffff 5px 10px, transparent 10px 15px);
-    background-size: 4px 100%;
-    background-position: center;
-    background-repeat: no-repeat;
-  }
-}
-
-/* Sketch to final: each card starts as a pencil outline and renders in as it reaches you */
-.render {
-  position: relative;
-}
-
-.render::before {
-  content: '';
-  position: absolute;
-  inset: -7px;
-  border: 1.5px dashed #71717a;
-  border-radius: 12px;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.media .sketch,
-.media .render-line,
-.media .render-label {
-  display: none;
-}
-
-.project .media {
-  position: relative;
-  min-height: 0;
-}
-
-html.js[data-motion='on'] .media .sketch {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-html.js[data-motion='on'] .media .render-line {
-  display: block;
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 2px;
-  opacity: 0;
-  background: #ffffff;
-  box-shadow:
-    0 0 14px 3px rgb(255 255 255 / 0.85),
-    0 0 0 1px var(--accent);
-}
-
-html.js[data-motion='on'] .media .render-label {
-  display: block;
-  position: absolute;
-  top: 0.6rem;
-  left: 0.6rem;
-  padding: 0.35rem 0.5rem;
-  border-radius: 4px;
-  background: #111111;
-  color: #ffffff;
-  font: 600 0.6875rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-html.js[data-motion='on'] .media.rendered .sketch {
-  animation: wipe 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
-}
-
-html.js[data-motion='on'] .media.rendered .render-line {
-  animation: scan 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
-}
-
-html.js[data-motion='on'] .media.rendered .render-label {
-  animation: label-out 2s ease 0.25s both;
-}
-
-@supports (animation-timeline: view()) and (animation-range: entry 0% cover 30%) {
-  /* The scroll-driven version replaces the simple fade-in */
-  html.js[data-motion='on'] .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  html.js[data-motion='on'] .render {
-    animation: render-in linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 32%;
-  }
-
-  html.js[data-motion='on'] .render::before {
-    animation: pencil linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 38%;
-  }
-
-  html.js[data-motion='on'] .theater > .inner {
-    animation: house-lights linear both;
-    animation-timeline: view();
-    animation-range: exit 0% exit 85%;
-  }
-}
-
-@keyframes render-in {
-  from {
-    opacity: 0.25;
-    transform: translateY(32px) rotate(-1.1deg);
-    filter: grayscale(1) blur(0.6px);
-  }
-  60% {
-    filter: grayscale(1);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
-@keyframes pencil {
-  from {
-    opacity: 1;
-    transform: rotate(0.8deg) scale(1.02);
-  }
-  70% {
-    opacity: 0.9;
-  }
-  to {
-    opacity: 0;
-    transform: none;
-  }
-}
-
-@keyframes wipe {
-  from {
-    clip-path: inset(0 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 100%);
-  }
-}
-
-@keyframes scan {
-  from {
-    left: 0;
-    opacity: 1;
-  }
-  92% {
-    opacity: 1;
-  }
-  to {
-    left: 100%;
-    opacity: 0;
-  }
-}
-
-@keyframes label-out {
-  0%,
-  70% {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes house-lights {
-  to {
-    opacity: 0;
-    transform: translateY(-6vh) scale(0.96);
-  }
-}
-
-/* The director's monitor: live stats about this page */
 .hud {
   position: fixed;
   right: 1rem;
@@ -1620,7 +1747,7 @@ html.js[data-motion='on'] .media.rendered .render-label {
   flex-direction: column;
   align-items: flex-end;
   gap: 0.5rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--mono);
 }
 
 html:not(.js) .hud,
@@ -1634,33 +1761,14 @@ html:not(.js) .hud,
   gap: 0.2rem;
   min-height: 2.5rem;
   padding: 0.45rem 0.85rem;
-  border: 1px solid #3f3f46;
-  border-radius: 999px;
-  background: #0b0b0d;
-  color: #f4f4f5;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
   font: inherit;
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  box-shadow: 0 8px 28px rgb(0 0 0 / 0.25);
-}
-
-.hud-chip .hud-dot {
-  margin-right: 0.35rem;
-}
-
-.hud-chip:hover {
-  border-color: #a1a1aa;
-}
-
-.hud-dot {
-  display: inline-block;
-  flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 0 3px rgb(74 222 128 / 0.22);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .hud-panel {
@@ -1668,21 +1776,17 @@ html:not(.js) .hud,
   max-height: calc(100vh - 6rem);
   overflow: auto;
   padding: 1rem;
-  border: 1px solid #3f3f46;
-  border-radius: 12px;
-  background: #0b0b0d;
-  color: #f4f4f5;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
   font-size: 0.8125rem;
-  box-shadow: 0 16px 48px rgb(0 0 0 / 0.35);
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .hud-title {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
   margin: 0 0 0.75rem;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -1698,11 +1802,11 @@ html:not(.js) .hud,
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 0.3rem;
-  border-bottom: 1px dashed #27272a;
+  border-bottom: 1px dashed var(--rule);
 }
 
 .hud-grid dt {
-  color: #a1a1aa;
+  color: var(--ink-soft);
 }
 
 .hud-grid dd {
@@ -1716,12 +1820,12 @@ html:not(.js) .hud,
   width: 100%;
   height: 24px;
   margin: 0.75rem 0 0.5rem;
-  color: #4ade80;
+  color: var(--wc-accent);
 }
 
 .hud-note {
   margin: 0.5rem 0 0.75rem;
-  color: #a1a1aa;
+  color: var(--ink-soft);
   font-family: var(--sans);
   line-height: 1.5;
 }
@@ -1729,33 +1833,46 @@ html:not(.js) .hud,
 .hud-hide {
   min-height: 2.25rem;
   padding: 0.4rem 0.75rem;
-  border: 1px solid #52525b;
-  border-radius: 6px;
+  border: 1px solid var(--ink-soft);
   background: transparent;
-  color: #f4f4f5;
+  color: var(--ink);
   font: inherit;
   cursor: pointer;
 }
 
-.hud :focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
-}
-
-.link-button {
-  padding: 0.35rem 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
+/* ------------------------------------------------------------------
+   Print: just the words
+   ------------------------------------------------------------------ */
 @media print {
+  .site-header,
+  .chapter-index,
+  .plane,
+  .trail,
+  .paint-layer,
+  .rough,
   .hud,
-  .stage-canvas,
-  .grain {
+  .contact-form,
+  .skip-link,
+  .hero-drawing,
+  .margin-note,
+  .dim,
+  .stamp {
     display: none !important;
+  }
+
+  .has-index main,
+  .has-index .site-footer {
+    margin-left: 0;
+  }
+
+  .chapter,
+  .chapter[data-rev] {
+    color: #000;
+    background: none !important;
+  }
+
+  .chapter[data-rev='B'] .role {
+    background: none;
+    box-shadow: none;
   }
 }

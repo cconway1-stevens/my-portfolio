@@ -1,11 +1,21 @@
 import type { ChapterId } from './portfolio';
 
 /**
- * The story, in order. `stage` drives how much colour a section is allowed:
- * 0 is pure black and white, 6 is the full-colour landing at Contact.
- * Every accent below is dark enough for normal-size text on white and on
- * its own tint (WCAG 2.1 AA, 4.5:1). `scripts/check-contrast.mjs` verifies it.
+ * The page is one drawing that goes through four revisions as you scroll, the way a
+ * project does: Rev A is a pencil draft, Rev B is inked and dimensioned, Rev C is a
+ * prototype washed in watercolor, and Rev D is the finished oil painting.
+ * The colours for each revision live in global.css and are checked against
+ * WCAG 2.1 AA by scripts/check-contrast.mjs.
  */
+export type Rev = 'A' | 'B' | 'C' | 'D';
+
+export const revs: Record<Rev, { name: string; medium: string }> = {
+  A: { name: 'Drafting', medium: 'Pencil on graph paper' },
+  B: { name: 'Stabilizing', medium: 'Ink over pencil' },
+  C: { name: 'Prototyping', medium: 'Watercolor over wireframe' },
+  D: { name: 'Final draft', medium: 'Oil on canvas' },
+};
+
 export interface Chapter {
   id: string;
   number: string;
@@ -13,122 +23,96 @@ export interface Chapter {
   title: string;
   years?: string;
   intro?: string;
-  stage: number;
-  accent: string;
-  tint: string;
+  rev: Rev;
+  /** A short pencilled note in the margin. Decoration only, hidden from screen readers. */
+  note?: string;
   jobs?: ChapterId;
 }
 
 export const chapters: Chapter[] = [
-  {
-    id: 'start',
-    number: '00',
-    label: 'Start',
-    title: 'Cameron Conway',
-    stage: 0,
-    accent: '#111111',
-    tint: '#ffffff',
-  },
+  { id: 'start', number: '01', label: 'Start', title: 'Cameron Conway', rev: 'A' },
   {
     id: 'short-version',
-    number: '01',
+    number: '02',
     label: 'The short version',
     title: 'The short version',
-    stage: 0,
-    accent: '#111111',
-    tint: '#ffffff',
+    rev: 'A',
+    note: 'the whole thing on one sheet',
   },
   {
     id: 'first-lessons',
-    number: '02',
+    number: '03',
     label: 'First lessons',
     title: 'First lessons',
     years: '2019 to 2020',
     intro:
       'Tutoring math, running hands-on STEM labs for high school students and looking after a residence hall at Stevens.',
-    stage: 0,
-    accent: '#111111',
-    tint: '#fafafa',
+    rev: 'A',
+    note: 'start rough, learn the basics',
     jobs: 'first-lessons',
   },
   {
     id: 'hands-on',
-    number: '03',
+    number: '04',
     label: 'Hands on',
     title: 'Hands on',
     years: '2021',
     intro:
       'Diagnosing and repairing lab hardware at US Instruments, and supporting customers at Ocean Heights Auto and Tire.',
-    stage: 1,
-    accent: '#1d4ed8',
-    tint: '#f5f8ff',
+    rev: 'B',
+    note: 'ink it once it holds up',
     jobs: 'hands-on',
   },
   {
     id: 'shipping',
-    number: '04',
+    number: '05',
     label: 'Shipping software',
     title: 'Shipping software',
     years: '2022',
     intro:
       'Client software at F&S Digital, leading teaching assistants at the Art Harper Saturday Academy, and Department of Defense funded research.',
-    stage: 2,
-    accent: '#0f766e',
-    tint: '#effaf8',
+    rev: 'B',
+    note: 'now people depend on it',
     jobs: 'shipping',
   },
   {
     id: 'research',
-    number: '05',
+    number: '06',
     label: 'Research and teaching',
     title: 'Research and teaching',
     years: '2023 to 2024',
     intro:
       "Building an interface for NASA's NOS Testbed, teaching electrical engineering labs and running operations for a STEM academy.",
-    stage: 3,
-    accent: '#6d28d9',
-    tint: '#f6f2ff',
+    rev: 'C',
+    note: 'test it, then add colour',
     jobs: 'research',
   },
   {
     id: 'now',
-    number: '06',
+    number: '07',
     label: 'Now',
     title: 'Now: leading a team at P17',
     years: '2026 to now',
     intro:
-      'Software engineer and team lead at P17 Solutions, working on POP, a data feed for the FAA\'s SWIM network.',
-    stage: 4,
-    accent: '#0e7490',
-    tint: '#effbfd',
+      "Software engineer and team lead at P17 Solutions, working on POP, a data feed for the FAA's SWIM network.",
+    rev: 'D',
+    note: 'current revision',
   },
   {
     id: 'builds',
-    number: '07',
+    number: '08',
     label: 'Things I built',
     title: "Things I've built",
     intro: 'A few projects from along the way.',
-    stage: 4,
-    accent: '#c2410c',
-    tint: '#fff6ef',
+    rev: 'D',
   },
   {
     id: 'toolbox',
-    number: '08',
+    number: '09',
     label: 'Toolbox',
     title: 'Toolbox',
-    intro: 'The tools and skills I reach for.',
-    stage: 5,
-    accent: '#be185d',
-    tint: '#fff1f7',
+    intro: 'The tools and skills I reach for, listed like a parts list.',
+    rev: 'D',
   },
-  {
-    id: 'contact',
-    number: '09',
-    label: 'Contact',
-    title: "Let's build what's next",
-    stage: 6,
-    accent: '#ffffff',
-    tint: '#4c1d95',
-  },
+  { id: 'contact', number: '10', label: 'Contact', title: "Let's build what's next", rev: 'D' },
 ];

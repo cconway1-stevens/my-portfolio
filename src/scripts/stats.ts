@@ -190,7 +190,7 @@ try {
 }
 if (hud) {
   hud.classList.add('ready');
-  setHidden(saved === 'hidden');
+  setHidden(saved !== 'shown');
   window.addEventListener('load', () => setTimeout(refresh, 0));
 }
 

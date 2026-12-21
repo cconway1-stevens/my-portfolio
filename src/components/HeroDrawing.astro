@@ -1,0 +1,48 @@
+---
+/**
+ * The opening drawing: a paper plane laid out in pencil, the way a part is drawn
+ * before anything is built. Construction lines first, then the outline, then notes.
+ * Pure decoration: hidden from screen readers.
+ */
+const P = (x: number, y: number) => `${x} ${y}`;
+const A = [72, 280];
+const B = [520, 88];
+const C = [376, 488];
+const D = [280, 344];
+---
+
+<svg class="hero-drawing" viewBox="0 0 600 540" aria-hidden="true" focusable="false" data-hero-drawing>
+  <g class="pencil" filter="url(#pencil)">
+    <g class="cons" data-draw="cons">
+      <path d="M20 302 L590 58" />
+      <path d="M548 10 L352 554" />
+      <path d="M10 280 L590 280" class="center" />
+      <path d="M280 20 L280 530" class="center" />
+      <path d="M20 255 L560 433" />
+      <path d={`M${P(400, 344)} A 120 120 0 0 0 ${P(160, 344)}`} />
+      <path d="M180 344 A 100 100 0 0 1 380 344" class="faint" />
+      <circle cx={A[0]} cy={A[1]} r="5" />
+      <circle cx={B[0]} cy={B[1]} r="5" />
+      <circle cx={C[0]} cy={C[1]} r="5" />
+      <circle cx={D[0]} cy={D[1]} r="5" />
+      <path d="M476 107 A 48 48 0 0 1 504 133" />
+    </g>
+    <g class="obj" data-draw="obj">
+      <path d={`M${P(A[0], A[1])} L${P(B[0], B[1])} L${P(C[0], C[1])} L${P(D[0], D[1])} Z`} />
+      <path d={`M${P(B[0], B[1])} L${P(D[0], D[1])} L248 472 L312 376`} />
+    </g>
+    <g class="dims" data-draw="dims">
+      <path d="M58 248 L506 56" />
+      <path d="M58 248 L52 234 M506 56 L500 42" />
+      <path d="M66 245 L80 236 L78 252 Z" class="head" />
+      <path d="M498 59 L484 68 L486 52 Z" class="head" />
+    </g>
+  </g>
+  <g class="notes" data-draw="notes">
+    <text x="240" y="128" transform="rotate(-23 240 128)">leading edge</text>
+    <text x="516" y="150">47°</text>
+    <text x="292" y="270">datum A</text>
+    <text x="296" y="520">fold</text>
+    <text x="40" y="420">v1: does it fly?</text>
+  </g>
+</svg>

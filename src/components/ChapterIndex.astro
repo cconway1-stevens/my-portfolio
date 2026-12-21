@@ -1,20 +1,24 @@
 ---
-import { chapters } from '../data/chapters';
+import { chapters, revs } from '../data/chapters';
 ---
 
-<nav class="chapter-index" aria-label="Chapters">
+<nav class="chapter-index" aria-label="Sheets">
+  <p class="index-rev" aria-hidden="true">
+    <span class="index-rev-letter" data-current-rev-letter>A</span>
+    <span data-current-rev-name>{revs.A.name}</span>
+  </p>
   <ol>
     {
-      chapters.map((c) => (
-        <li>
-          <a
-            href={`#${c.id}`}
-            data-index-link={c.id}
-            style={`--chapter-color: ${c.id === 'contact' ? 'conic-gradient(#1d4ed8, #0f766e, #6d28d9, #be185d, #c2410c, #1d4ed8)' : c.stage === 0 ? '#111111' : c.accent}`}
-          >
-            <span class="dot" aria-hidden="true" />
+      chapters.map((c, i) => (
+        <li data-rev={c.rev} class={i === 0 || chapters[i - 1].rev !== c.rev ? 'rev-start' : undefined}>
+          {(i === 0 || chapters[i - 1].rev !== c.rev) && (
+            <span class="rev-group" aria-hidden="true">
+              Rev {c.rev} · {revs[c.rev].name}
+            </span>
+          )}
+          <a href={`#${c.id}`} data-index-link={c.id} data-rev={c.rev}>
             <span class="num" aria-hidden="true">{c.number}</span>
-            <span>{c.label}</span>
+            <span class="label">{c.label}</span>
           </a>
         </li>
       ))

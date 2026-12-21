@@ -13,7 +13,7 @@ const rows = [
   ['cls', 'Layout shift'],
   ['dom', 'Page elements'],
   ['scroll', 'Scrolled'],
-  ['scene', 'Scene'],
+  ['scene', 'Sheet'],
   ['motion', 'Motion'],
 ];
 ---
@@ -21,7 +21,7 @@ const rows = [
 <aside class="hud" aria-label="Live site stats" data-hud>
   <div id="hud-panel" class="hud-panel" data-hud-panel hidden>
     <p class="hud-title">
-      <span class="hud-dot" aria-hidden="true"></span>Director's monitor
+      How this page was made
     </p>
     <dl class="hud-grid">
       {
@@ -48,7 +48,6 @@ const rows = [
     aria-controls="hud-panel"
     data-hud-toggle
   >
-    <span class="hud-dot" aria-hidden="true"></span>
     <span class="visually-hidden">Site stats.</span>
     <span data-hud-chip-fps>—</span>&nbsp;fps<span aria-hidden="true"> · </span><span class="visually-hidden">,</span>
     <span data-hud-chip-weight>—</span>

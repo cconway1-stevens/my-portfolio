@@ -1,4 +1,11 @@
 ---
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-400-italic.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-serif/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/kalam/latin-400.css';
 import '../styles/global.css';
 import { links } from '../data/portfolio';
 import SiteStats from '../components/SiteStats.astro';
@@ -43,7 +50,7 @@ const person = {
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f4f1e8" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -90,6 +97,17 @@ const person = {
       </button>
     </header>
 
+    <!-- Shared pencil filter: a slight hand wobble and graphite grain on drawn lines. -->
+    <svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
+      <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="wobble" />
+        <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="shaky" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="2" result="grain" />
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.35" result="grainA" />
+        <feComposite in="shaky" in2="grainA" operator="in" />
+      </filter>
+    </svg>
+
     <slot name="before-main" />
 
     <main id="main" tabindex="-1">
@@ -103,10 +121,10 @@ const person = {
           <li><a href="/accessibility/">Accessibility</a></li>
           <li><a href={links.github}>GitHub</a></li>
           <li><a href={links.linkedin}>LinkedIn</a></li>
-          <li hidden><button class="link-button" type="button" data-hud-show>Show site stats</button></li>
+          <li hidden><button class="link-button" type="button" data-hud-show>How this page was made</button></li>
         </ul>
       </nav>
-      <p>&copy; {year} Cameron Conway. Built with Astro. No trackers, no cookies.</p>
+      <p>&copy; {year} Cameron Conway. Drawn in Astro, inked with GSAP, painted in WebGL. No trackers, no cookies.</p>
     </footer>
 
     <SiteStats />

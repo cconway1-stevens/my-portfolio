@@ -2,9 +2,9 @@ import { getMotion } from './motion';
 
 /**
  * The scroll story:
- *  - the chapter index marks where you are and fills in each chapter's colour as you pass it
- *  - the paper plane follows your scroll, picks up the colour of the chapter it is flying
- *    through, and lands on Contact
+ *  - the sheet index marks where you are and which revision (A to D) you are reading
+ *  - the paper plane follows your scroll, changes medium with the revision it is flying
+ *    through (pencil, ink, watercolor, paint), and lands on Contact
  *  - sections fade in as they arrive
  * Everything here is decoration. With scripts off or animations off, every word is still on
  * the page in the same order.
@@ -19,9 +19,17 @@ document.querySelectorAll<HTMLAnchorElement>('[data-index-link]').forEach((a) =>
 /* ---------------- Chapter index ---------------- */
 
 let currentId = '';
+const revNames: Record<string, string> = { A: 'Drafting', B: 'Stabilizing', C: 'Prototyping', D: 'Final draft' };
+const revLetter = document.querySelector<HTMLElement>('[data-current-rev-letter]');
+const revName = document.querySelector<HTMLElement>('[data-current-rev-name]');
+
 function setCurrent(id: string) {
   if (id === currentId) return;
   currentId = id;
+  const rev = document.getElementById(id)?.dataset.rev ?? 'A';
+  document.documentElement.dataset.rev = rev;
+  if (revLetter) revLetter.textContent = rev;
+  if (revName) revName.textContent = revNames[rev] ?? '';
   indexLinks.forEach((a, key) => {
     if (key === id) {
       a.setAttribute('aria-current', 'true');
@@ -83,7 +91,6 @@ let lastX = 0;
 let lastY = 0;
 let angle = 0;
 let introDone = false;
-let celebrated = false;
 
 function planePosition(progress: number) {
   const w = window.innerWidth;
@@ -126,7 +133,7 @@ function updatePlane() {
   }
 
   const section = currentSection();
-  if (section) plane.style.setProperty('--plane-fill', section.dataset.planeColor || '#ffffff');
+  if (section && plane.dataset.rev !== section.dataset.rev) plane.dataset.rev = section.dataset.rev ?? 'A';
 
   // Land on Contact.
   if (contact) {
@@ -135,10 +142,6 @@ function updatePlane() {
     plane.classList.toggle('landed', hasLanded);
     if (hasLanded) {
       landed?.classList.add('arrived');
-      if (!celebrated) {
-        celebrated = true;
-        window.setTimeout(burst, 650);
-      }
     }
   }
 
@@ -176,42 +179,19 @@ function introFlight() {
 }
 
 
-/* ---------------- Colour blooms ---------------- */
-
-// Chapters with colour start blank and the colour spreads out from the plane when you arrive.
-const bloomable = sections.filter((s) => Number(s.dataset.stage) >= 1 && Number(s.dataset.stage) <= 5);
-bloomable.forEach((s) => s.classList.add('can-bloom'));
-
-function bloomUpTo(current: HTMLElement | undefined) {
-  if (!current) return;
-  const line = window.innerHeight * 0.75;
-  const planeBox = plane?.getBoundingClientRect();
-  for (const s of bloomable) {
-    if (s.classList.contains('bloomed')) continue;
-    const rect = s.getBoundingClientRect();
-    if (rect.top > line) continue;
-    // Start the bloom where the plane is, or at the top right if it is hidden.
-    const px = planeBox && planeBox.width ? planeBox.left + planeBox.width / 2 : window.innerWidth;
-    const py = planeBox && planeBox.width ? planeBox.top + planeBox.height / 2 : rect.top;
-    s.style.setProperty('--bx', `${Math.round(px - rect.left)}px`);
-    s.style.setProperty('--by', `${Math.round(Math.max(0, py - rect.top))}px`);
-    s.classList.add('bloomed');
-  }
-}
-
 /* ---------------- Flight trail ---------------- */
 
-// A dotted line drawn behind the plane, through the whole page, as you scroll.
+// A centre line (long dash, short dash) drawn behind the plane as you scroll, in the
+// medium of each revision it passes through.
 const trail = document.querySelector<SVGSVGElement>('[data-trail]');
 const trailPath = document.querySelector<SVGPathElement>('[data-trail-path]');
 const trailMask = document.querySelector<SVGPathElement>('[data-trail-mask]');
-const trailGrad = document.querySelector<SVGLinearGradientElement>('[data-trail-grad]');
 const trailBox = document.querySelector<SVGMaskElement>('[data-trail-maskbox]');
 let trailReady = false;
 
 function buildTrail() {
   trailReady = false;
-  if (!trail || !trailPath || !trailMask || !trailGrad || !plane) return;
+  if (!trail || !trailPath || !trailMask || !plane) return;
   const wide = window.innerWidth >= 1024 && getMotion() === 'on';
   trail.classList.toggle('on', wide);
   if (!wide) return;
@@ -247,125 +227,12 @@ function buildTrail() {
   trailPath.setAttribute('d', d);
   trailMask.setAttribute('d', d);
 
-  // The trail picks up each chapter's colour on the way down.
-  trailGrad.setAttribute('y2', String(height));
-  trailGrad.replaceChildren(
-    ...sections.flatMap((s) => {
-      const color = s.id === 'contact' ? '#fde68a' : s.id === 'start' ? '#d4d4d8' : getComputedStyle(s).getPropertyValue('--accent').trim() || '#111111';
-      const stops = [s.offsetTop / height, (s.offsetTop + s.offsetHeight) / height];
-      return stops.map((o) => {
-        const stop = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
-        stop.setAttribute('offset', Math.min(1, Math.max(0, o)).toFixed(4));
-        stop.setAttribute('stop-color', color);
-        return stop;
-      });
-    }),
-  );
   trailReady = true;
 }
 
 function updateTrail(progress: number) {
   if (!trailReady || !trailMask) return;
   trailMask.setAttribute('stroke-dashoffset', (1 - progress).toFixed(4));
-}
-
-/* ---------------- Landing burst ---------------- */
-
-const confettiColors = ['#fde68a', '#a7f3d0', '#bfdbfe', '#fbcfe8', '#fdba74', '#c4b5fd', '#ffffff'];
-
-function burst() {
-  if (!contact || getMotion() !== 'on') return;
-  const layer = document.createElement('div');
-  layer.className = 'confetti';
-  layer.setAttribute('aria-hidden', 'true');
-  contact.appendChild(layer);
-  const box = contact.getBoundingClientRect();
-  const from = landed?.getBoundingClientRect();
-  const ox = from ? from.left + from.width / 2 - box.left : box.width / 2;
-  const oy = from ? from.top + from.height / 2 - box.top : 120;
-  const pieces = window.innerWidth < 640 ? 45 : 80;
-  let left = pieces;
-  for (let i = 0; i < pieces; i++) {
-    const el = document.createElement('i');
-    if (i % 3 === 0) el.className = 'tri';
-    el.style.background = confettiColors[i % confettiColors.length];
-    el.style.left = `${ox}px`;
-    el.style.top = `${oy}px`;
-    layer.appendChild(el);
-    const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3;
-    const speed = 220 + Math.random() * 380;
-    const dx = Math.cos(angle) * speed;
-    const dy = Math.sin(angle) * speed;
-    const fall = 380 + Math.random() * 420;
-    const spin = (Math.random() - 0.5) * 1080;
-    const anim = el.animate(
-      [
-        { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
-        { transform: `translate(${dx * 0.8}px, ${dy * 0.8}px) rotate(${spin * 0.5}deg)`, opacity: 1, offset: 0.35 },
-        { transform: `translate(${dx * 1.15}px, ${dy * 0.4 + fall}px) rotate(${spin}deg)`, opacity: 0 },
-      ],
-      { duration: 1800 + Math.random() * 900, easing: 'cubic-bezier(.2,.6,.4,1)', fill: 'forwards' },
-    );
-    anim.onfinish = () => {
-      left -= 1;
-      if (left === 0) layer.remove();
-    };
-  }
-}
-
-/* ---------------- Tilting project cards ---------------- */
-
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-document.querySelectorAll<HTMLElement>('.project').forEach((card) => {
-  card.addEventListener('pointermove', (e) => {
-    if (!finePointer.matches || getMotion() !== 'on') return;
-    const r = card.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5;
-    const py = (e.clientY - r.top) / r.height - 0.5;
-    card.classList.add('tilting');
-    card.style.transform = `perspective(900px) rotateX(${(-py * 9).toFixed(2)}deg) rotateY(${(px * 11).toFixed(2)}deg) translateY(-4px)`;
-    card.style.setProperty('--mx', `${((px + 0.5) * 100).toFixed(1)}%`);
-    card.style.setProperty('--my', `${((py + 0.5) * 100).toFixed(1)}%`);
-  });
-  card.addEventListener('pointerleave', () => {
-    card.classList.remove('tilting');
-    card.style.transform = '';
-  });
-});
-
-/* ---------------- Numbers that count up ---------------- */
-
-const counters = Array.from(document.querySelectorAll<HTMLElement>('[data-count]'));
-function countUp(el: HTMLElement) {
-  const target = Number(el.dataset.count) || 0;
-  const start = performance.now();
-  const duration = 1400;
-  const tick = (now: number) => {
-    const t = Math.min(1, (now - start) / duration);
-    const eased = 1 - Math.pow(1 - t, 3);
-    el.textContent = String(Math.round(target * eased));
-    if (t < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
-const counterObserver: IntersectionObserver | null =
-  'IntersectionObserver' in window
-    ? new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (!e.isIntersecting) continue;
-            counterObserver?.unobserve(e.target);
-            if (getMotion() === 'on') countUp(e.target as HTMLElement);
-          }
-        },
-        { threshold: 0.6 },
-      )
-    : null;
-if (getMotion() === 'on' && counterObserver) {
-  counters.forEach((el) => {
-    el.textContent = '0';
-    counterObserver.observe(el);
-  });
 }
 
 /* Sketch to final cut: each project image "renders" once most of it is on screen */
@@ -387,8 +254,6 @@ if (renderObserver) medias.forEach((m) => renderObserver.observe(m));
 else medias.forEach((m) => m.classList.add('rendered'));
 
 function showAllFinished() {
-  counters.forEach((el) => (el.textContent = el.dataset.count ?? el.textContent));
-  bloomable.forEach((s) => s.classList.add('bloomed'));
   medias.forEach((m) => m.classList.add('rendered'));
 }
 
@@ -402,10 +267,7 @@ function onScroll() {
     ticking = false;
     const s = currentSection();
     if (s) setCurrent(s.id);
-    if (getMotion() === 'on') {
-      updatePlane();
-      bloomUpTo(s);
-    }
+    if (getMotion() === 'on') updatePlane();
   });
 }
 
@@ -430,7 +292,6 @@ document.addEventListener('motionchange', (e) => {
   buildTrail();
   if (motion === 'on') {
     startMotion();
-    bloomUpTo(currentSection());
   } else {
     reveals.forEach((el) => el.classList.add('in'));
     landed?.classList.add('arrived');

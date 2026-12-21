@@ -170,7 +170,7 @@ fast chapter index (as plain names, not numbers).
 - References that avoid the tells: https://www.joshwcomeau.com/, https://rauno.me/,
   https://pudding.cool/, https://bruno-simon.com/
 
-## 8. Focused direction: "Rev A to Rev D" (plan, not built yet)
+## 8. Focused direction: "Rev A to Rev D" (built on this branch)
 
 Cameron's brief (Dec 21, on a call): start as real scratch work and grow more complex,
 from drafting to stabilizing to prototyping to final draft, with the art moving from a

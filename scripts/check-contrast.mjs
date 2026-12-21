@@ -10,35 +10,39 @@ const ratio = (a, b) => {
   return (x + 0.05) / (y + 0.05);
 };
 
-const ink = '#111111';
-const inkSoft = '#3f3f46';
-const chapters = [
-  ['first-lessons', '#111111', '#fafafa'],
-  ['hands-on', '#1d4ed8', '#f5f8ff'],
-  ['shipping', '#0f766e', '#effaf8'],
-  ['research', '#6d28d9', '#f6f2ff'],
-  ['now', '#0e7490', '#effbfd'],
-  ['builds', '#c2410c', '#fff6ef'],
-  ['toolbox', '#be185d', '#fff1f7'],
-];
+// Colours from src/styles/global.css. Washes and paint sit under semi-opaque
+// panels; the backgrounds below are the darkest a panel can get.
+const ink = '#1c1d1f';
+const inkSoft = '#4a4d52';
+const paper = '#f4f1e8';
+const card = '#faf8f2';
 const pairs = [
-  ['body text on white', ink, '#ffffff'],
-  ['secondary text on white', inkSoft, '#ffffff'],
-  ['index current item', ink, '#f4f4f5'],
-  ['index item', inkSoft, '#ffffff'],
+  ['Rev A body text on paper', ink, paper],
+  ['Rev A secondary text on paper', inkSoft, paper],
+  ['Rev A body text on a card', ink, card],
+  ['Rev A secondary text on a card', inkSoft, card],
+  ['Rev A text on a major grid line', inkSoft, '#dcdcd8'],
+  ['index current sheet', ink, '#e9e4d6'],
+  ['index sheet', inkSoft, paper],
   ['primary button', '#ffffff', ink],
-  ['ruled paper line under text', ink, '#f0f0f0'],
+  ['render label', '#ffffff', ink],
+  ['Rev B heading on blueprint', '#eef4ff', '#12345e'],
+  ['Rev B secondary on blueprint', '#c3d4ea', '#12345e'],
+  ['Rev B card heading', '#ffffff', '#0e2a4e'],
+  ['Rev B card text', '#eef4ff', '#0e2a4e'],
+  ['Rev B card secondary', '#c3d4ea', '#0e2a4e'],
+  ['Rev B link and summary', '#9fd0ff', '#0e2a4e'],
+  ['Rev C body text on the darkest wash', ink, '#c4d0de'],
+  ['Rev C secondary text on the darkest wash', inkSoft, '#c4d0de'],
+  ['Rev C link on the darkest wash', '#1f4e79', '#c4d0de'],
+  ['Rev C link on paper', '#1f4e79', '#f7f2e7'],
+  ['Rev D body text on a panel', ink, '#fbf8f1'],
+  ['Rev D secondary text on a panel', inkSoft, '#fbf8f1'],
+  ['Rev D link on a panel', '#8a3412', '#fbf8f1'],
+  ['Rev D link on the form', '#8a3412', '#fffdf8'],
+  ['stats panel secondary', inkSoft, card],
   ['form field border (non-text, 3:1)', '#52525b', '#ffffff', 3],
 ];
-for (const [id, accent, tint] of chapters) {
-  pairs.push([`${id}: body text on tint`, ink, tint]);
-  pairs.push([`${id}: secondary text on tint`, inkSoft, tint]);
-  pairs.push([`${id}: accent text on tint`, accent, tint]);
-  pairs.push([`${id}: accent text on white card`, accent, '#ffffff']);
-}
-for (const stop of ['#1e3a8a', '#5b21b6', '#9d174d', '#9a3412']) {
-  pairs.push([`contact: white text on gradient ${stop}`, '#ffffff', stop]);
-}
 
 let failed = 0;
 for (const [name, fg, bg, min = 4.5] of pairs) {
