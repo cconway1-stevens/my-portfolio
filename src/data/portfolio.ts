@@ -416,4 +416,37 @@ export const currentRole = {
   summary: 'Software engineer at P17 Solutions, leading a team of about 15 since October 2026.',
   teamLeadSince: 'October 2026',
   teamSize: 15,
+  // Cameron's own description of the work. Public context comes from the sources below.
+  highlights: [
+    'Software engineer on POP, the Proxy Offload Program, a supplemental data feed to the FAA\'s System Wide Information Management (SWIM) network.',
+    'Promoted to team lead in October 2026. I now lead a team of about 15 people while still writing software.',
+    'Our data serves key stakeholders including ABACUS and CountOps, the FAA systems that count and validate air traffic.',
+  ],
+  // Public pages that explain the systems around POP.
+  resources: [
+    {
+      label: 'SWIM program overview',
+      source: 'FAA',
+      note: 'The "digital data-sharing backbone of NextGen".',
+      href: 'https://www.faa.gov/air_traffic/technology/swim/overview',
+    },
+    {
+      label: 'SWIM questions and answers',
+      source: 'FAA',
+      note: 'How SWIM lets producers publish once and users subscribe.',
+      href: 'https://www.faa.gov/air_traffic/technology/swim/questions_answers',
+    },
+    {
+      label: 'CountOps reports',
+      source: 'FAA Operations and Performance Data',
+      note: 'Hourly traffic counts for more than 2,000 towers and airports.',
+      href: 'https://aspmhelp.faa.gov/index/CountOps_Reports.html',
+    },
+    {
+      label: 'ABACUS update',
+      source: 'NATCA',
+      note: 'FAA software that collects, classifies and validates traffic count data.',
+      href: 'https://natca.org/2022/02/02/abacus-update-2/',
+    },
+  ],
 } as const;

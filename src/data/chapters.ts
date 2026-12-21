@@ -91,8 +91,20 @@ export const chapters: Chapter[] = [
     jobs: 'research',
   },
   {
-    id: 'builds',
+    id: 'now',
     number: '06',
+    label: 'Now',
+    title: 'Now: leading a team at P17',
+    years: '2026 to now',
+    intro:
+      'Software engineer and team lead at P17 Solutions, working on POP, a data feed for the FAA\'s SWIM network.',
+    stage: 4,
+    accent: '#0e7490',
+    tint: '#effbfd',
+  },
+  {
+    id: 'builds',
+    number: '07',
     label: 'Things I built',
     title: "Things I've built",
     intro: 'A few projects from along the way.',
@@ -102,7 +114,7 @@ export const chapters: Chapter[] = [
   },
   {
     id: 'toolbox',
-    number: '07',
+    number: '08',
     label: 'Toolbox',
     title: 'Toolbox',
     intro: 'The tools and skills I reach for.',
@@ -112,7 +124,7 @@ export const chapters: Chapter[] = [
   },
   {
     id: 'contact',
-    number: '08',
+    number: '09',
     label: 'Contact',
     title: "Let's build what's next",
     stage: 6,

@@ -527,6 +527,46 @@ p {
   margin-top: 0.4rem;
 }
 
+/* Now: the current role and the public pages behind it */
+.resources {
+  border: 1.5px dashed var(--accent);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  background: var(--tint);
+}
+.resources h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+.resources ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+.resources a {
+  font-weight: 600;
+  color: var(--accent);
+}
+.resources .source,
+.resources .note {
+  display: block;
+  font-size: 0.95rem;
+}
+.resources .source {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+@media (min-width: 56rem) {
+  #now .roles {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: start;
+  }
+}
+
 details summary {
   cursor: pointer;
   font-weight: 600;

@@ -203,7 +203,50 @@ const stats = [
     ))
   }
 
-  <!-- 06 Projects -->
+  <!-- 06 Now: the current role -->
+  <section
+    id="now"
+    class="chapter stage-4"
+    data-chapter
+    data-stage="4"
+    data-plane-color={planeColor('now')}
+    style={style('now')}
+    aria-labelledby="now-title"
+  >
+    <div class="inner">
+      <ChapterHeading chapter={byId['now']} />
+      <div class="roles">
+        <article class="role now-role reveal render" aria-labelledby="role-now">
+          <h3 id="role-now">{currentRole.title}</h3>
+          <p class="meta">
+            <strong>{currentRole.company}</strong><br />
+            Team lead since {currentRole.teamLeadSince}, {currentRole.teamSize} people
+          </p>
+          <ul>
+            {currentRole.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+        </article>
+        <aside class="resources reveal render" aria-labelledby="now-resources">
+          <h3 id="now-resources">Learn more about the systems</h3>
+          <ul>
+            {
+              currentRole.resources.map((r) => (
+                <li>
+                  <a href={r.href} rel="noopener">
+                    {r.label}
+                  </a>
+                  <span class="source">{r.source}</span>
+                  <span class="note">{r.note}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 Projects -->
   <section
     id="builds"
     class="chapter stage-4"

@@ -17,6 +17,7 @@ const chapters = [
   ['hands-on', '#1d4ed8', '#f5f8ff'],
   ['shipping', '#0f766e', '#effaf8'],
   ['research', '#6d28d9', '#f6f2ff'],
+  ['now', '#0e7490', '#effbfd'],
   ['builds', '#c2410c', '#fff6ef'],
   ['toolbox', '#be185d', '#fff1f7'],
 ];
