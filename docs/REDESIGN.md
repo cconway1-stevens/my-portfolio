@@ -274,10 +274,10 @@ These drafts come from research into how recruiters screen engineers in 2025 and
 > I'm a software engineer with a passion for solving tough problems and sparking innovation. I thrive on teamwork, collaborating with clients and dev squads to deliver top-notch results. ...
 
 #### intro.description1 (draft)
-> I'm a software engineer and team lead at P17 Solutions. I work on POP, the Proxy Offload Program, a supplemental data feed to the FAA's System Wide Information Management (SWIM) network, and I lead a team of about 15. Before P17 I worked with clients on software projects at F&S Digital, built an interface for a NASA Earth Science Technology Office testbed, did DoD-funded research at Stevens Institute of Technology, and taught engineering and STEM labs.
+> I'm a Task Lead at P17 Solutions. I work on POP, the Proxy Offload Program, a supplemental data feed to the FAA's System Wide Information Management (SWIM) network, and I lead a team of about 15. Before P17 I worked with clients on software projects at F&S Digital, built an interface for a NASA Earth Science Technology Office testbed, did DoD-funded research at Stevens Institute of Technology, and taught engineering and STEM labs.
 
 Shorter alternative (if the hero needs two lines):
-> Software engineer and team lead at P17 Solutions, leading a team of about 15 on an FAA data feed that supplements SWIM. Earlier: client software at F&S Digital, a NASA testbed interface, and DoD-funded research at Stevens.
+> Task Lead at P17 Solutions, leading a team of about 15 on an FAA data feed that supplements SWIM. Earlier: client software at F&S Digital, a NASA testbed interface, and DoD-funded research at Stevens.
 
 #### intro.description2 (current)
 > Thanks for stopping by my little corner of the internet. Dive in, explore my work, and let's make something awesome together. ... Hit that button and let's brew up some great ideas!
@@ -291,19 +291,20 @@ Shorter alternative (if the hero needs two lines):
 
 ### 9.3. Roles (newest first)
 
-#### Software Engineer and Team Lead · P17 Solutions · October 2024 to present
+#### Task Lead · P17 Solutions · October 2024 to present
 **Summary:** Lead the team that owns POP end to end, a supplemental data feed to the FAA's SWIM network, from engineering and nationwide sustainment to support, documentation and budget.
 
-- Lead a team of about 15 that owns POP (Proxy Offload Program), a supplemental data feed to the FAA's System Wide Information Management (SWIM) network. Joined as a software engineer in October 2024 and was promoted to team lead in 2025.
+- Lead a team of about 15 that owns POP (Proxy Offload Program), a supplemental data feed to the FAA's System Wide Information Management (SWIM) network. Joined as a software engineer in October 2024, promoted to team lead in 2025 and to Task Lead in October 2026.
 - Virtualized the POP system [from what to what, e.g. physical servers to VMs; platform].
-- Sustain the POP hardware fleet at 144 sites nationwide, including Alaska, and rolled out new hardware across them.
+- Sustain the POP hardware fleet at over 150 sites nationwide, including Alaska, and rolled out new hardware across them.
 - Run tier one and tier two engineering support for POP, including the support hotline and regular sustainment calls with the FAA [who joins the calls].
 - Own documentation, technical analysis and budget control for the program.
+- As Task Lead, manage the task order and the team, from budget and staffing through technical delivery, on top of the engineering and support work.
 - Support the FAA stakeholders who depend on POP data, including ABACUS and CountOps, the FAA's air traffic count systems.
 - [result: one concrete outcome you can stand behind, e.g. what the virtualization changed, uptime, how fast tickets close, a budget kept]
 
 **Questions for Cameron**
-- What is your official title? (Start date answered: October 2024, team lead since 2025.)
+- (Answered: joined October 2024, team lead 2025, Task Lead since October 2026.)
 - What do you and the team build or operate day to day? (Answered: virtualization, nationwide hardware sustainment, tier 1 and 2 support and hotline, sustainment calls, documentation, analysis and budget.) Which languages, platforms and virtualization tools?
 - How is the team of about 15 made up (developers, testers, analysts), and is it engineers reporting to you or a project team you coordinate?
 - One or two results you can stand behind: uptime, latency, data volume, defects fixed, a delivery milestone, a practice you introduced as lead.

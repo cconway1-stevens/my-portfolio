@@ -406,21 +406,23 @@ export const skills: SkillGroup[] = [
 ];
 
 /**
- * Current role, in Cameron's own words (December 2026). He started at P17 in
- * October 2024 and was promoted to team lead in 2025 (month not given). What
- * the team builds is still to come from him, so nothing here goes beyond that.
+ * Current role, in Cameron's own words (December 2026). He joined P17 in
+ * October 2024, was promoted to team lead in 2025 (month not given) and became
+ * Task Lead in October 2026, keeping his earlier duties.
  */
 export const currentRole = {
-  title: 'Software Engineer and Team Lead',
+  title: 'Task Lead',
   company: 'P17 Solutions',
-  summary: 'Software engineer at P17 Solutions since October 2024, leading a team of about 15 since 2025.',
+  summary: 'Task Lead at P17 Solutions since October 2026, leading a team of about 15. Joined as a software engineer in October 2024.',
   startedAt: 'October 2024',
   teamLeadSince: '2025',
+  taskLeadSince: 'October 2026',
   teamSize: 15,
   // Cameron's own description of the work. Public context comes from the sources below.
   highlights: [
     'Software engineer on POP, the Proxy Offload Program, a supplemental data feed to the FAA\'s System Wide Information Management (SWIM) network.',
-    'Joined P17 in October 2024 and was promoted to team lead in 2025. I now lead a team of about 15 people while still writing software.',
+    'Joined P17 as a software engineer in October 2024, was promoted to team lead in 2025 and became Task Lead in October 2026.',
+    'As Task Lead I manage the task order and the team of about 15, from budget and staffing through technical delivery, while keeping my engineering duties.',
     'Our data serves key stakeholders including ABACUS and CountOps, the FAA systems that count and validate air traffic.',
   ],
   // Public pages that explain the systems around POP.
