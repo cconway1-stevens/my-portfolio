@@ -368,9 +368,28 @@ if (getMotion() === 'on' && counterObserver) {
   });
 }
 
+/* Sketch to final cut: each project image "renders" once most of it is on screen */
+const medias = Array.from(document.querySelectorAll<HTMLElement>('.project .media'));
+const renderObserver: IntersectionObserver | null =
+  'IntersectionObserver' in window
+    ? new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            renderObserver?.unobserve(e.target);
+            e.target.classList.add('rendered');
+          }
+        },
+        { threshold: 0.55 },
+      )
+    : null;
+if (renderObserver) medias.forEach((m) => renderObserver.observe(m));
+else medias.forEach((m) => m.classList.add('rendered'));
+
 function showAllFinished() {
   counters.forEach((el) => (el.textContent = el.dataset.count ?? el.textContent));
   bloomable.forEach((s) => s.classList.add('bloomed'));
+  medias.forEach((m) => m.classList.add('rendered'));
 }
 
 /* ---------------- Wiring ---------------- */
