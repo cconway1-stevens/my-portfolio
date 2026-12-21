@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Phone layout check (temporary)</title>
+<style>body{margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start}iframe{border:0;background:#fff}</style>
+</head><body>
+<iframe id="a" width="375" height="812" title="375 wide"></iframe>
+<iframe id="b" width="430" height="932" title="430 wide"></iframe>
+<script>
+const q=new URLSearchParams(location.search);const at=q.get('at');const page=q.get('page')||'/';
+for(const id of ['a','b'])document.getElementById(id).src=page+(at?'#'+at:'');
+</script>
+</body></html>

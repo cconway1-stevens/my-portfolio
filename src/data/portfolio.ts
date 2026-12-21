@@ -29,7 +29,7 @@ export interface SkillGroup {
 
 export const intro = {
   "greeting": "Hi, I'm Cameron",
-  "description1": "I'm a Task Lead at P17 Solutions, where I lead a team of about 15 on POP, a supplemental data feed to the FAA's System Wide Information Management (SWIM) network. Before P17 I delivered client software at F&S Digital, built an interface for a NASA Earth Science Technology Office testbed, did DoD-funded research at Stevens Institute of Technology, and taught engineering and STEM labs.",
+  "description1": "I'm a Task Lead at P17 Solutions, where I lead a team of about 15 on POP, a supplemental data feed to the FAA's System Wide Information Management (SWIM) network. Before P17 I delivered client software at F&S Digital, helped design an interface for NASA's NOS Testbed at the Collective Design Lab, did DoD-funded research at Stevens Institute of Technology, and taught engineering and STEM labs.",
   "description2": "Email is the fastest way to reach me. You can also book a time on my calendar, or find me on LinkedIn and GitHub."
 } as const;
 
@@ -314,15 +314,6 @@ export const caseNotes = {
       ['What we did', 'Virtualized the system, rolled out and sustain new hardware, and run tier one and tier two support with a hotline and sustainment calls.'],
       ['My part', 'Task Lead: the task order, staffing and budget through technical delivery, plus my own engineering work.'],
       ['Left out', 'Architecture and site details, for security.'],
-    ],
-  },
-  nasa: {
-    title: 'Case note: the NOS Testbed interface',
-    rows: [
-      ['What it is', "A graphical interface for the NOS Testbed at NASA's Earth Science Technology Office."],
-      ['Timeline', 'Built in one month in summer 2023.'],
-      ['How', 'User testing, revisions from the feedback, then technical documentation and a user manual.'],
-      ['Result', 'Presented to stakeholders at NASA Headquarters.'],
     ],
   },
 } as const;

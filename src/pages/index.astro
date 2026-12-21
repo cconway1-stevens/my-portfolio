@@ -74,7 +74,7 @@ const bootLines: [string, string][] = [
             <a class="button" href={links.resumePdf}>Résumé <span class="visually-hidden">(PDF)</span></a>
           </div>
           <p class="hero-story">
-            Follow a Raspberry Pi mount from pencil sketch to first boot.
+            Follow a Raspberry Pi mount from pencil sketch to first boot.{' '}
             <a href="#short-version">Start the story</a>.
           </p>
         </div>
@@ -146,14 +146,6 @@ const bootLines: [string, string][] = [
               .map((job) => (
                 <Role job={job} />
               ))}
-            {c.id === 'research' && (
-          <aside class="case-note panel reveal" aria-labelledby="case-nasa">
-            <h3 id="case-nasa">{caseNotes.nasa.title}</h3>
-            <dl>
-              {caseNotes.nasa.rows.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
-            </dl>
-          </aside>
-            )}
           </div>
         </div>
       </section>
