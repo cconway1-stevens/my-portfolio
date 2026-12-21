@@ -10,6 +10,7 @@ import { chapters } from '../data/chapters';
 import { currentRole, intro, jobs, links, projects, skills } from '../data/portfolio';
 import { formEndpoint, formMode } from '../data/hosting';
 
+const sceneWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const byId = Object.fromEntries(chapters.map((c) => [c.id, c]));
 const style = (id: string) => `--accent: ${byId[id].accent}; --tint: ${byId[id].tint};`;
 const planeColor = (id: string) => (byId[id].stage === 0 ? '#ffffff' : byId[id].accent);
@@ -90,7 +91,7 @@ const stats = [
     <div class="spotlight-fallback" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
     <div class="inner">
-      <p class="now-showing"><span class="rec" aria-hidden="true"></span>Now showing: a story in eight scenes</p>
+      <p class="now-showing"><span class="rec" aria-hidden="true"></span>Now showing: a story in {sceneWords[chapters.length - 1] ?? chapters.length - 1} scenes</p>
       <h1 id="start-title">
         <span class="visually-hidden">Cameron Conway</span>
         <span aria-hidden="true">
@@ -350,7 +351,7 @@ const stats = [
     </div>
   </section>
 
-  <!-- 08 Contact: where the plane lands -->
+  <!-- 09 Contact: where the plane lands -->
   <section
     id="contact"
     class="chapter contact"
@@ -360,9 +361,9 @@ const stats = [
     aria-labelledby="contact-title"
   >
     <div class="inner">
-      <span class="ghost-num" aria-hidden="true">08</span>
+      <span class="ghost-num" aria-hidden="true">{byId['contact'].number}</span>
       <div data-landed-plane class="landed-wrap"><Plane class="landed-plane" /></div>
-      <div class="chapter-kicker"><span class="num" aria-hidden="true"><span class="scene-word">Final scene</span> 08</span></div>
+      <div class="chapter-kicker"><span class="num" aria-hidden="true"><span class="scene-word">Final scene</span> {byId['contact'].number}</span></div>
       <h2 id="contact-title">{byId['contact'].title}</h2>
       <p class="lede">{intro.description2}</p>
 
