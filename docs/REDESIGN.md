@@ -65,3 +65,24 @@ Recommendation: A, keeping B's performance rules (images under 300 KB, Lighthous
 - What should the site lead with today (current role and focus)?
 - Which projects to feature, and should any newer repos be added?
 - Deploy target: keep Netlify, or move to GitHub Pages / Vercel?
+
+## 5. Built: direction A (story first)
+
+Cameron picked direction A with a paper plane concept: a plain white page with black type, a paper plane that drifts in and leads the scroll, chapters that move from black and white to full colour, the plane landing on a full-colour Contact section, and a pinned chapter index for skimmers. Requirements added: ADA compliance (WCAG 2.1 AA) and a privacy page.
+
+What changed from the old site
+- Create React App replaced by Astro 7: static HTML, about 2 KB of JavaScript for the story.
+- Built output went from a 36 MB `public/` folder to about 0.7 MB in `dist/`, with project images served as WebP.
+- Project titles and descriptions are always visible (no hover-only content).
+- Experience is told oldest to newest in four chapters; each role shows two highlights with the rest behind a "more" disclosure. No content was removed.
+- New pages: Privacy, Accessibility, 404 and a form thank-you page.
+- SEO: canonical URLs, Open Graph image, JSON-LD Person data, sitemap and robots.txt.
+- Removed: Google Analytics, the Calendly script (now a plain link), the embedded Google Map and old campus address, Lorem ipsum testimonials, the unused `temp` components.
+
+Still open
+- Nothing in the content is newer than mid-2024. The final full-colour chapter should hold current work.
+- F&S Digital and Ocean Heights Auto & Tire show "Present"; an older entry in the data said F&S ended January 2024.
+- The STEM Mathematics Tutor bullets describe peer counselling, not tutoring.
+- DocuTransform links to the `chat-helper` repo; there is also a `DocuTransform` repo.
+- The privacy page says messages are kept only as long as needed; confirm that matches how you handle them.
+- `site` in `astro.config.mjs` and `public/robots.txt` point at the Netlify URL; change them if you use a custom domain.

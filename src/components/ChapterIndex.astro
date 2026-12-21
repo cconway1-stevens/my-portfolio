@@ -1,0 +1,23 @@
+---
+import { chapters } from '../data/chapters';
+---
+
+<nav class="chapter-index" aria-label="Chapters">
+  <ol>
+    {
+      chapters.map((c) => (
+        <li>
+          <a
+            href={`#${c.id}`}
+            data-index-link={c.id}
+            style={`--chapter-color: ${c.id === 'contact' ? 'conic-gradient(#1d4ed8, #0f766e, #6d28d9, #be185d, #c2410c, #1d4ed8)' : c.stage === 0 ? '#111111' : c.accent}`}
+          >
+            <span class="dot" aria-hidden="true" />
+            <span class="num" aria-hidden="true">{c.number}</span>
+            <span>{c.label}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

@@ -1,0 +1,284 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import ChapterIndex from '../components/ChapterIndex.astro';
+import ChapterHeading from '../components/ChapterHeading.astro';
+import Plane from '../components/Plane.astro';
+import Role from '../components/Role.astro';
+import { chapters } from '../data/chapters';
+import { intro, jobs, links, projects, skills } from '../data/portfolio';
+
+const byId = Object.fromEntries(chapters.map((c) => [c.id, c]));
+const style = (id: string) => `--accent: ${byId[id].accent}; --tint: ${byId[id].tint};`;
+const planeColor = (id: string) => (byId[id].stage === 0 ? '#ffffff' : byId[id].accent);
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.png', {
+  eager: true,
+});
+const imageFor = (name: string) => images[`../assets/projects/${name}.png`].default;
+
+const storyChapters = chapters.filter((c) => c.jobs);
+const recentRoles = [...jobs].sort((a, b) => b.startDate.localeCompare(a.startDate)).slice(0, 3);
+
+const featuredSkillNames = [
+  'Software Development',
+  'Data Analysis and Machine Learning',
+  'Front-end Development',
+  'UI/UX Design',
+];
+const featuredSkills = featuredSkillNames
+  .map((n) => skills.find((s) => s.name === n))
+  .filter((s): s is (typeof skills)[number] => Boolean(s));
+const otherSkills = skills.filter((s) => !featuredSkillNames.includes(s.name));
+---
+
+<Base withIndex>
+  <Fragment slot="before-main">
+    <ChapterIndex />
+    <div class="plane" data-plane aria-hidden="true"><Plane /></div>
+  </Fragment>
+
+  <!-- 00 Start -->
+  <section
+    id="start"
+    class="chapter hero stage-0"
+    data-chapter
+    data-stage="0"
+    data-plane-color={planeColor('start')}
+    style={style('start')}
+    aria-labelledby="start-title"
+  >
+    <div class="inner">
+      <h1 id="start-title"><span class="word">Cameron</span> <span class="word">Conway</span></h1>
+      <p class="tagline">
+        Software engineer. Researcher. Teacher. A story told from black and white to full color.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="#short-version">Read the short version</a>
+        <a class="button" href="#first-lessons">Start the story</a>
+      </div>
+      <p class="scroll-cue">Scroll through the story, or jump to any chapter from the index.</p>
+    </div>
+  </section>
+
+  <!-- 01 The short version -->
+  <section
+    id="short-version"
+    class="chapter stage-0"
+    data-chapter
+    data-stage="0"
+    data-plane-color={planeColor('short-version')}
+    style={style('short-version')}
+    aria-labelledby="short-version-title"
+  >
+    <div class="inner">
+      <ChapterHeading chapter={byId['short-version']} />
+      <p class="lede">{intro.description1}</p>
+      <dl class="facts">
+        <div>
+          <dt>Recent roles</dt>
+          <dd>
+            <ul>
+              {recentRoles.map((j) => <li>{j.title}, {j.company}</li>)}
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>Strengths</dt>
+          <dd>Software development, UI/UX design, research, project management and teaching.</dd>
+        </div>
+        <div>
+          <dt>Get in touch</dt>
+          <dd>
+            <ul>
+              <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
+              <li><a href={links.linkedin}>LinkedIn</a></li>
+              <li><a href={links.resumePdf}>Resume (PDF)</a></li>
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 02 to 05 Experience, oldest first -->
+  {
+    storyChapters.map((c) => (
+      <section
+        id={c.id}
+        class={`chapter stage-${c.stage}`}
+        data-chapter
+        data-stage={c.stage}
+        data-plane-color={planeColor(c.id)}
+        style={style(c.id)}
+        aria-labelledby={`${c.id}-title`}
+      >
+        <div class="inner">
+          <ChapterHeading chapter={c} />
+          <div class="roles">
+            {jobs
+              .filter((j) => j.chapter === c.jobs)
+              .map((job) => (
+                <Role job={job} />
+              ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <!-- 06 Projects -->
+  <section
+    id="builds"
+    class="chapter stage-4"
+    data-chapter
+    data-stage="4"
+    data-plane-color={planeColor('builds')}
+    style={style('builds')}
+    aria-labelledby="builds-title"
+  >
+    <div class="inner">
+      <ChapterHeading chapter={byId['builds']} />
+      <ul class="projects">
+        {
+          projects.map((p) => (
+            <li class="reveal">
+              <article class="project" aria-labelledby={`project-${p.image}`}>
+                <div class="media">
+                  <Image
+                    src={imageFor(p.image)}
+                    alt={p.alt}
+                    widths={[480, 800, 1200]}
+                    sizes="(min-width: 64rem) 30rem, 100vw"
+                    format="webp"
+                    quality={72}
+                    loading="lazy"
+                  />
+                </div>
+                <div class="body">
+                  <span class="tag">{p.subtitle}</span>
+                  <h3 id={`project-${p.image}`}>{p.title}</h3>
+                  <p>{p.description}</p>
+                  <a class="more" href={p.link}>
+                    View {p.title}
+                  </a>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 07 Skills -->
+  <section
+    id="toolbox"
+    class="chapter stage-5"
+    data-chapter
+    data-stage="5"
+    data-plane-color={planeColor('toolbox')}
+    style={style('toolbox')}
+    aria-labelledby="toolbox-title"
+  >
+    <div class="inner">
+      <ChapterHeading chapter={byId['toolbox']} />
+      <div class="skill-groups">
+        {
+          featuredSkills.map((g) => (
+            <div class="skill-group reveal">
+              <h3>{g.name}</h3>
+              <ul class="chips">
+                {g.tags.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <details class="more-skills">
+        <summary>{otherSkills.length} more skill areas</summary>
+        <div class="skill-groups">
+          {
+            otherSkills.map((g) => (
+              <div class="skill-group">
+                <h3>{g.name}</h3>
+                <ul class="chips">
+                  {g.tags.map((t) => (
+                    <li>{t}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 08 Contact: where the plane lands -->
+  <section
+    id="contact"
+    class="chapter contact"
+    data-chapter
+    data-stage="6"
+    data-plane-color="#fde68a"
+    aria-labelledby="contact-title"
+  >
+    <div class="inner">
+      <Plane class="landed-plane" />
+      <div class="chapter-kicker"><span class="num" aria-hidden="true">08</span></div>
+      <h2 id="contact-title">{byId['contact'].title}</h2>
+      <p class="lede">{intro.description2}</p>
+
+      <div class="contact-grid">
+        <div>
+          <ul class="contact-links">
+            <li><a href={`mailto:${links.email}`}>Email {links.email}</a></li>
+            <li><a href={links.calendly}>Book a meeting on Calendly</a></li>
+            <li><a href={links.linkedin}>Connect on LinkedIn</a></li>
+            <li><a href={links.github}>See my code on GitHub</a></li>
+            <li><a href={links.resumePdf}>Download my resume (PDF)</a></li>
+          </ul>
+        </div>
+
+        <form
+          class="contact-form"
+          name="contact"
+          method="POST"
+          action="/thanks/"
+          data-netlify="true"
+          netlify-honeypot="company"
+        >
+          <h3>Send a message</h3>
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hp">
+            <label>Leave this field empty <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <p class="form-note">
+            I only use these details to reply to you. See the <a href="/privacy/">privacy page</a>.
+          </p>
+          <button class="button primary" type="submit">Send message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/story';
+</script>

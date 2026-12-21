@@ -1,0 +1,46 @@
+---
+import type { Job } from '../data/portfolio';
+
+interface Props {
+  job: Job;
+}
+const { job } = Astro.props;
+
+const fmt = (iso: string) =>
+  new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
+const start = fmt(job.startDate);
+const end = job.endDate ? fmt(job.endDate) : 'Present';
+const shown = job.responsibilities.slice(0, 2);
+const rest = job.responsibilities.slice(2);
+const id = `role-${job.title}-${job.company}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+
+<article class="role reveal" aria-labelledby={id}>
+  <h3 id={id}>{job.title}</h3>
+  <p class="meta">
+    <strong>{job.company}</strong>, {job.location}<br />
+    <time datetime={job.startDate.slice(0, 7)}>{start}</time> to{' '}
+    {job.endDate ? <time datetime={job.endDate.slice(0, 7)}>{end}</time> : end}
+  </p>
+  <ul>
+    {shown.map((r) => <li>{r}</li>)}
+  </ul>
+  {
+    rest.length > 0 && (
+      <details>
+        <summary>
+          {rest.length} more {rest.length === 1 ? 'highlight' : 'highlights'}
+          <span class="visually-hidden"> from {job.title}</span>
+        </summary>
+        <ul>
+          {rest.map((r) => <li>{r}</li>)}
+        </ul>
+      </details>
+    )
+  }
+</article>

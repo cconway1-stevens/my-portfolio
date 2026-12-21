@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { links } from '../data/portfolio';
+const updated = 'December 21, 2026';
+---
+
+<Base
+  title="Accessibility | Cameron Conway"
+  description="How this site is built to work for everyone, and how to report a problem."
+>
+  <article class="prose">
+    <h1>Accessibility</h1>
+    <p class="updated">Last updated {updated}</p>
+
+    <p>
+      This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA, the standard
+      commonly used for ADA compliance on the web.
+    </p>
+
+    <h2>What is built in</h2>
+    <ul>
+      <li>A "Skip to main content" link and clear page landmarks: header, navigation, main content and footer.</li>
+      <li>Every page works with a keyboard alone, with a visible focus outline on every link, button and field.</li>
+      <li>
+        Text meets the AA contrast ratio of at least 4.5 to 1 at every stage of the color story, from the black and
+        white chapters to the full-color contact section.
+      </li>
+      <li>
+        The paper plane and the fade-in effects are decoration only. Screen readers skip them, and the full story is
+        on the page as plain text in reading order.
+      </li>
+      <li>
+        Animations follow your system's reduced motion setting. The "Motion" button in the header turns them
+        off or on at any time, and the site remembers your choice.
+      </li>
+      <li>Images that carry meaning have text alternatives.</li>
+      <li>The contact form has visible labels, marks required fields and uses your browser's built-in error messages.</li>
+      <li>The layout adapts to small screens and to enlarged text without hiding content.</li>
+    </ul>
+
+    <h2>Known limits</h2>
+    <ul>
+      <li>
+        The resume is a PDF. If it does not work with your assistive technology, email me and I will send the same
+        content in another format.
+      </li>
+      <li>Links to other sites, such as LinkedIn and Calendly, are outside my control.</li>
+    </ul>
+
+    <h2>Report a problem</h2>
+    <p>
+      If anything on this site is hard to use, please email
+      <a href={`mailto:${links.email}`}>{links.email}</a> with the page and what happened.
+    </p>
+  </article>
+</Base>

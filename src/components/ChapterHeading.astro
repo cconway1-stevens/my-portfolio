@@ -1,0 +1,14 @@
+---
+import type { Chapter } from '../data/chapters';
+interface Props {
+  chapter: Chapter;
+}
+const { chapter } = Astro.props;
+---
+
+<div class="chapter-kicker">
+  <span class="num" aria-hidden="true">{chapter.number}</span>
+  {chapter.years && <span>{chapter.years}</span>}
+</div>
+<h2 id={`${chapter.id}-title`}>{chapter.title}</h2>
+{chapter.intro && <p class="lede">{chapter.intro}</p>}
