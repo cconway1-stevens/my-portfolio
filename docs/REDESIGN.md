@@ -122,3 +122,50 @@ three.js is about 170 KB of JavaScript before any scene code, which is roughly t
 - [W3C: Understanding SC 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions.html)
 - [web.dev: Web Vitals](https://web.dev/articles/vitals)
 - [W3C: Understanding SC 1.4.8 Visual Presentation](https://www.w3.org/WAI/WCAG21/Understanding/visual-presentation.html)
+
+## 7. Round three: removing the "AI slop" look (plan, not built yet)
+
+Cameron felt the demo reads as generic AI output. Design writing from 2026 lists the
+same tells again and again: default fonts, purple gradients, centred hero plus three
+cards, identical fade-ups, count-up stats, hover-lift cards, pulsing dots, all-caps
+mono labels, decorative 01/02/03 numbering, big-number stat rows and filler copy.
+
+### Tells the demo has today
+1. Decorative numbering everywhere: "SCENE 06" mono-caps labels, giant outlined ghost
+   numbers and a 00 to 09 film strip.
+2. An effects pile with no story reason: count-up stats, the same fade-up on every
+   block, tilt-and-lift cards, confetti, a pulsing "rec" dot and an fps/KB chip.
+3. A big-number stat row ("82 tools in the toolbox").
+4. No chosen typeface (system fonts) and a rainbow of chapter accents ending in a
+   purple gradient finale.
+5. One identical white rounded card for every role, about 13 times in a row.
+6. Copy that sounds generated: "top-notch results", "brew up some great ideas",
+   percentages with no source.
+
+### What to change first
+1. Keep one signature (the paper plane) and cut the other tricks.
+2. Choose real type: one display face and one text face, self-hosted, avoiding Inter
+   and the "tasteful default" list (Space Grotesk, Geist, Instrument Serif, Fraunces).
+3. One palette grounded in his own world, not a rainbow.
+4. Vary the layout by chapter instead of repeating one card.
+5. Rewrite the copy in his own voice, with real artifacts (screenshots, a diagram,
+   a photo) as proof instead of effects.
+
+### Directions to choose from
+- **A. Flight plan:** the plane flies over an aeronautical-chart style map; each role is
+  a flight progress strip, like the ones air traffic control uses; palette from
+  sectional charts. Grounded in his FAA data work.
+- **B. Real sketchbook:** his own drawings or photos of paper, grid paper, pencil margin
+  notes, ink only where work shipped.
+- **C. Quiet cinema:** black and white film, one accent, fewer and bigger scenes.
+
+Keeps: Astro, WCAG 2.1 AA, privacy page, accessibility statement, reduced motion, the
+fast chapter index (as plain names, not numbers).
+
+### Sources
+- https://www.925studios.co/blog/ai-slop-design-tells
+- https://lucadidomenico.studio/en/blog/ai-generated-ui-6-signs-ai-slop
+- https://github.com/funboy322/avoid-ai-design
+- https://www.joshuasnoddy.com/blog/why-ai-websites-look-the-same/
+- References that avoid the tells: https://www.joshwcomeau.com/, https://rauno.me/,
+  https://pudding.cool/, https://bruno-simon.com/
