@@ -387,7 +387,7 @@ Shorter alternative (if the hero needs two lines):
 
 ---
 
-#### Junior Software Engineer · F&S Digital · May 2022 to [end date]
+#### Junior Software Engineer · F&S Digital · May 2022 to Oct 2024
 **Summary:** Junior software engineer working directly with clients on requirements, planning and delivery.
 
 - Led a team of 5 developers on client projects, meeting requirements ahead of deadline and under budget [confirm, and name one project; the current 20% productivity figure needs a source or should go].
@@ -404,7 +404,7 @@ Shorter alternative (if the hero needs two lines):
 
 ---
 
-#### Technical Support and Media Relations Specialist · Ocean Heights Auto and Tire · Sep 2021 to [end date]
+#### Technical Support and Media Relations Specialist · Ocean Heights Auto and Tire · Sep 2021 to Oct 2024
 **Summary:** Handled customer technical support and ran the social media and web channels for an auto and tire shop.
 
 - Answered customer technical questions about automotive products and services.
@@ -493,8 +493,8 @@ If it was math tutoring: [subjects, grade levels, number of students, and one ou
 
 1. At P17: official title, start date, what you and the team build day to day (languages, platforms), and one result you can stand behind.
 2. Do you hold a clearance or public trust you are willing to list? Is there anything about POP you must not say publicly?
-3. F&S Digital: end date, what you built and with which technology, and which named clients you can publicly claim.
-4. Ocean Heights Auto and Tire: still current? Keep, shorten to one line, or drop?
+3. F&S Digital (ended Oct 2024, answered): what you built and with which technology, and which named clients you can publicly claim.
+4. Ocean Heights Auto and Tire (ended Oct 2024, answered): keep, shorten to one line, or drop?
 5. NASA and DoD roles: was Stevens the employer of record?
 6. DoD research: full journal citation, your author position, the conferences, and whether the 15% figure is your own measured result.
 7. Resident Assistant: what you actually did and for how many residents; where the STEM PUSH bullets belong.

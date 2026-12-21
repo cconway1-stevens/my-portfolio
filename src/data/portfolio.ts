@@ -110,7 +110,7 @@ export const jobs: Job[] = [
     "company": "Ocean Heights Auto and Tire",
     "location": "Egg Harbor, New Jersey, United States",
     "startDate": "2021-09-01",
-    "endDate": null,
+    "endDate": "2024-10-01",
     "responsibilities": [
       "Provide excellent customer support: Ensuring that customers receive timely and effective technical assistance and support, addressing their queries and concerns related to automotive products and services.",
       "Enhance customer satisfaction: Striving to exceed customer expectations by delivering high-quality technical support and media communications, resulting in increased customer satisfaction and loyalty.",
@@ -125,7 +125,7 @@ export const jobs: Job[] = [
     "company": "F&S Digital",
     "location": "New Jersey, United States",
     "startDate": "2022-05-01",
-    "endDate": null,
+    "endDate": "2024-10-01",
     "responsibilities": [
       "Conducted over 50 in-depth customer interviews with clients from industry leaders like Netflix, Amazon, and Dell, resulting in a 30% increase in the accuracy of software requirements documentation.",
       "Strategically planned and executed 10+ software development projects for prominent companies such as State Farm, Electronic Arts, and StubHub, delivering solutions that improved user satisfaction scores by 25%.",
