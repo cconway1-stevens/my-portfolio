@@ -292,16 +292,19 @@ Shorter alternative (if the hero needs two lines):
 ### 9.3. Roles (newest first)
 
 #### Software Engineer and Team Lead · P17 Solutions · October 2024 to present
-**Summary:** Software engineer and team lead on POP, a supplemental data feed to the FAA's SWIM network.
+**Summary:** Lead the team that owns POP end to end, a supplemental data feed to the FAA's SWIM network, from engineering and nationwide sustainment to support, documentation and budget.
 
-- Lead a team of about 15 on POP (Proxy Offload Program), a supplemental data feed to the FAA's System Wide Information Management (SWIM) network. Joined as a software engineer in October 2024 and was promoted to team lead in 2025.
-- Write software for POP while leading the team [what you build: e.g. which services, parsers, message handling, tests; languages and platforms].
-- Support the FAA stakeholders who depend on POP data, including ABACUS and CountOps, the FAA's air traffic count systems [what you do for them: requirements, data quality checks, release coordination?].
-- [result: one concrete outcome since you started, e.g. a release shipped, a defect class removed, a process the team adopted, and how you know]
+- Lead a team of about 15 that owns POP (Proxy Offload Program), a supplemental data feed to the FAA's System Wide Information Management (SWIM) network. Joined as a software engineer in October 2024 and was promoted to team lead in 2025.
+- Virtualized the POP system [from what to what, e.g. physical servers to VMs; platform].
+- Sustain the POP hardware fleet at sites across the country, including the rollout of new hardware [number of sites or units, if you can share it].
+- Run tier one and tier two engineering support for POP, including the support hotline and regular sustainment calls with the FAA [who joins the calls].
+- Own documentation, technical analysis and budget control for the program.
+- Support the FAA stakeholders who depend on POP data, including ABACUS and CountOps, the FAA's air traffic count systems.
+- [result: one concrete outcome you can stand behind, e.g. what the virtualization changed, uptime, how fast tickets close, a budget kept]
 
 **Questions for Cameron**
 - What is your official title? (Start date answered: October 2024, team lead since 2025.)
-- What do you and the team build or operate day to day? Which languages, frameworks, cloud or on-prem platforms, and message formats?
+- What do you and the team build or operate day to day? (Answered: virtualization, nationwide hardware sustainment, tier 1 and 2 support and hotline, sustainment calls, documentation, analysis and budget.) Which languages, platforms and virtualization tools?
 - How is the team of about 15 made up (developers, testers, analysts), and is it engineers reporting to you or a project team you coordinate?
 - One or two results you can stand behind: uptime, latency, data volume, defects fixed, a delivery milestone, a practice you introduced as lead.
 - Is there anything about POP, ABACUS or CountOps you are not allowed to say publicly? (Check with P17 before publishing.)
