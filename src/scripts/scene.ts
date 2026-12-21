@@ -327,6 +327,10 @@ const stressFrag = /* glsl */ `
     return clamp(vec3(1.5 - abs(4.0 * t - 3.0), 1.5 - abs(4.0 * t - 2.0), 1.5 - abs(4.0 * t - 1.0)), 0.0, 1.0);
   }
 
+  float sq(float x) {
+    return x * x;
+  }
+
   float hole(vec2 p, vec2 c) {
     vec2 d = p - c;
     return exp(-dot(d, d) / 0.3);
@@ -335,11 +339,11 @@ const stressFrag = /* glsl */ `
   void main() {
     vec3 p = vPos;
     // Bending is worst where the plate meets the wall...
-    float joint = exp(-pow((p.y - ${BASE_T.toFixed(2)}) / 0.8, 2.0)) * exp(-pow((p.z - ${WALL_Z1.toFixed(2)}) / 1.0, 2.0));
+    float joint = exp(-sq((p.y - ${BASE_T.toFixed(2)}) / 0.8)) * exp(-sq(p.z - ${WALL_Z1.toFixed(2)}));
     // ...and eased where the gussets brace it.
-    joint *= 1.0 - 0.5 * exp(-pow((abs(p.x) - 4.55) / 0.7, 2.0));
+    joint *= 1.0 - 0.5 * exp(-sq((abs(p.x) - 4.55) / 0.7));
     // The wall carries the load down to its screws.
-    float wall = step(p.z, ${(WALL_Z1 + 0.05).toFixed(2)}) * smoothstep(${WALL_H.toFixed(1)}, 0.4, p.y) * 0.45;
+    float wall = step(p.z, ${(WALL_Z1 + 0.05).toFixed(2)}) * (1.0 - smoothstep(0.4, ${WALL_H.toFixed(1)}, p.y)) * 0.45;
     // The board's weight lands on the standoffs.
     float holes = hole(p.xz, vec2(-3.9, -2.45)) + hole(p.xz, vec2(1.9, -2.45))
                 + hole(p.xz, vec2(-3.9, 2.45)) + hole(p.xz, vec2(1.9, 2.45));
@@ -403,7 +407,7 @@ export function startScene(): void {
   scene.add(hemi, key, rim, nozzleLight, ledLight);
 
   /* Floor: a CAD grid, a print bed and a pool of light */
-  const grid = new GridHelper(40, 40, 0x2f7fc4, 0x173456);
+  const grid = new GridHelper(90, 90, 0x2f7fc4, 0x173456);
   const gridMats = (Array.isArray(grid.material) ? grid.material : [grid.material]) as Material[];
   gridMats.forEach((m) => {
     m.transparent = true;
@@ -568,7 +572,7 @@ export function startScene(): void {
     shiftX: 0,
     shiftY: 0,
   };
-  const pose: Pose = { r: 20, az: 0.6, el: 0.42, target: new Vector3(0, 1.6, 0) };
+  const pose: Pose = { r: 30, az: 0.6, el: 0.42, target: new Vector3(0, 1.6, 0) };
   const camTarget = new Vector3();
   let stage: Stage = 'C';
   let p = 0;
@@ -595,17 +599,28 @@ export function startScene(): void {
     // Keep the model in the open space beside the text on wide screens, and above it on small ones.
     const inner = current.querySelector('.inner');
     const wide = window.innerWidth >= 1200;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    let want: number;
     if (wide && inner) {
-      const right = inner.getBoundingClientRect().right;
-      targetShiftX = Math.min(right / 2, window.innerWidth * 0.3);
+      // Centre the part in the open space right of the text, sized to fit that space.
+      const right = Math.min(inner.getBoundingClientRect().right, w * 0.7);
+      const free = w - right;
+      targetShiftX = right + free / 2 - w / 2;
       targetShiftY = 0;
+      want = Math.min(free, h * 0.7);
     } else {
+      // Above the text: the top half of the screen, full width.
       targetShiftX = 0;
-      targetShiftY = window.innerHeight * 0.13;
+      targetShiftY = h * 0.14;
+      want = Math.min(w * 0.86, h * 0.44);
     }
+    // At distance 1 the part spans about 0.96 of the screen height; stand back until it fits.
+    zoom = Math.max(0.9, (0.96 * h) / Math.max(120, want));
   }
   let targetShiftX = 0;
   let targetShiftY = 0;
+  let zoom = 1.6;
 
   function resize() {
     width = window.innerWidth;
@@ -635,7 +650,7 @@ export function startScene(): void {
       fade: 0,
       spinSpeed: 0,
       orbitSpeed: 0,
-      pose: { r: 15, az: 0.55, el: 0.3, target: new Vector3(0, 1.6, 0) } as Pose,
+      pose: { r: 22 * zoom, az: 0.55, el: 0.3, target: new Vector3(0, 1.6, 0) } as Pose,
     };
     if (s === 'C') {
       t.wire = 1;
@@ -645,7 +660,7 @@ export function startScene(): void {
       t.drop = 0;
       t.led = 0;
       t.spinSpeed = 0.55 * (1 - 0.7 * smooth(0.5, 1, q));
-      t.pose = { r: 19, az: 0.65, el: 0.42, target: new Vector3(0, 1.7, 0) };
+      t.pose = { r: 19 * zoom, az: 0.65, el: 0.42, target: new Vector3(0, 1.7, 0) };
     } else if (s === 'D') {
       t.wire = 0.3;
       t.grid = 0.55;
@@ -656,7 +671,7 @@ export function startScene(): void {
       t.drop = 0;
       t.led = 0;
       t.spinSpeed = 0.04;
-      t.pose = { r: 17.5, az: 0.95 + 0.25 * q, el: 0.33, target: new Vector3(0, 1.3, 0.4) };
+      t.pose = { r: 21.5 * zoom, az: 0.95 + 0.25 * q, el: 0.33, target: new Vector3(0, 1.3, 0.4) };
     } else if (s === 'E') {
       const build = smooth(0.03, 0.7, q);
       t.bed = 1;
@@ -666,7 +681,7 @@ export function startScene(): void {
       t.drop = smooth(0.78, 0.96, q);
       t.led = 0;
       t.orbitSpeed = 0.14;
-      t.pose = { r: 14.5, az: 0.7 + q * 0.9, el: 0.27, target: new Vector3(0, 1.2 + build * 1.0, 0) };
+      t.pose = { r: 22 * zoom, az: 0.7 + q * 0.9, el: 0.27, target: new Vector3(0, 1.2 + build * 1.0, 0) };
     } else if (s === 'F') {
       const dive = smooth(0.04, 0.5, q);
       t.bed = 1 - dive;
@@ -676,7 +691,7 @@ export function startScene(): void {
       const socWorld = new Vector3();
       soc.getWorldPosition(socWorld);
       t.pose = {
-        r: lerp(12.5, 0.9, dive),
+        r: lerp(21 * zoom, 0.9, dive),
         az: lerp(0.5, 0.15, dive),
         el: lerp(0.55, 1.25, dive),
         target: new Vector3(0, 1.4, 0).lerp(socWorld, dive),
@@ -684,7 +699,7 @@ export function startScene(): void {
     } else {
       t.poolA = 1;
       t.spinSpeed = 0.22;
-      t.pose = { r: 15, az: 0.5, el: 0.28, target: new Vector3(0, 1.5, 0) };
+      t.pose = { r: 22 * zoom, az: 0.5, el: 0.28, target: new Vector3(0, 1.5, 0) };
     }
     return t;
   }
@@ -722,10 +737,7 @@ export function startScene(): void {
     pose.target.lerp(t.pose.target, kp);
     first = false;
 
-    // Portrait screens need to stand further back to fit the part in.
-    const aspect = width / Math.max(1, height);
-    const fit = aspect < 1 && stage !== 'F' ? Math.pow(1 / aspect, 0.75) : aspect < 1 ? 1.15 : 1;
-    const r = pose.r * fit;
+    const r = pose.r;
     const az = pose.az + v.orbit;
     camTarget.copy(pose.target);
     camera.position.set(
@@ -739,7 +751,10 @@ export function startScene(): void {
     // Background and fog
     bg.lerp(bgs[stage], k);
     renderer.setClearColor(bg);
-    (scene.fog as Fog).color.copy(bg);
+    const fog = scene.fog as Fog;
+    fog.color.copy(bg);
+    fog.near = r + 6;
+    fog.far = r + 40;
 
     // The part's look for this stage
     const stress = stage === 'D' && v.load > 0.01;
